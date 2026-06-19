@@ -46,5 +46,21 @@ class Profile(models.Model):
     )
 
 
+class Post(models.Model):
+    title = models.CharField(max_length=64)
+    content = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+    image = models.ImageField(
+        null=True,
+        blank=True,
+        upload_to=create_custom_image_path
+    )
+    user = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="posts"
+    )
+
+
 class User(AbstractUser):
     ...
