@@ -31,6 +31,7 @@ class Profile(models.Model):
     image = models.ImageField(
         null=True,
         blank=True,
+        upload_to=create_custom_image_path
     )
     bio = models.TextField(null=True, blank=True)
     birth_date = models.DateField()
