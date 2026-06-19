@@ -1,7 +1,23 @@
+from __future__ import annotations
+import os
+import uuid
+
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
 from django.utils.translation import gettext as _
+from django.utils.text import slugify
 from django.db import models
+
+
+def create_custom_image_path(
+    instance: Profile,
+    file_name: str
+) -> str:
+    _, ext = os.path.splitext(file_name)
+    return os.path.join(
+        "/upload/images/profiles/",
+        f"{slugify(instance.user.username)}-profile-{uuid.uuid4()}{ext}"
+    )
 
 
 class Profile(models.Model):
