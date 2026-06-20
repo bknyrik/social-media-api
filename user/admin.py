@@ -84,5 +84,5 @@ class ProfileAdmin(admin.ModelAdmin):
 
 admin.site.register(Hashtag)
 admin.site.register(Post, list_filter=("created_at",))
-admin.site.register(Comment)
+admin.site.register(Comment, list_display=("user", "content", "post"))
 admin.site.register(Like, list_display=("user", "post"))
