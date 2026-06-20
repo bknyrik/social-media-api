@@ -90,6 +90,10 @@ class Post(models.Model):
         blank=True,
         upload_to=create_custom_image_path
     )
+    hashtags = models.ManyToManyField(
+        Hashtag,
+        related_name="posts"
+    )
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
