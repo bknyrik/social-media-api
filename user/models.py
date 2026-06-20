@@ -10,14 +10,23 @@ from django.db import models
 
 
 def create_custom_image_path(
-    instance: Profile,
+    instance: Profile | Post,
     file_name: str
 ) -> str:
     _, ext = os.path.splitext(file_name)
-    return os.path.join(
-        "/upload/images/profiles/",
-        f"{slugify(instance.user.username)}-profile-{uuid.uuid4()}{ext}"
+
+    if isinstance(instance, Profile):
+        image_category = "profile"
+        dir_name = image_category + "s"
+    else:
+        image_category = "post"
+        dir_name = image_category + "s"
+
+    file_name = (
+        f"{slugify(instance.user.username)}-{image_category}"
+        f"-{uuid.uuid4()}{ext}"
     )
+    return os.path.join(f"/upload/images/{dir_name}/", file_name)
 
 
 class Profile(models.Model):
