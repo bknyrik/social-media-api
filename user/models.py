@@ -8,6 +8,7 @@ from django.core.validators import RegexValidator
 from django.utils.translation import gettext as _
 from django.utils.text import slugify
 from django.db import models
+from django.db.models import constraints
 
 
 def create_custom_image_path(
@@ -126,6 +127,14 @@ class Like(models.Model):
         on_delete=models.CASCADE,
         related_name="likes"
     )
+
+    class Meta:
+        constraints = (
+            constraints.UniqueConstraint(
+                fields=("post", "user"),
+                name="post_user_unique"
+            ),
+        )
 
 
 class User(AbstractUser):
