@@ -73,9 +73,8 @@ class Hashtag(models.Model):
             RegexValidator(
                 NAME_REGEX_PATTERN,
                 message=(
-                    "Name must be consist from "
-                    "lowercase letters and/or digits, "
-                    "separated by dashes."
+                    "The name must start and end of lowercase letters"
+                    " and/or digits (minimum 2), separated by single dashes."
                 )
             ),
         )
