@@ -9,6 +9,7 @@ from django.db.models import QuerySet
 
 from user.models import (
     Profile,
+    Hashtag
 )
 
 
@@ -76,3 +77,6 @@ class UserAdmin(DjangoUserAdmin):
 class ProfileAdmin(admin.ModelAdmin):
     list_display = ("user", "birth_date", "bio", "marital_status", "gender")
     list_filter = (MaritalStatusListFilter, GenderListFilter)
+
+
+admin.site.register(Hashtag)
