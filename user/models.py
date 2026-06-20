@@ -131,6 +131,9 @@ class Comment(models.Model):
         related_name="comments"
     )
 
+    def __str__(self) -> str:
+        return self.content
+
 
 class Like(models.Model):
     post = models.ForeignKey(
