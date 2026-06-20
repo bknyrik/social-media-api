@@ -145,9 +145,11 @@ class Like(models.Model):
 class User(AbstractUser):
     followers = models.ManyToManyField(
         settings.AUTH_USER_MODEL,
-        related_name="follower_users"
+        related_name="follower_users",
+        blank=True,
     )
     followings = models.ManyToManyField(
         settings.AUTH_USER_MODEL,
-        related_name="following_users"
+        related_name="following_users",
+        blank=True,
     )
