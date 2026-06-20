@@ -77,6 +77,9 @@ class Hashtag(models.Model):
     class Meta:
         ordering = ("name",)
 
+    def __str__(self) -> str:
+        return self.name
+
 
 class Post(models.Model):
     title = models.CharField(max_length=64)
