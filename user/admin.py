@@ -34,6 +34,28 @@ class MaritalStatusListFilter(admin.SimpleListFilter):
         return queryset
 
 
+class GenderListFilter(admin.SimpleListFilter):
+    title = _("Gender")
+    parameter_name = "gender"
+
+    def lookups(
+        self,
+        request: HttpRequest,
+        model_admin: "ProfileAdmin"
+    ) -> Iterable[tuple[str, str]]:
+        return tuple(Profile.GenderChoices.choices)
+
+    def queryset(
+        self,
+        request: HttpRequest,
+        queryset: QuerySet[Profile]
+    ) -> QuerySet[Profile]:
+        if self.value():
+            queryset = queryset.filter(gender=self.value())
+
+        return queryset
+
+
 class ProfileInline(admin.TabularInline):
     model = Profile
     extra = 1
