@@ -4,6 +4,7 @@ import uuid
 
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
+from django.core.validators import RegexValidator
 from django.utils.translation import gettext as _
 from django.utils.text import slugify
 from django.db import models
@@ -52,6 +53,25 @@ class Profile(models.Model):
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
         related_name="profile"
+    )
+
+
+class Hashtag(models.Model):
+    NAME_REGEX_PATTERN = r"^[a-z0-9]+(\-{1,1}|[a-z0-9]+)+$"
+
+    name = models.CharField(
+        max_length=255,
+        unique=True,
+        validators=(
+            RegexValidator(
+                NAME_REGEX_PATTERN,
+                message=(
+                    "Name must be consist from "
+                    "lowercase letters and/or digits, "
+                    "separated by dashes."
+                )
+            ),
+        )
     )
 
 
