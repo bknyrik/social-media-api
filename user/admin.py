@@ -12,6 +12,7 @@ from user.models import (
     Hashtag,
     Comment,
     Post,
+    Like
 )
 
 
@@ -84,3 +85,4 @@ class ProfileAdmin(admin.ModelAdmin):
 admin.site.register(Hashtag)
 admin.site.register(Post, list_filter=("created_at",))
 admin.site.register(Comment)
+admin.site.register(Like, list_display=("user", "post"))
