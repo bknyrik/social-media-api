@@ -39,6 +39,11 @@ class Profile(models.Model):
         HAS_FRIEND = "HAS_FRIEND", _("Has a friend")
         NOT_SPECIFIED = "NOT_SPECIFIED", _("Not specified")
 
+    class GenderChoices(models.TextChoices):
+        MALE = "MALE", _("Male")
+        FEMALE = "FEMALE", _("Female")
+        GENDERLESS = "GENDERLESS", _("Genderless")
+
     image = models.ImageField(
         null=True,
         blank=True,
@@ -50,6 +55,7 @@ class Profile(models.Model):
         choices=MaritalStatusChoices,
         default=MaritalStatusChoices.NOT_SPECIFIED
     )
+    gender = models.CharField(choices=GenderChoices,)
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
