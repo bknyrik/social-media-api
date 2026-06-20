@@ -10,6 +10,7 @@ from django.db.models import QuerySet
 from user.models import (
     Profile,
     Hashtag,
+    Comment,
     Post,
 )
 
@@ -82,3 +83,4 @@ class ProfileAdmin(admin.ModelAdmin):
 
 admin.site.register(Hashtag)
 admin.site.register(Post, list_filter=("created_at",))
+admin.site.register(Comment)
