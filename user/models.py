@@ -64,7 +64,7 @@ class Profile(models.Model):
 
 
 class Hashtag(models.Model):
-    NAME_REGEX_PATTERN = r"^[a-z0-9]+(\-{1,1}|[a-z0-9]+)+$"
+    NAME_REGEX_PATTERN = r"^[a-z0-9]{2,}(\-?[a-z0-9]+)*$"
 
     name = models.CharField(
         max_length=255,
