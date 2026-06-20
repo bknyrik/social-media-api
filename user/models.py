@@ -98,7 +98,8 @@ class Post(models.Model):
     )
     hashtags = models.ManyToManyField(
         Hashtag,
-        related_name="posts"
+        related_name="posts",
+        blank=True
     )
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
