@@ -62,6 +62,13 @@ class Profile(models.Model):
         related_name="profile"
     )
 
+    def __str__(self) -> str:
+        return (
+            f"Birth date: {self.birth_date} "
+            f"Status: {self.get_marital_status_display()} "
+            f"Gender: {self.get_gender_display()}"
+        )
+
 
 class Hashtag(models.Model):
     NAME_REGEX_PATTERN = r"^[a-z0-9]{2,}(\-?[a-z0-9]+)*$"
