@@ -87,7 +87,12 @@ class ProfileAdmin(admin.ModelAdmin):
     list_filter = (MaritalStatusListFilter, GenderListFilter)
 
 
+@admin.register(Post)
+class PostAdmin(admin.ModelAdmin):
+    list_filter = ("created_at",)
+    inlines = (CommentInline,)
+
+
 admin.site.register(Hashtag)
-admin.site.register(Post, list_filter=("created_at",))
 admin.site.register(Comment, list_display=("user", "content", "post"))
 admin.site.register(Like, list_display=("user", "post"))
