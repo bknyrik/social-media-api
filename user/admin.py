@@ -21,3 +21,8 @@ class UserAdmin(DjangoUserAdmin):
         ("Contacts", {"fields": ("followers", "followings")}),
     )
     inlines = (ProfileInline,)
+
+
+@admin.register(Profile)
+class ProfileAdmin(admin.ModelAdmin):
+    list_display = ("user", "birth_date", "bio", "marital_status", "gender")
