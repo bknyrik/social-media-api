@@ -110,6 +110,10 @@ class Post(models.Model):
     class Meta:
         ordering = ("-created_at",)
 
+    @property
+    def hashtags_display(self) -> str:
+        return ", ".join(str(hashtag) for hashtag in self.hashtags.all())
+
 
 class Comment(models.Model):
     content = models.TextField()
