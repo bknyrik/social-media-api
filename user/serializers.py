@@ -26,6 +26,7 @@ class RegisterUserSerializer(UserSerializer):
             "email": {"required": True},
             "password": {
                 "style": {"input_type": "password"},
+                "write_only": True,
                 "trim_whitespace": False,
             }
         }
