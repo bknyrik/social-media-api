@@ -107,6 +107,9 @@ class Post(models.Model):
         related_name="posts"
     )
 
+    class Meta:
+        ordering = ("-created_at",)
+
 
 class Comment(models.Model):
     content = models.TextField()
