@@ -65,6 +65,11 @@ class ProfileInline(admin.TabularInline):
     extra = 1
 
 
+class CommentInline(admin.TabularInline):
+    model = Comment
+    extra = 1
+
+
 @admin.register(get_user_model())
 class UserAdmin(DjangoUserAdmin):
     fieldsets = DjangoUserAdmin.fieldsets + (
