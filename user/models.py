@@ -28,7 +28,7 @@ def create_custom_image_path(
         f"{slugify(instance.user.username)}-{image_category}"
         f"-{uuid.uuid4()}{ext}"
     )
-    return os.path.join(f"/upload/images/{dir_name}/", file_name)
+    return os.path.join(f"upload/images/{dir_name}/", file_name)
 
 
 class Profile(models.Model):
