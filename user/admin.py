@@ -20,3 +20,4 @@ class UserAdmin(DjangoUserAdmin):
     add_fieldsets = DjangoUserAdmin.add_fieldsets + (
         ("Contacts", {"fields": ("followers", "followings")}),
     )
+    inlines = (ProfileInline,)
