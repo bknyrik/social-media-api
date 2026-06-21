@@ -32,10 +32,4 @@ class RegisterUserSerializer(UserSerializer):
         }
 
     def create(self, validated_data: dict) -> User:
-        email = validated_data.get("email")
-        data = {
-            "username": email[:email.index("@")],
-            **validated_data
-        }
-
-        return User.objects.create_user(**data)
+        return User.objects.create_user(**validated_data)
