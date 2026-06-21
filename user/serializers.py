@@ -35,6 +35,10 @@ class RegisterUserSerializer(UserSerializer):
 
 
 class ProfileSerializer(serializers.ModelSerializer):
+    user = serializers.HiddenField(
+        default=serializers.CurrentUserDefault()
+    )
+
     class Meta:
         model = Profile
         fields = (
@@ -48,4 +52,5 @@ class ProfileSerializer(serializers.ModelSerializer):
             "marital_status",
             "image",
             "created_at",
+            "user"
         )
