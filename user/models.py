@@ -68,6 +68,9 @@ class Profile(models.Model):
         related_name="profile"
     )
 
+    class Meta:
+        ordering = ("username",)
+
     def __str__(self) -> str:
         return (
             f"Birth date: {self.birth_date} "
