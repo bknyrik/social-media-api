@@ -52,7 +52,6 @@ class Profile(models.Model):
         max_length=150,
         unique=True,
         validators=(UnicodeUsernameValidator(),),
-        null=True
     )
     first_name = models.CharField(_("first name"), max_length=150, blank=True)
     last_name = models.CharField(_("last name"), max_length=150, blank=True)
