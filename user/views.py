@@ -9,4 +9,9 @@ class RegisterUserAPIView(generics.CreateAPIView):
 
 class ProfileViewSet(viewsets.ModelViewSet):
     queryset = models.Profile.objects.all()
-    serializer_class = serializers.ProfileSerializer
+
+    def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
+        if self.action in ("list", "retrieve"):
+            return serializers.ProfileListRetrieveSerializer
+
+        return serializers.ProfileSerializer
