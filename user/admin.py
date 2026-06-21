@@ -101,6 +101,7 @@ class UserAdmin(DjangoUserAdmin):
     )
     list_display = ("email", "is_staff", "is_superuser", "is_active")
     search_fields = ("email",)
+    ordering = ("email",)
     inlines = (ProfileInline,)
 
 
