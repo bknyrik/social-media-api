@@ -1,6 +1,10 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
+from user.models import (
+    Profile,
+)
+
 
 User = get_user_model()
 
@@ -28,3 +32,20 @@ class RegisterUserSerializer(UserSerializer):
 
     def create(self, validated_data: dict) -> User:
         return User.objects.create_user(**validated_data)
+
+
+class ProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Profile
+        fields = (
+            "id",
+            "username",
+            "first_name",
+            "last_name",
+            "birth_date",
+            "bio",
+            "gender",
+            "marital_status",
+            "image",
+            "created_at",
+        )
