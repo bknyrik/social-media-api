@@ -17,7 +17,6 @@ class UserSerializer(serializers.ModelSerializer):
 
 class RegisterUserSerializer(UserSerializer):
     class Meta(UserSerializer.Meta):
-        fields = ("email", "password")
         extra_kwargs = {
             "email": {"required": True},
             "password": {
