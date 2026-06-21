@@ -3,6 +3,7 @@ from rest_framework import serializers
 
 from user.models import (
     Profile,
+    Post
 )
 
 
@@ -59,3 +60,21 @@ class ProfileSerializer(serializers.ModelSerializer):
 class ProfileListRetrieveSerializer(ProfileSerializer):
     gender = serializers.StringRelatedField(source="get_gender_display")
     marital_status = serializers.StringRelatedField(source="get_marital_status_display")
+
+
+class PostSerializer(serializers.ModelSerializer):
+    user = serializers.HiddenField(
+        default=serializers.CurrentUserDefault()
+    )
+
+    class Meta:
+        model = Post
+        fields = (
+            "id",
+            "title",
+            "content",
+            "created_at",
+            "image",
+            "hashtags",
+            "user"
+        )
