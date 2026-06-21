@@ -26,6 +26,7 @@ class ProfileViewSet(viewsets.ModelViewSet):
     @action(
         methods=("GET", "PUT", "PATCH", "DELETE"),
         detail=False,
+        url_path="my-profile"
     )
     def current_profile(self, request: Request, pk: int | None = None) -> Response:
         profile = self.queryset.filter(user_id=self.request.user.id).first()
