@@ -89,7 +89,14 @@ class UserAdmin(DjangoUserAdmin):
         (_("Important dates"), {"fields": ("last_login", "date_joined")}),
         ("Contacts", {"fields": ("followers", "followings")}),
     )
-    add_fieldsets = DjangoUserAdmin.add_fieldsets + (
+    add_fieldsets = (
+        (
+            None,
+            {
+                "classes": ("wide",),
+                "fields": ("email", "password1", "password2")
+            },
+        ),
         ("Contacts", {"fields": ("followers", "followings")}),
     )
     inlines = (ProfileInline,)
