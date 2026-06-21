@@ -25,6 +25,8 @@ class UserSerializer(serializers.ModelSerializer):
             "id",
             "email",
             "password",
+            "followers",
+            "followings"
         )
 
 
