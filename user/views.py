@@ -14,7 +14,11 @@ class ProfileViewSet(viewsets.ModelViewSet):
     queryset = models.Profile.objects.all()
 
     def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
-        if self.action in ("list", "retrieve"):
+        action_is_current_profile = (
+            (self.action, self.request.method) == ("current_profile", "GET")
+        )
+
+        if self.action in ("list", "retrieve") or action_is_current_profile:
             return serializers.ProfileListRetrieveSerializer
 
         return serializers.ProfileSerializer
