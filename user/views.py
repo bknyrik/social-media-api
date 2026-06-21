@@ -58,6 +58,11 @@ class ProfileViewSet(viewsets.ModelViewSet):
         return Response(serializer.data, status=status.HTTP_200_OK)
 
 
+class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = models.Profile.objects.all()
+    serializer_class = serializers.ProfileSerializer
+
+
 class PostViewSet(viewsets.ModelViewSet):
     queryset = models.Post.objects.all()
 
