@@ -99,6 +99,7 @@ class UserAdmin(DjangoUserAdmin):
         ),
         ("Contacts", {"fields": ("followers", "followings")}),
     )
+    list_display = ("email", "is_staff", "is_superuser", "is_active")
     inlines = (ProfileInline,)
 
 
