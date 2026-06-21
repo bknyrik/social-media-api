@@ -177,6 +177,9 @@ class User(AbstractUser):
     username = None
     email = models.EmailField(_("email address"), unique=True)
 
+    USERNAME_FIELD = "email"
+    REQUIRED_FIELDS = ()
+
     followers = models.ManyToManyField(
         settings.AUTH_USER_MODEL,
         related_name="follower_users",
