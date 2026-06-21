@@ -53,6 +53,8 @@ class Profile(models.Model):
         unique=True,
         validators=(UnicodeUsernameValidator(),)
     )
+    first_name = models.CharField(_("first name"), max_length=150, blank=True)
+    last_name = models.CharField(_("last name"), max_length=150, blank=True)
     image = models.ImageField(
         null=True,
         blank=True,
