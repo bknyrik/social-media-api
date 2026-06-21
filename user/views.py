@@ -1,4 +1,7 @@
-from rest_framework import generics, viewsets
+from rest_framework import generics, viewsets, status
+from rest_framework.decorators import action
+from rest_framework.request import Request
+from rest_framework.response import Response
 
 from user import serializers, models
 
@@ -15,3 +18,30 @@ class ProfileViewSet(viewsets.ModelViewSet):
             return serializers.ProfileListRetrieveSerializer
 
         return serializers.ProfileSerializer
+
+    @action(
+        methods=("GET", "PUT", "PATCH", "DELETE"),
+        detail=False,
+    )
+    def current_profile(self, request: Request, pk: int | None = None) -> Response:
+        profile = self.queryset.get(user_id=self.request.user.id)
+
+        if request.method == "GET":
+            serializer = self.get_serializer(profile)
+            return Response(serializer.data, status=status.HTTP_200_OK)
+
+        if request.method == "DELETE":
+            profile.delete()
+            return Response(status=status.HTTP_204_NO_CONTENT)
+
+        serializer_data = {
+            "instance": profile,
+            "data": request.data,
+            "partial": request.method == "PATCH"
+        }
+        serializer = self.get_serializer(**serializer_data)
+
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+
+        return Response(serializer.data, status=status.HTTP_200_OK)
