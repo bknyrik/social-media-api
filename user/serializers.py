@@ -28,6 +28,14 @@ class UserSerializer(serializers.ModelSerializer):
             "followers",
             "followings"
         )
+        extra_kwargs = {
+            "password": {
+                "min_length": 8,
+                "style": {"input_type": "password"},
+                "write_only": True,
+                "trim_whitespace": False,
+            }
+        }
 
 
 class RegisterUserSerializer(UserSerializer):
