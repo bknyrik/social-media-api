@@ -107,7 +107,13 @@ class UserAdmin(DjangoUserAdmin):
 
 @admin.register(Profile)
 class ProfileAdmin(admin.ModelAdmin):
-    list_display = ("user", "birth_date", "bio", "marital_status", "gender")
+    list_display = (
+        "username",
+        "birth_date",
+        "bio",
+        "marital_status",
+        "gender"
+    )
     list_filter = (MaritalStatusListFilter, GenderListFilter)
 
 
