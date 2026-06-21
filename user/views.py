@@ -66,3 +66,7 @@ class PostViewSet(viewsets.ModelViewSet):
             return serializers.PostListRetrieveSerializer
 
         return serializers.PostSerializer
+
+
+class LikePostAPIView(generics.CreateAPIView):
+    serializer_class = serializers.LikeSerializer
