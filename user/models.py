@@ -235,6 +235,8 @@ class UserManager(DjangoUserManager):
 
 class User(AbstractUser):
     username = None
+    first_name = None
+    last_name = None
     email = models.EmailField(_("email address"), unique=True)
 
     objects = UserManager()
