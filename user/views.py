@@ -1,10 +1,21 @@
+from django.contrib.auth import get_user_model
 from rest_framework import generics, viewsets
 
 from user import serializers, models
 
 
+User = get_user_model()
+
+
 class RegisterUserAPIView(generics.CreateAPIView):
     serializer_class = serializers.RegisterUserSerializer
+
+
+class ManageUserAPIView(generics.RetrieveUpdateAPIView):
+    serializer_class = serializers.UserSerializer
+
+    def get_object(self) -> User:
+        return self.request.user
 
 
 class HashtagViewSet(viewsets.ModelViewSet):
