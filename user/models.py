@@ -4,6 +4,7 @@ import uuid
 
 from django.conf import settings
 from django.contrib.auth.models import AbstractUser
+from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.core.validators import RegexValidator
 from django.utils.translation import gettext as _
 from django.utils.text import slugify
@@ -44,6 +45,11 @@ class Profile(models.Model):
         FEMALE = "FEMALE", _("Female")
         GENDERLESS = "GENDERLESS", _("Genderless")
 
+    username = models.CharField(
+        max_length=150,
+        unique=True,
+        validators=(UnicodeUsernameValidator(),)
+    )
     image = models.ImageField(
         null=True,
         blank=True,
