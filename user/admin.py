@@ -72,7 +72,21 @@ class CommentInline(admin.TabularInline):
 
 @admin.register(get_user_model())
 class UserAdmin(DjangoUserAdmin):
-    fieldsets = DjangoUserAdmin.fieldsets + (
+    fieldsets = (
+        (None, {"fields": ("email", "password")}),
+        (
+            _("Permissions"),
+            {
+                "fields": (
+                    "is_active",
+                    "is_staff",
+                    "is_superuser",
+                    "groups",
+                    "user_permissions"
+                )
+            }
+        ),
+        (_("Important dates"), {"fields": ("last_login", "date_joined")}),
         ("Contacts", {"fields": ("followers", "followings")}),
     )
     add_fieldsets = DjangoUserAdmin.add_fieldsets + (
