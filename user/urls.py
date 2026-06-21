@@ -9,6 +9,7 @@ from rest_framework_simplejwt.views import (
 
 from user.views import (
     RegisterUserAPIView,
+    ManageUserAPIView,
     ProfileViewSet,
     ManageUserProfileAPIView,
     PostViewSet,
@@ -26,6 +27,7 @@ router.register("hashtags", HashtagViewSet)
 
 urlpatterns = [
     path("register/", RegisterUserAPIView.as_view(), name="user-register"),
+    path("me/", ManageUserAPIView.as_view(), name="user-manage"),
     path("my-profile/", ManageUserProfileAPIView.as_view(), name="profile-manage"),
     path("like-post/", LikePostAPIView.as_view(), name="like-post"),
     path("unlike-post/<int:pk>/", UnlikePostAPIView.as_view(), name="unlike-post"),
