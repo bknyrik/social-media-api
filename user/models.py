@@ -174,6 +174,9 @@ class Like(models.Model):
 
 
 class User(AbstractUser):
+    username = None
+    email = models.EmailField(_("email address"), unique=True)
+
     followers = models.ManyToManyField(
         settings.AUTH_USER_MODEL,
         related_name="follower_users",
