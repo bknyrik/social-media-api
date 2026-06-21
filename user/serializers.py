@@ -78,3 +78,10 @@ class PostSerializer(serializers.ModelSerializer):
             "hashtags",
             "user"
         )
+
+
+class PostListRetrieveSerializer(PostSerializer):
+    hashtags = serializers.CharField(
+        read_only=True,
+        source="hashtags_display"
+    )
