@@ -73,6 +73,7 @@ class Profile(models.Model):
 
     def __str__(self) -> str:
         return (
+            f"{self.username}"
             f"Birth date: {self.birth_date} "
             f"Status: {self.get_marital_status_display()} "
             f"Gender: {self.get_gender_display()}"
