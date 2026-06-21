@@ -28,10 +28,11 @@ def create_custom_image_path(
         image_category = "post"
         dir_name = image_category + "s"
 
-    file_name = (
-        f"{slugify(instance.user.username)}-{image_category}"
-        f"-{uuid.uuid4()}{ext}"
+    name = (
+        instance.username if isinstance(instance, Profile)
+        else instance.title
     )
+    file_name = f"{slugify(name)}-{image_category}-{uuid.uuid4()}{ext}"
     return os.path.join(f"upload/images/{dir_name}/", file_name)
 
 
