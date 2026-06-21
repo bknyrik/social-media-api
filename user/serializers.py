@@ -4,11 +4,18 @@ from rest_framework import serializers
 from user.models import (
     Profile,
     Post,
-    Like
+    Like,
+    Hashtag
 )
 
 
 User = get_user_model()
+
+
+class HashtagSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Hashtag
+        fields = ("id", "name")
 
 
 class UserSerializer(serializers.ModelSerializer):
