@@ -3,7 +3,8 @@ from rest_framework import serializers
 
 from user.models import (
     Profile,
-    Post
+    Post,
+    Like
 )
 
 
@@ -96,3 +97,11 @@ class PostListRetrieveSerializer(PostSerializer):
 
     class Meta(PostSerializer.Meta):
         fields = PostSerializer.Meta.fields + ("likes", "comments")
+
+
+class LikeSerializer(serializers.ModelSerializer):
+    user = serializers.HiddenField(default=serializers.CurrentUserDefault())
+
+    class Meta:
+        model = Like
+        fields = ("id", "post", "user")
