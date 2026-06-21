@@ -56,3 +56,13 @@ class ProfileViewSet(viewsets.ModelViewSet):
         serializer.save()
 
         return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+class PostViewSet(viewsets.ModelViewSet):
+    queryset = models.Post.objects.all()
+
+    def get_serializer_class(self) -> type[serializers.PostSerializer]:
+        if self.action in ("list", "retrieve"):
+            return serializers.PostListRetrieveSerializer
+
+        return serializers.PostSerializer
