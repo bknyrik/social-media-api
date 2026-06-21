@@ -62,6 +62,9 @@ class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = models.Profile.objects.all()
     serializer_class = serializers.ProfileSerializer
 
+    def get_object(self) -> models.Profile:
+        return self.request.user.profile
+
 
 class PostViewSet(viewsets.ModelViewSet):
     queryset = models.Post.objects.all()
