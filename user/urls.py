@@ -9,13 +9,14 @@ from rest_framework_simplejwt.views import (
 
 from user.views import (
     RegisterUserAPIView,
-    ProfileViewSet
+    ProfileViewSet,
+    PostViewSet,
 )
 
 
 router = DefaultRouter()
 router.register("profiles", ProfileViewSet)
-
+router.register("posts", PostViewSet)
 
 urlpatterns = [
     path("register/", RegisterUserAPIView.as_view(), name="user-register"),
