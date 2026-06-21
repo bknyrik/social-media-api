@@ -7,6 +7,11 @@ class RegisterUserAPIView(generics.CreateAPIView):
     serializer_class = serializers.RegisterUserSerializer
 
 
+class HashtagViewSet(viewsets.ModelViewSet):
+    queryset = models.Hashtag.objects.all()
+    serializer_class = serializers.HashtagSerializer
+
+
 class ProfileViewSet(viewsets.ModelViewSet):
     queryset = models.Profile.objects.all()
 
