@@ -85,3 +85,14 @@ class PostListRetrieveSerializer(PostSerializer):
         read_only=True,
         source="hashtags_display"
     )
+    likes = serializers.IntegerField(
+        read_only=True,
+        source="likes.count"
+    )
+    comments = serializers.IntegerField(
+        read_only=True,
+        source="comments.count"
+    )
+
+    class Meta(PostSerializer.Meta):
+        fields = PostSerializer.Meta.fields + ("likes", "comments")
