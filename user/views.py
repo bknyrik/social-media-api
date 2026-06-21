@@ -28,9 +28,15 @@ class ProfileViewSet(viewsets.ModelViewSet):
         detail=False,
     )
     def current_profile(self, request: Request, pk: int | None = None) -> Response:
-        profile = self.queryset.get(user_id=self.request.user.id)
+        profile = self.queryset.filter(user_id=self.request.user.id).first()
 
         if request.method == "GET":
+            if not profile:
+                return Response(
+                    {"detail": "Profile not found."},
+                    status=status.HTTP_404_NOT_FOUND
+                )
+
             serializer = self.get_serializer(profile)
             return Response(serializer.data, status=status.HTTP_200_OK)
 
