@@ -11,6 +11,7 @@ from user.views import (
     RegisterUserAPIView,
     ProfileViewSet,
     PostViewSet,
+    LikePostAPIView
 )
 
 
@@ -20,6 +21,7 @@ router.register("posts", PostViewSet)
 
 urlpatterns = [
     path("register/", RegisterUserAPIView.as_view(), name="user-register"),
+    path("like-post/", LikePostAPIView.as_view(), name="like-post"),
     path("token/obtain/", TokenObtainPairView.as_view(), name="token-obtain"),
     path("token/refresh/", TokenRefreshView.as_view(), name="token-refresh"),
     path("token/verify/", TokenVerifyView.as_view(), name="token-verify"),
