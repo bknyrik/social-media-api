@@ -67,6 +67,7 @@ class Profile(models.Model):
         default=MaritalStatusChoices.NOT_SPECIFIED
     )
     gender = models.CharField(choices=GenderChoices,)
+    created_at = models.DateField(auto_now_add=True)
     user = models.OneToOneField(
         settings.AUTH_USER_MODEL,
         on_delete=models.CASCADE,
