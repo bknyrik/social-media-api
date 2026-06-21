@@ -37,6 +37,15 @@ class UserSerializer(serializers.ModelSerializer):
             }
         }
 
+    def update(self, instance: User, validated_data) -> User:
+        password = self.validated_data.pop("password")
+        user = super().update(instance, validated_data)
+
+        if password:
+            user.set_password(password)
+
+        return user
+
 
 class RegisterUserSerializer(UserSerializer):
     class Meta(UserSerializer.Meta):
