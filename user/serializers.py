@@ -54,3 +54,8 @@ class ProfileSerializer(serializers.ModelSerializer):
             "created_at",
             "user"
         )
+
+
+class ProfileListRetrieveSerializer(ProfileSerializer):
+    gender = serializers.StringRelatedField(source="get_gender_display")
+    marital_status = serializers.StringRelatedField(source="get_marital_status_display")
