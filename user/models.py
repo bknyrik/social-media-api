@@ -74,6 +74,16 @@ class Profile(models.Model):
         on_delete=models.CASCADE,
         related_name="profile"
     )
+    followers = models.ManyToManyField(
+        settings.AUTH_USER_MODEL,
+        related_name="follower_users",
+        blank=True,
+    )
+    followings = models.ManyToManyField(
+        settings.AUTH_USER_MODEL,
+        related_name="following_users",
+        blank=True,
+    )
 
     class Meta:
         ordering = ("username",)
