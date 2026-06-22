@@ -87,7 +87,6 @@ class UserAdmin(DjangoUserAdmin):
             }
         ),
         (_("Important dates"), {"fields": ("last_login", "date_joined")}),
-        ("Contacts", {"fields": ("followers", "followings")}),
     )
     add_fieldsets = (
         (
@@ -97,7 +96,6 @@ class UserAdmin(DjangoUserAdmin):
                 "fields": ("email", "password1", "password2")
             },
         ),
-        ("Contacts", {"fields": ("followers", "followings")}),
     )
     list_display = ("email", "is_staff", "is_superuser", "is_active")
     search_fields = ("email",)
