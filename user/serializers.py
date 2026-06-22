@@ -57,7 +57,6 @@ class ProfileSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Profile
-        read_only_fields = ("id", "followers")
         fields = (
             "id",
             "username",
@@ -69,7 +68,6 @@ class ProfileSerializer(serializers.ModelSerializer):
             "marital_status",
             "image",
             "created_at",
-            "followers",
             "followings",
             "user"
         )
