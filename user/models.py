@@ -125,8 +125,8 @@ class Post(models.Model):
         related_name="posts",
         blank=True
     )
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
+    profile = models.ForeignKey(
+        Profile,
         on_delete=models.CASCADE,
         related_name="posts"
     )
