@@ -250,14 +250,3 @@ class User(AbstractUser):
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ()
-
-    followers = models.ManyToManyField(
-        settings.AUTH_USER_MODEL,
-        related_name="follower_users",
-        blank=True,
-    )
-    followings = models.ManyToManyField(
-        settings.AUTH_USER_MODEL,
-        related_name="following_users",
-        blank=True,
-    )
