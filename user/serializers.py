@@ -104,8 +104,8 @@ class CommentListRetrieveSerializer(CommentSerializer):
 
 
 class PostSerializer(serializers.ModelSerializer):
-    user = serializers.HiddenField(
-        default=serializers.CurrentUserDefault()
+    profile = serializers.HiddenField(
+        default=CurrentUserProfileDefault()
     )
 
     class Meta:
@@ -117,7 +117,7 @@ class PostSerializer(serializers.ModelSerializer):
             "created_at",
             "image",
             "hashtags",
-            "user"
+            "profile"
         )
 
 
