@@ -75,13 +75,13 @@ class Profile(models.Model):
         related_name="profile"
     )
     followers = models.ManyToManyField(
-        settings.AUTH_USER_MODEL,
-        related_name="follower_users",
+        "Profile",
+        related_name="follower_profiles",
         blank=True,
     )
     followings = models.ManyToManyField(
-        settings.AUTH_USER_MODEL,
-        related_name="following_users",
+        "Profile",
+        related_name="following_profiles",
         blank=True,
     )
 
