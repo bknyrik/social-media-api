@@ -1,11 +1,7 @@
-from typing import Iterable
-
-from django.http import HttpRequest
 from django.contrib.auth.admin import UserAdmin as DjangoUserAdmin
 from django.contrib.auth import get_user_model
 from django.contrib import admin
 from django.utils.translation import gettext as _
-from django.db.models import QuerySet
 
 from user.models import (
     Profile,
@@ -14,50 +10,6 @@ from user.models import (
     Post,
     Like
 )
-
-
-class MaritalStatusListFilter(admin.SimpleListFilter):
-    title = _("Marital status")
-    parameter_name = "marital_status"
-
-    def lookups(
-        self,
-        request: HttpRequest,
-        model_admin: "ProfileAdmin"
-    ) -> Iterable[tuple[str, str]]:
-        return tuple(Profile.MaritalStatusChoices.choices)
-
-    def queryset(
-        self,
-        request: HttpRequest,
-        queryset: QuerySet[Profile]
-    ) -> QuerySet[Profile]:
-        if self.value():
-            queryset = queryset.filter(marital_status=self.value())
-
-        return queryset
-
-
-class GenderListFilter(admin.SimpleListFilter):
-    title = _("Gender")
-    parameter_name = "gender"
-
-    def lookups(
-        self,
-        request: HttpRequest,
-        model_admin: "ProfileAdmin"
-    ) -> Iterable[tuple[str, str]]:
-        return tuple(Profile.GenderChoices.choices)
-
-    def queryset(
-        self,
-        request: HttpRequest,
-        queryset: QuerySet[Profile]
-    ) -> QuerySet[Profile]:
-        if self.value():
-            queryset = queryset.filter(gender=self.value())
-
-        return queryset
 
 
 class ProfileInline(admin.TabularInline):
@@ -112,7 +64,7 @@ class ProfileAdmin(admin.ModelAdmin):
         "marital_status",
         "gender"
     )
-    list_filter = (MaritalStatusListFilter, GenderListFilter)
+    list_filter = ("marital_status", "gender")
 
 
 @admin.register(Post)
