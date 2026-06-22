@@ -57,6 +57,7 @@ class ProfileSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Profile
+        read_only_fields = ("id", "followers")
         fields = (
             "id",
             "username",
