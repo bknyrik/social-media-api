@@ -5,7 +5,8 @@ from user.models import (
     Profile,
     Post,
     Like,
-    Hashtag
+    Hashtag,
+    Comment
 )
 
 
@@ -80,6 +81,16 @@ class ProfileListRetrieveSerializer(ProfileSerializer):
 
     class Meta(ProfileSerializer.Meta):
         fields = ProfileSerializer.Meta.fields + ("followers",)
+
+
+class CommentSerializer(serializers.ModelSerializer):
+    user = serializers.HiddenField(
+        default=serializers.CurrentUserDefault()
+    )
+
+    class Meta:
+        model = Comment
+        fields = ("id", "content", "post", "user")
 
 
 class PostSerializer(serializers.ModelSerializer):
