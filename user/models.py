@@ -174,8 +174,8 @@ class Like(models.Model):
     class Meta:
         constraints = (
             constraints.UniqueConstraint(
-                fields=("post", "user"),
-                name="post_user_unique"
+                fields=("post", "profile"),
+                name="post_profile_unique"
             ),
         )
 
