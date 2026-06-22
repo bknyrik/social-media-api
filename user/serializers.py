@@ -13,6 +13,12 @@ from user.models import (
 User = get_user_model()
 
 
+class CurrentUserProfileDefault(serializers.CurrentUserDefault):
+
+    def __call__(self, serializer_field: serializers.Field) -> Profile:
+        return super().__call__(serializer_field).profile
+
+
 class HashtagSerializer(serializers.ModelSerializer):
     class Meta:
         model = Hashtag
