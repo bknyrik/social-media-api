@@ -84,7 +84,7 @@ class Profile(models.Model):
         ordering = ("username",)
 
     def __str__(self) -> str:
-        return self.username
+        return f"{self.username} {self.first_name} {self.last_name}"
 
 
 class Hashtag(models.Model):
