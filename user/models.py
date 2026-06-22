@@ -149,8 +149,8 @@ class Comment(models.Model):
         on_delete=models.CASCADE,
         related_name="comments"
     )
-    user = models.ForeignKey(
-        settings.AUTH_USER_MODEL,
+    profile = models.ForeignKey(
+        Profile,
         on_delete=models.CASCADE,
         related_name="comments"
     )
