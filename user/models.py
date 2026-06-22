@@ -76,7 +76,7 @@ class Profile(models.Model):
     )
     followings = models.ManyToManyField(
         "Profile",
-        related_name="following_profiles",
+        related_name="followers",
         blank=True,
     )
 
