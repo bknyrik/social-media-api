@@ -46,9 +46,6 @@ class UserSerializer(serializers.ModelSerializer):
 
 
 class RegisterUserSerializer(UserSerializer):
-    class Meta(UserSerializer.Meta):
-        fields = UserSerializer.Meta.fields[:-2]
-
     def create(self, validated_data: dict) -> User:
         return User.objects.create_user(**validated_data)
 
