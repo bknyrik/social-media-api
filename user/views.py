@@ -49,6 +49,16 @@ class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
         return self.request.user.profile
 
 
+class CommentViewSet(viewsets.ModelViewSet):
+    queryset = models.Comment.objects.all()
+
+    def get_serializer_class(self) -> type[serializers.CommentSerializer]:
+        if self.action in ("list", "retrieve"):
+            return serializers.CommentListRetrieveSerializer
+
+        return serializers.CommentSerializer
+
+
 class PostViewSet(viewsets.ModelViewSet):
     queryset = models.Post.objects.prefetch_related(
         "hashtags",
