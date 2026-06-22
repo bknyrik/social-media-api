@@ -93,6 +93,10 @@ class CommentSerializer(serializers.ModelSerializer):
         fields = ("id", "content", "post", "user")
 
 
+class CommentListRetrieveSerializer(CommentSerializer):
+    post = serializers.StringRelatedField()
+
+
 class PostSerializer(serializers.ModelSerializer):
     user = serializers.HiddenField(
         default=serializers.CurrentUserDefault()
