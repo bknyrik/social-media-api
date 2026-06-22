@@ -25,8 +25,6 @@ class UserSerializer(serializers.ModelSerializer):
             "id",
             "email",
             "password",
-            "followers",
-            "followings"
         )
         extra_kwargs = {
             "password": {
