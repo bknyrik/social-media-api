@@ -24,7 +24,10 @@ class HashtagViewSet(viewsets.ModelViewSet):
 
 
 class ProfileViewSet(viewsets.ModelViewSet):
-    queryset = models.Profile.objects.all()
+    queryset = models.Profile.objects.prefetch_related(
+        "followings",
+        "followers"
+    )
 
     def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
         if self.action in ("list", "retrieve"):
