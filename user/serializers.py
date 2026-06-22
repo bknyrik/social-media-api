@@ -71,6 +71,7 @@ class ProfileSerializer(serializers.ModelSerializer):
             "marital_status",
             "image",
             "created_at",
+            "followings",
             "user"
         )
 
