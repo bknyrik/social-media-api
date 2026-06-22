@@ -76,6 +76,7 @@ class ProfileSerializer(serializers.ModelSerializer):
 class ProfileListRetrieveSerializer(ProfileSerializer):
     gender = serializers.StringRelatedField(source="get_gender_display")
     marital_status = serializers.StringRelatedField(source="get_marital_status_display")
+    followings = serializers.StringRelatedField(many=True)
 
 
 class PostSerializer(serializers.ModelSerializer):
