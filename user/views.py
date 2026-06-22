@@ -8,7 +8,7 @@ User = get_user_model()
 
 
 class RegisterUserAPIView(generics.CreateAPIView):
-    serializer_class = serializers.RegisterUserSerializer
+    serializer_class = serializers.UserSerializer
 
 
 class ManageUserAPIView(generics.RetrieveUpdateAPIView):
