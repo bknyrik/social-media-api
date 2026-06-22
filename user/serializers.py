@@ -140,8 +140,10 @@ class PostListRetrieveSerializer(PostSerializer):
 
 
 class LikeSerializer(serializers.ModelSerializer):
-    user = serializers.HiddenField(default=serializers.CurrentUserDefault())
+    profile = serializers.HiddenField(
+        default=CurrentUserProfileDefault()
+    )
 
     class Meta:
         model = Like
-        fields = ("id", "post", "user")
+        fields = ("id", "post", "profile")
