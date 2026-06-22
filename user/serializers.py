@@ -77,6 +77,10 @@ class ProfileListRetrieveSerializer(ProfileSerializer):
     gender = serializers.StringRelatedField(source="get_gender_display")
     marital_status = serializers.StringRelatedField(source="get_marital_status_display")
     followings = serializers.StringRelatedField(many=True)
+    followers = serializers.StringRelatedField(many=True)
+
+    class Meta(ProfileSerializer.Meta):
+        fields = ProfileSerializer.Meta.fields + ("followers",)
 
 
 class PostSerializer(serializers.ModelSerializer):
