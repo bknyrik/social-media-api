@@ -74,11 +74,6 @@ class Profile(models.Model):
         on_delete=models.CASCADE,
         related_name="profile"
     )
-    followers = models.ManyToManyField(
-        "Profile",
-        related_name="follower_profiles",
-        blank=True,
-    )
     followings = models.ManyToManyField(
         "Profile",
         related_name="following_profiles",
