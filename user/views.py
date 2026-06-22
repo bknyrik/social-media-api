@@ -50,7 +50,11 @@ class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
 
 
 class PostViewSet(viewsets.ModelViewSet):
-    queryset = models.Post.objects.all()
+    queryset = models.Post.objects.prefetch_related(
+        "hashtags",
+        "likes",
+        "comments"
+    )
 
     def get_serializer_class(self) -> type[serializers.PostSerializer]:
         if self.action in ("list", "retrieve"):
