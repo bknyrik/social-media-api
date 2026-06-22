@@ -49,11 +49,6 @@ class UserSerializer(serializers.ModelSerializer):
         return user
 
 
-class RegisterUserSerializer(UserSerializer):
-    def create(self, validated_data: dict) -> User:
-        return User.objects.create_user(**validated_data)
-
-
 class ProfileSerializer(serializers.ModelSerializer):
     user = serializers.HiddenField(
         default=serializers.CurrentUserDefault()
