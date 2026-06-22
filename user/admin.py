@@ -74,5 +74,5 @@ class PostAdmin(admin.ModelAdmin):
 
 
 admin.site.register(Hashtag)
-admin.site.register(Comment, list_display=("user", "content", "post"))
-admin.site.register(Like, list_display=("user", "post"))
+admin.site.register(Comment, list_display=("profile", "content", "post"))
+admin.site.register(Like, list_display=("profile", "post"))
