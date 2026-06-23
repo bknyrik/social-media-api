@@ -30,7 +30,7 @@ urlpatterns = [
     path("register/", RegisterUserAPIView.as_view(), name="user-register"),
     path("me/", ManageUserAPIView.as_view(), name="user-manage"),
     path(
-        "me/profile/",
+        "me-profile/",
         ManageUserProfileAPIView.as_view(),
         name="user-manage-profile"
     ),
