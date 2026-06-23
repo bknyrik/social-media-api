@@ -75,6 +75,7 @@ class PostViewSet(viewsets.ModelViewSet):
         "likes",
         "comments"
     )
+    filterset_class = filters.PostFilterSet
 
     def get_serializer_class(self) -> type[serializers.PostSerializer]:
         if self.action in ("list", "retrieve"):
