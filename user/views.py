@@ -22,6 +22,7 @@ class ManageUserAPIView(generics.RetrieveUpdateAPIView):
 class HashtagViewSet(viewsets.ModelViewSet):
     queryset = models.Hashtag.objects.all()
     serializer_class = serializers.HashtagSerializer
+    pagination_class = pagination.HashtagPaginationSet
 
 
 class ProfileViewSet(viewsets.ModelViewSet):
