@@ -2,7 +2,7 @@ from django.db.models import QuerySet
 from django.contrib.auth import get_user_model
 from rest_framework import generics, viewsets, mixins
 
-from user import serializers, models, filters
+from user import serializers, models, filters, pagination
 
 
 User = get_user_model()
@@ -30,6 +30,7 @@ class ProfileViewSet(viewsets.ModelViewSet):
         "followers"
     )
     filterset_class = filters.ProfileFilterSet
+    pagination_class = pagination.ProfilePaginationSet
 
     def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
         if self.action in ("list", "retrieve"):
