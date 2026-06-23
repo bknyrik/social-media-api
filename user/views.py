@@ -1,6 +1,7 @@
 from django.db.models import QuerySet
 from django.contrib.auth import get_user_model
-from rest_framework import generics, viewsets, mixins, permissions
+from rest_framework import generics, viewsets, mixins
+from rest_framework.permissions import IsAuthenticated
 
 from user import serializers, models, filters, pagination
 
@@ -14,7 +15,7 @@ class RegisterUserAPIView(generics.CreateAPIView):
 
 class ManageUserAPIView(generics.RetrieveUpdateAPIView):
     serializer_class = serializers.UserSerializer
-    permission_classes = (permissions.IsAuthenticated,)
+    permission_classes = (IsAuthenticated,)
 
     def get_object(self) -> User:
         return self.request.user
@@ -43,7 +44,7 @@ class ProfileViewSet(viewsets.ModelViewSet):
 
 class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = models.Profile.objects.all()
-    permission_classes = (permissions.IsAuthenticated,)
+    permission_classes = (IsAuthenticated,)
 
     def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
         if self.request.method == "GET":
@@ -99,7 +100,7 @@ class LikeViewSet(
 ):
     queryset = models.Like.objects.select_related("post")
     pagination_class = pagination.LikePaginationSet
-    permission_classes = (permissions.IsAuthenticated,)
+    permission_classes = (IsAuthenticated,)
 
     def get_queryset(self) -> QuerySet[models.Like]:
         return self.queryset.filter(profile_id=self.request.user.profile.id)
