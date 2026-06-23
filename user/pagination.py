@@ -8,3 +8,8 @@ class BasePaginationSet(PageNumberPagination):
 class ProfilePaginationSet(BasePaginationSet):
     page_size = 10
     max_page_size = 20
+
+
+class PostPaginationSet(BasePaginationSet):
+    page_size = 15
+    max_page_size = 30
