@@ -78,6 +78,7 @@ class PostViewSet(viewsets.ModelViewSet):
         "comments"
     )
     filterset_class = filters.PostFilterSet
+    pagination_class = pagination.PostPaginationSet
 
     def get_serializer_class(self) -> type[serializers.PostSerializer]:
         if self.action in ("list", "retrieve"):
