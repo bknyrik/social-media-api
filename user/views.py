@@ -1,7 +1,10 @@
 from django.db.models import QuerySet
 from django.contrib.auth import get_user_model
 from rest_framework import generics, viewsets, mixins
-from rest_framework.permissions import IsAuthenticated
+from rest_framework.permissions import (
+    IsAuthenticated,
+    IsAdminUser
+)
 
 from user import serializers, models, filters, pagination
 from user.permissions import IsAdminOrAnonymous
@@ -27,6 +30,7 @@ class HashtagViewSet(viewsets.ModelViewSet):
     queryset = models.Hashtag.objects.all()
     serializer_class = serializers.HashtagSerializer
     pagination_class = pagination.HashtagPaginationSet
+    permission_classes = (IsAdminUser,)
 
 
 class ProfileViewSet(viewsets.ModelViewSet):
