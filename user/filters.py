@@ -34,6 +34,29 @@ class ProfileFilterSet(FilterSet):
         field_name="birth_date",
         label="Filter by birth date"
     )
+    followings = filters.BooleanFilter(
+        field_name="followers__id",
+        label="Filter by followings of current user",
+        method="filter_by_current_user"
+    )
+    followers = filters.BooleanFilter(
+        field_name="followings__id",
+        label="Filter by followers of current user",
+        method="filter_by_current_user"
+    )
+
+    def filter_by_current_user(
+        self,
+        queryset: QuerySet[models.Profile],
+        name: str,
+        value: bool
+    ) -> QuerySet[models.Profile]:
+        if value:
+            queryset = queryset.filter(
+                **{name: self.request.user.profile.id}
+            )
+
+        return queryset
 
 
 class PostFilterSet(FilterSet):
