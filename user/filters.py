@@ -107,15 +107,4 @@ class PostFilterSet(FilterSet):
         method="filter_by_current_user",
     )
 
-    def filter_by_current_user(
-        self,
-        queryset: QuerySet[models.Post],
-        name: str,
-        value: bool
-    ) -> QuerySet[models.Post]:
-        if value:
-            queryset = queryset.filter(
-                **{name: self.request.user.profile.id}
-            )
-
-        return queryset
+    filter_by_current_user = _filter_queryset_by_current_user_lookup
