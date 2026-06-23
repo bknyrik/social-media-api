@@ -123,9 +123,9 @@ class PostSerializer(serializers.ModelSerializer):
 
 
 class PostListRetrieveSerializer(PostSerializer):
-    hashtags = serializers.CharField(
+    hashtags = serializers.StringRelatedField(
         read_only=True,
-        source="hashtags_display"
+        many=True
     )
     likes = serializers.IntegerField(
         read_only=True,
