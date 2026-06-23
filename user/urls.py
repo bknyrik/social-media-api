@@ -16,7 +16,8 @@ from user.views import (
     LikePostAPIView,
     UnlikePostAPIView,
     HashtagViewSet,
-    CommentViewSet
+    CommentViewSet,
+    LikeViewSet
 )
 
 
@@ -25,6 +26,7 @@ router.register("profiles", ProfileViewSet)
 router.register("posts", PostViewSet)
 router.register("hashtags", HashtagViewSet)
 router.register("comments", CommentViewSet)
+router.register("likes", LikeViewSet)
 
 urlpatterns = [
     path("register/", RegisterUserAPIView.as_view(), name="user-register"),
