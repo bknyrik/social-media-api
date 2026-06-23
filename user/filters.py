@@ -1,3 +1,4 @@
+from django.db.models import QuerySet, Q
 from django_filters.rest_framework import FilterSet
 from django_filters import filters
 
@@ -33,3 +34,54 @@ class ProfileFilterSet(FilterSet):
         field_name="birth_date",
         label="Filter by birth date"
     )
+
+
+class PostFilterSet(FilterSet):
+
+    class Meta:
+        model = models.Post
+        fields = (
+            "title",
+            "created_at",
+            "hashtags",
+            "by_current_user",
+            "liked_by_current_user"
+        )
+
+    title = filters.CharFilter(
+        field_name="title",
+        lookup_expr="icontains",
+        label="Filter by characters in title in any case"
+    )
+    created_at = filters.DateTimeFilter(
+        field_name="created_at",
+        label="Filter by date of post creation",
+    )
+    hashtags = filters.ModelMultipleChoiceFilter(
+        queryset=models.Hashtag.objects.all(),
+        field_name="hashtags",
+        label="Filter by hashtags",
+    )
+    by_current_user = filters.BooleanFilter(
+        field_name="profile_id",
+        label="Filter by current user",
+        method="filter_by_current_user"
+    )
+    liked_by_current_user = filters.BooleanFilter(
+        field_name="likes__profile_id",
+        label="Filter by current user that has liked",
+        method="filter_by_current_user",
+    )
+
+    def filter_by_current_user(
+        self,
+        queryset: QuerySet[models.Post],
+        name: str,
+        value: bool
+    ) -> QuerySet[models.Post]:
+        if value:
+            queryset = queryset.filter(
+                **{name: self.request.user.profile.id}
+            )
+
+        return queryset
