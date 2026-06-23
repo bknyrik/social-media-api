@@ -14,6 +14,7 @@ class RegisterUserAPIView(generics.CreateAPIView):
 
 class ManageUserAPIView(generics.RetrieveUpdateAPIView):
     serializer_class = serializers.UserSerializer
+    permission_classes = (permissions.IsAuthenticated,)
 
     def get_object(self) -> User:
         return self.request.user
