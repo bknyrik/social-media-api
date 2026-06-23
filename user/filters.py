@@ -1,4 +1,4 @@
-from django.db.models import QuerySet, Q
+from django.db.models import QuerySet
 from django_filters.rest_framework import FilterSet
 from django_filters import filters
 
@@ -44,6 +44,7 @@ class PostFilterSet(FilterSet):
             "title",
             "created_at",
             "hashtags",
+            "followings",
             "by_current_user",
             "liked_by_current_user"
         )
@@ -61,6 +62,11 @@ class PostFilterSet(FilterSet):
         queryset=models.Hashtag.objects.all(),
         field_name="hashtags",
         label="Filter by hashtags",
+    )
+    followings = filters.BooleanFilter(
+        field_name="profile__followers__id",
+        label="Filter by followings",
+        method="filter_by_current_user"
     )
     by_current_user = filters.BooleanFilter(
         field_name="profile_id",
