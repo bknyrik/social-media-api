@@ -55,6 +55,7 @@ class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
 class CommentViewSet(viewsets.ModelViewSet):
     queryset = models.Comment.objects.select_related("post")
     filterset_fields = ("post",)
+    pagination_class = pagination.CommentPaginationSet
 
     def get_queryset(self) -> QuerySet[models.Comment]:
         queryset = self.queryset
