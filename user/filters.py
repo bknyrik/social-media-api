@@ -21,11 +21,13 @@ class ProfileFilterSet(FilterSet):
     )
     gender = filters.ChoiceFilter(
         field_name="gender",
-        label="Filter by gender"
+        label="Filter by gender",
+        choices=models.Profile.GenderChoices
     )
     marital_status = filters.ChoiceFilter(
         field_name="marital_status",
-        label="Filter by marital_status"
+        label="Filter by marital_status",
+        choices=models.Profile.MaritalStatusChoices
     )
     birth_date = filters.DateFilter(
         field_name="birth_date",
