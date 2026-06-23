@@ -36,7 +36,12 @@ class HashtagViewSet(viewsets.ModelViewSet):
     permission_classes = (IsAdminUser,)
 
 
-class ProfileViewSet(viewsets.ModelViewSet):
+class ProfileViewSet(
+    mixins.CreateModelMixin,
+    mixins.RetrieveModelMixin,
+    mixins.ListModelMixin,
+    viewsets.GenericViewSet
+):
     queryset = models.Profile.objects.prefetch_related(
         "followings",
         "followers"
