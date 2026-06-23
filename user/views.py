@@ -100,11 +100,3 @@ class LikeViewSet(
             return serializers.LikeListSerializer
 
         return serializers.LikeSerializer
-
-
-class LikePostAPIView(generics.CreateAPIView):
-    serializer_class = serializers.LikeSerializer
-
-
-class UnlikePostAPIView(generics.DestroyAPIView):
-    queryset = models.Like.objects.all()
