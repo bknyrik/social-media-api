@@ -9,7 +9,8 @@ from rest_framework.permissions import (
 from user import serializers, models, filters, pagination
 from user.permissions import (
     IsAdminOrAnonymous,
-    UserHasProfile
+    UserHasProfile,
+    UserDoesntHaveProfileOrReadOnly
 )
 
 
@@ -48,6 +49,7 @@ class ProfileViewSet(
     )
     filterset_class = filters.ProfileFilterSet
     pagination_class = pagination.ProfilePaginationSet
+    permission_classes = (UserDoesntHaveProfileOrReadOnly,)
 
     def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
         if self.action in ("list", "retrieve"):
