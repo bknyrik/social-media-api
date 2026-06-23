@@ -13,3 +13,8 @@ class ProfilePaginationSet(BasePaginationSet):
 class PostPaginationSet(BasePaginationSet):
     page_size = 15
     max_page_size = 30
+
+
+class CommentPaginationSet(BasePaginationSet):
+    page_size = 20
+    max_page_size = 30
