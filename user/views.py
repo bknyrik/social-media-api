@@ -4,6 +4,7 @@ from rest_framework import generics, viewsets, mixins
 from rest_framework.permissions import IsAuthenticated
 
 from user import serializers, models, filters, pagination
+from user.permissions import IsAdminOrAnonymous
 
 
 User = get_user_model()
@@ -11,6 +12,7 @@ User = get_user_model()
 
 class RegisterUserAPIView(generics.CreateAPIView):
     serializer_class = serializers.UserSerializer
+    permission_classes = (IsAdminOrAnonymous,)
 
 
 class ManageUserAPIView(generics.RetrieveUpdateAPIView):
