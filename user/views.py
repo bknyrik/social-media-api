@@ -1,6 +1,6 @@
 from django.db.models import QuerySet
 from django.contrib.auth import get_user_model
-from rest_framework import generics, viewsets
+from rest_framework import generics, viewsets, mixins
 
 from user import serializers, models, filters
 
@@ -82,6 +82,24 @@ class PostViewSet(viewsets.ModelViewSet):
             return serializers.PostListRetrieveSerializer
 
         return serializers.PostSerializer
+
+
+class LikeViewSet(
+    mixins.ListModelMixin,
+    mixins.CreateModelMixin,
+    mixins.DestroyModelMixin,
+    viewsets.GenericViewSet
+):
+    queryset = models.Like.objects.select_related("post")
+
+    def get_queryset(self) -> QuerySet[models.Like]:
+        return self.queryset.filter(profile_id=self.request.user.profile.id)
+
+    def get_serializer_class(self) -> type[serializers.LikeSerializer]:
+        if self.action == "list":
+            return serializers.LikeListSerializer
+
+        return serializers.LikeSerializer
 
 
 class LikePostAPIView(generics.CreateAPIView):
