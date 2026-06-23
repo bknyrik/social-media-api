@@ -15,3 +15,15 @@ class IsAdminOrAnonymous(BasePermission):
             (request.user.is_authenticated and request.user.is_staff)
             or request.user.is_anonymous
         )
+
+
+class UserHasProfile(BasePermission):
+
+    def has_permission(self, request: Request, view: "APIView") -> bool:
+        return bool(
+            request.method in ("GET", "PUT", "PATCH", "DELETE")
+            and (
+                request.user.is_authenticated
+                and hasattr(request.user, "profile")
+            )
+        )
