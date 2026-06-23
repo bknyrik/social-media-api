@@ -101,6 +101,7 @@ class CommentSerializer(serializers.ModelSerializer):
 
 class CommentListRetrieveSerializer(CommentSerializer):
     post = serializers.StringRelatedField()
+    profile = serializers.StringRelatedField()
 
 
 class PostSerializer(serializers.ModelSerializer):
