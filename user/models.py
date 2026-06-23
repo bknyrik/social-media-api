@@ -139,7 +139,7 @@ class Post(models.Model):
         return ", ".join(str(hashtag) for hashtag in self.hashtags.all())
 
     def __str__(self) -> str:
-        return self.title
+        return f"{self.title} ({self.profile})"
 
 
 class Comment(models.Model):
