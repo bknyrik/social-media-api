@@ -151,3 +151,7 @@ class LikeSerializer(serializers.ModelSerializer):
     class Meta:
         model = Like
         fields = ("id", "post", "profile")
+
+
+class LikeListSerializer(LikeSerializer):
+    post = serializers.StringRelatedField()
