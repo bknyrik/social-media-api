@@ -50,7 +50,7 @@ class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
 
 
 class CommentViewSet(viewsets.ModelViewSet):
-    queryset = models.Comment.objects.all()
+    queryset = models.Comment.objects.select_related("post")
 
     def get_serializer_class(self) -> type[serializers.CommentSerializer]:
         if self.action in ("list", "retrieve"):
