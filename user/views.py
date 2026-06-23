@@ -2,7 +2,7 @@ from django.db.models import QuerySet
 from django.contrib.auth import get_user_model
 from rest_framework import generics, viewsets
 
-from user import serializers, models
+from user import serializers, models, filters
 
 
 User = get_user_model()
@@ -29,6 +29,7 @@ class ProfileViewSet(viewsets.ModelViewSet):
         "followings",
         "followers"
     )
+    filterset_class = filters.ProfileFilterSet
 
     def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
         if self.action in ("list", "retrieve"):
