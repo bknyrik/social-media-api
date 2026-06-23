@@ -1,6 +1,6 @@
 from django.db.models import QuerySet
 from django.contrib.auth import get_user_model
-from rest_framework import generics, viewsets, mixins
+from rest_framework import generics, viewsets, mixins, permissions
 
 from user import serializers, models, filters, pagination
 
@@ -97,6 +97,7 @@ class LikeViewSet(
 ):
     queryset = models.Like.objects.select_related("post")
     pagination_class = pagination.LikePaginationSet
+    permission_classes = (permissions.IsAuthenticated,)
 
     def get_queryset(self) -> QuerySet[models.Like]:
         return self.queryset.filter(profile_id=self.request.user.profile.id)
