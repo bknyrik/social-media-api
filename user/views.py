@@ -7,7 +7,10 @@ from rest_framework.permissions import (
 )
 
 from user import serializers, models, filters, pagination
-from user.permissions import IsAdminOrAnonymous
+from user.permissions import (
+    IsAdminOrAnonymous,
+    UserHasProfile
+)
 
 
 User = get_user_model()
@@ -50,7 +53,7 @@ class ProfileViewSet(viewsets.ModelViewSet):
 
 class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = models.Profile.objects.all()
-    permission_classes = (IsAuthenticated,)
+    permission_classes = (UserHasProfile,)
 
     def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
         if self.request.method == "GET":
