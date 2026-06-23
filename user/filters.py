@@ -1,8 +1,24 @@
+from __future__ import annotations
+
 from django.db.models import QuerySet
 from django_filters.rest_framework import FilterSet
 from django_filters import filters
 
 from user import models
+
+
+def _filter_queryset_by_current_user_lookup(
+    filterset: FilterSet,
+    queryset: QuerySet,
+    name: str,
+    value: bool
+) -> QuerySet:
+    if value:
+        queryset = queryset.filter(
+            **{name: filterset.request.user.profile.id}
+        )
+
+    return queryset
 
 
 class ProfileFilterSet(FilterSet):
