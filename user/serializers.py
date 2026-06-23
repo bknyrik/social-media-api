@@ -137,6 +137,7 @@ class PostListRetrieveSerializer(PostSerializer):
         read_only=True,
         source="comments.count"
     )
+    profile = serializers.StringRelatedField()
 
     class Meta(PostSerializer.Meta):
         fields = PostSerializer.Meta.fields + ("likes", "comments")
