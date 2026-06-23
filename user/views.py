@@ -1,3 +1,4 @@
+from django.db.models import QuerySet
 from django.contrib.auth import get_user_model
 from rest_framework import generics, viewsets
 
@@ -51,6 +52,14 @@ class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
 
 class CommentViewSet(viewsets.ModelViewSet):
     queryset = models.Comment.objects.select_related("post")
+
+    def get_queryset(self) -> QuerySet[models.Comment]:
+        queryset = self.queryset
+
+        if self.action == "list":
+            queryset = queryset.select_related("profile")
+
+        return queryset
 
     def get_serializer_class(self) -> type[serializers.CommentSerializer]:
         if self.action in ("list", "retrieve"):
