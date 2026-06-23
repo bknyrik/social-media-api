@@ -34,8 +34,8 @@ urlpatterns = [
         ManageUserProfileAPIView.as_view(),
         name="user-manage-profile"
     ),
-    path("like-post/", LikePostAPIView.as_view(), name="like-post"),
-    path("unlike-post/<int:pk>/", UnlikePostAPIView.as_view(), name="unlike-post"),
+    path("like/post/", LikePostAPIView.as_view(), name="like-post"),
+    path("unlike/<int:pk>/post/", UnlikePostAPIView.as_view(), name="unlike-post"),
     path("auth/token/obtain/", TokenObtainPairView.as_view(), name="token-obtain"),
     path("auth/token/refresh/", TokenRefreshView.as_view(), name="token-refresh"),
     path("auth/token/verify/", TokenVerifyView.as_view(), name="token-verify"),
