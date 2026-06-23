@@ -96,6 +96,7 @@ class LikeViewSet(
     viewsets.GenericViewSet
 ):
     queryset = models.Like.objects.select_related("post")
+    pagination_class = pagination.LikePaginationSet
 
     def get_queryset(self) -> QuerySet[models.Like]:
         return self.queryset.filter(profile_id=self.request.user.profile.id)
