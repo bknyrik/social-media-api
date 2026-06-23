@@ -18,3 +18,8 @@ class PostPaginationSet(BasePaginationSet):
 class CommentPaginationSet(BasePaginationSet):
     page_size = 20
     max_page_size = 30
+
+
+class HashtagPaginationSet(BasePaginationSet):
+    page_size = 20
+    max_page_size = 30
