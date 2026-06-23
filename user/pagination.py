@@ -23,3 +23,8 @@ class CommentPaginationSet(BasePaginationSet):
 class HashtagPaginationSet(BasePaginationSet):
     page_size = 20
     max_page_size = 30
+
+
+class LikePaginationSet(BasePaginationSet):
+    page_size = 25
+    max_page_size = 40
