@@ -46,3 +46,21 @@ class UserDoesntHaveProfileOrReadOnly(BasePermission):
                 )
             )
         )
+
+
+class OwnToUserProfileOrHasProfileToCreateOrReadOnly(BasePermission):
+
+    def has_permission(self, request: Request, view: "APIView") -> bool:
+        return bool(
+            (
+                request.user.is_authenticated
+                and hasattr(request.user, "profile")
+                and request.method in ("PUT", "PATCH", "DELETE")
+                and view.get_object().profile.id == request.user.profile.id
+            )
+            or (
+                request.user.is_authenticated and request.method == "POST"
+                and hasattr(request.user, "profile")
+            )
+            or request.method in SAFE_METHODS
+        )
