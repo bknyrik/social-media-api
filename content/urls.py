@@ -2,6 +2,7 @@ from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 
 from user.views import (
+    ManageUserProfileAPIView,
     ProfileViewSet,
     PostViewSet,
     HashtagViewSet,
@@ -19,6 +20,11 @@ router.register("likes", LikeViewSet)
 
 
 urlpatterns = [
+    path(
+        "me-profile/",
+        ManageUserProfileAPIView.as_view(),
+        name="user-manage-profile"
+    ),
     path("", include(router.urls))
 ]
 
