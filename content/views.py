@@ -21,7 +21,7 @@ class HashtagViewSet(viewsets.ModelViewSet):
 
 class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = models.Profile.objects.all()
-    permission_classes = (permissions.UserHasProfile,)
+    permission_classes = (permissions.HasProfile,)
 
     def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
         if self.request.method == "GET":
