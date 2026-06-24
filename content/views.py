@@ -7,10 +7,9 @@ from rest_framework import (
 )
 
 from user import (
-    filters,
     permissions
 )
-from content import models, serializers, pagination
+from content import models, serializers, pagination, filters
 
 
 class HashtagViewSet(viewsets.ModelViewSet):
