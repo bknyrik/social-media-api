@@ -8,6 +8,7 @@ from django.contrib.auth.validators import UnicodeUsernameValidator
 from django.core.validators import RegexValidator
 from django.utils.translation import gettext as _
 from django.utils.text import slugify
+from django.utils import timezone
 from django.db import models
 from django.db.models import constraints
 
@@ -111,7 +112,10 @@ class Hashtag(models.Model):
 class Post(models.Model):
     title = models.CharField(max_length=64)
     content = models.TextField()
-    created_at = models.DateTimeField(auto_now_add=True)
+    created_at = models.DateTimeField(
+        blank=True,
+        default=timezone.now
+    )
     image = models.ImageField(
         null=True,
         blank=True,
