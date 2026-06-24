@@ -22,6 +22,20 @@ class HashtagViewSet(viewsets.ModelViewSet):
     permission_classes = (drf_permissions.IsAdminUser,)
 
 
+class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = models.Profile.objects.all()
+    permission_classes = (permissions.UserHasProfile,)
+
+    def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
+        if self.request.method == "GET":
+            return serializers.ProfileListRetrieveSerializer
+
+        return serializers.ProfileSerializer
+
+    def get_object(self) -> models.Profile:
+        return self.request.user.profile
+
+
 class ProfileViewSet(
     mixins.CreateModelMixin,
     mixins.RetrieveModelMixin,
