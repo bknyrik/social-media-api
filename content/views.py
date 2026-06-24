@@ -27,11 +27,11 @@ class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = models.Profile.objects.all()
     permission_classes = (permissions.UserHasProfile,)
 
-    def get_serializer_class(self) -> type[user_serializers.ProfileSerializer]:
+    def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
         if self.request.method == "GET":
-            return user_serializers.ProfileListRetrieveSerializer
+            return serializers.ProfileListRetrieveSerializer
 
-        return user_serializers.ProfileSerializer
+        return serializers.ProfileSerializer
 
     def get_object(self) -> models.Profile:
         return self.request.user.profile
@@ -51,11 +51,11 @@ class ProfileViewSet(
     pagination_class = pagination.ProfilePaginationSet
     permission_classes = (permissions.UserDoesntHaveProfileOrReadOnly,)
 
-    def get_serializer_class(self) -> type[user_serializers.ProfileSerializer]:
+    def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
         if self.action in ("list", "retrieve"):
-            return user_serializers.ProfileListRetrieveSerializer
+            return serializers.ProfileListRetrieveSerializer
 
-        return user_serializers.ProfileSerializer
+        return serializers.ProfileSerializer
 
 
 class CommentViewSet(viewsets.ModelViewSet):
