@@ -30,34 +30,6 @@ class ManageUserAPIView(generics.RetrieveUpdateAPIView):
         return self.request.user
 
 
-class HashtagViewSet(viewsets.ModelViewSet):
-    queryset = models.Hashtag.objects.all()
-    serializer_class = serializers.HashtagSerializer
-    pagination_class = pagination.HashtagPaginationSet
-    permission_classes = (IsAdminUser,)
-
-
-class ProfileViewSet(
-    mixins.CreateModelMixin,
-    mixins.RetrieveModelMixin,
-    mixins.ListModelMixin,
-    viewsets.GenericViewSet
-):
-    queryset = models.Profile.objects.prefetch_related(
-        "followings",
-        "followers"
-    )
-    filterset_class = filters.ProfileFilterSet
-    pagination_class = pagination.ProfilePaginationSet
-    permission_classes = (UserDoesntHaveProfileOrReadOnly,)
-
-    def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
-        if self.action in ("list", "retrieve"):
-            return serializers.ProfileListRetrieveSerializer
-
-        return serializers.ProfileSerializer
-
-
 class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = models.Profile.objects.all()
     permission_classes = (UserHasProfile,)
