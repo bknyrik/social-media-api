@@ -1,5 +1,4 @@
-from django.urls import path, include
-from rest_framework.routers import DefaultRouter
+from django.urls import path
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
@@ -10,21 +9,9 @@ from rest_framework_simplejwt.views import (
 from user.views import (
     RegisterUserAPIView,
     ManageUserAPIView,
-    ProfileViewSet,
     ManageUserProfileAPIView,
-    PostViewSet,
-    HashtagViewSet,
-    CommentViewSet,
-    LikeViewSet
 )
 
-
-router = DefaultRouter()
-router.register("profiles", ProfileViewSet)
-router.register("posts", PostViewSet)
-router.register("hashtags", HashtagViewSet)
-router.register("comments", CommentViewSet)
-router.register("likes", LikeViewSet)
 
 urlpatterns = [
     path("register/", RegisterUserAPIView.as_view(), name="user-register"),
@@ -38,7 +25,6 @@ urlpatterns = [
     path("auth/token/refresh/", TokenRefreshView.as_view(), name="token-refresh"),
     path("auth/token/verify/", TokenVerifyView.as_view(), name="token-verify"),
     path("auth/token/blacklist/", TokenBlacklistView.as_view(), name="token-blacklist"),
-    path("", include(router.urls))
 ]
 
 app_name = "user"
