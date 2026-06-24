@@ -14,24 +14,14 @@ from django.db.models import constraints
 
 
 def create_custom_image_path(
-    instance: Profile | Post,
+    instance: Profile,
     file_name: str
 ) -> str:
     _, ext = os.path.splitext(file_name)
-
-    if isinstance(instance, Profile):
-        image_category = "profile"
-        dir_name = image_category + "s"
-    else:
-        image_category = "post"
-        dir_name = image_category + "s"
-
-    name = (
-        instance.username if isinstance(instance, Profile)
-        else instance.title
+    return os.path.join(
+        f"upload/images/",
+        f"{slugify(instance.username)}-{uuid.uuid4()}{ext}"
     )
-    file_name = f"{slugify(name)}-{image_category}-{uuid.uuid4()}{ext}"
-    return os.path.join(f"upload/images/{dir_name}/", file_name)
 
 
 class Profile(models.Model):
@@ -115,11 +105,6 @@ class Post(models.Model):
     created_at = models.DateTimeField(
         blank=True,
         default=timezone.now
-    )
-    image = models.ImageField(
-        null=True,
-        blank=True,
-        upload_to=create_custom_image_path
     )
     hashtags = models.ManyToManyField(
         Hashtag,
