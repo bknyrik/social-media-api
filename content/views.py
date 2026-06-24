@@ -71,11 +71,11 @@ class CommentViewSet(viewsets.ModelViewSet):
 
         return queryset
 
-    def get_serializer_class(self) -> type[user_serializers.CommentSerializer]:
+    def get_serializer_class(self) -> type[serializers.CommentSerializer]:
         if self.action in ("list", "retrieve"):
-            return user_serializers.CommentListRetrieveSerializer
+            return serializers.CommentListRetrieveSerializer
 
-        return user_serializers.CommentSerializer
+        return serializers.CommentSerializer
 
 
 class PostViewSet(viewsets.ModelViewSet):

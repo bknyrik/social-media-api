@@ -3,6 +3,12 @@ from rest_framework import serializers
 from user import models
 
 
+class CurrentUserProfileDefault(serializers.CurrentUserDefault):
+
+    def __call__(self, serializer_field: serializers.Field) -> models.Profile:
+        return super().__call__(serializer_field).profile
+
+
 class HashtagSerializer(serializers.ModelSerializer):
     class Meta:
         model = models.Hashtag
@@ -42,3 +48,18 @@ class ProfileListRetrieveSerializer(ProfileSerializer):
 
     class Meta(ProfileSerializer.Meta):
         fields = ProfileSerializer.Meta.fields + ("followers",)
+
+
+class CommentSerializer(serializers.ModelSerializer):
+    profile = serializers.HiddenField(
+        default=CurrentUserProfileDefault()
+    )
+
+    class Meta:
+        model = models.Comment
+        fields = ("id", "content", "post", "profile")
+
+
+class CommentListRetrieveSerializer(CommentSerializer):
+    post = serializers.StringRelatedField()
+    profile = serializers.StringRelatedField()
