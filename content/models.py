@@ -139,6 +139,11 @@ class Post(models.Model):
         return f"{self.title} ({self.profile})"
 
 
+class PostCreation(models.Model):
+    create_at = models.DateTimeField()
+    data = models.JSONField()
+
+
 class Comment(models.Model):
     content = models.TextField()
     post = models.ForeignKey(
