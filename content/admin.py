@@ -36,4 +36,9 @@ class CommentAdmin(admin.ModelAdmin):
     list_display = ("profile", "content", "post")
 
 
+@admin.register(models.Like)
+class LikeAdmin(admin.ModelAdmin):
+    list_display = ("profile", "post")
+
+
 admin.site.register(models.Hashtag)

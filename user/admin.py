@@ -3,10 +3,6 @@ from django.contrib.auth import get_user_model
 from django.contrib import admin
 from django.utils.translation import gettext as _
 
-from content.models import (
-    Like
-)
-
 
 @admin.register(get_user_model())
 class UserAdmin(DjangoUserAdmin):
@@ -38,6 +34,3 @@ class UserAdmin(DjangoUserAdmin):
     list_display = ("email", "is_staff", "is_superuser", "is_active")
     search_fields = ("email",)
     ordering = ("email",)
-
-
-admin.site.register(Like, list_display=("profile", "post"))
