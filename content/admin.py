@@ -29,3 +29,6 @@ class ProfileAdmin(admin.ModelAdmin):
 class PostAdmin(admin.ModelAdmin):
     list_filter = ("created_at",)
     inlines = (CommentInline,)
+
+
+admin.site.register(models.Hashtag)
