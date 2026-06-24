@@ -100,3 +100,17 @@ class PostListRetrieveSerializer(PostSerializer):
 
     class Meta(PostSerializer.Meta):
         fields = PostSerializer.Meta.fields + ("likes", "comments")
+
+
+class LikeSerializer(serializers.ModelSerializer):
+    profile = serializers.HiddenField(
+        default=CurrentUserProfileDefault()
+    )
+
+    class Meta:
+        model = models.Like
+        fields = ("id", "post", "profile")
+
+
+class LikeListSerializer(LikeSerializer):
+    post = serializers.StringRelatedField()

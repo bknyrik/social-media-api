@@ -8,7 +8,6 @@ from rest_framework import (
 
 from user import (
     models,
-    serializers as user_serializers,
     pagination,
     filters,
     permissions
@@ -107,8 +106,8 @@ class LikeViewSet(
     def get_queryset(self) -> QuerySet[models.Like]:
         return self.queryset.filter(profile_id=self.request.user.profile.id)
 
-    def get_serializer_class(self) -> type[user_serializers.LikeSerializer]:
+    def get_serializer_class(self) -> type[serializers.LikeSerializer]:
         if self.action == "list":
-            return user_serializers.LikeListSerializer
+            return serializers.LikeListSerializer
 
-        return user_serializers.LikeSerializer
+        return serializers.LikeSerializer
