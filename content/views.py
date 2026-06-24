@@ -45,7 +45,7 @@ class ProfileViewSet(
     )
     filterset_class = filters.ProfileFilterSet
     pagination_class = pagination.ProfilePaginationSet
-    permission_classes = (permissions.UserDoesntHaveProfileOrReadOnly,)
+    permission_classes = (permissions.DoesntHaveProfileOrReadOnly,)
 
     def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
         if self.action in ("list", "retrieve"):
