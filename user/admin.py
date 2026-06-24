@@ -4,7 +4,6 @@ from django.contrib import admin
 from django.utils.translation import gettext as _
 
 from content.models import (
-    Comment,
     Like
 )
 
@@ -41,5 +40,4 @@ class UserAdmin(DjangoUserAdmin):
     ordering = ("email",)
 
 
-admin.site.register(Comment, list_display=("profile", "content", "post"))
 admin.site.register(Like, list_display=("profile", "post"))

@@ -31,4 +31,9 @@ class PostAdmin(admin.ModelAdmin):
     inlines = (CommentInline,)
 
 
+@admin.register(models.Comment)
+class CommentAdmin(admin.ModelAdmin):
+    list_display = ("profile", "content", "post")
+
+
 admin.site.register(models.Hashtag)
