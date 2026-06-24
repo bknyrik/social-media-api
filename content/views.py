@@ -93,6 +93,9 @@ class PostViewSet(viewsets.ModelViewSet):
         if self.action in ("list", "retrieve"):
             return serializers.PostListRetrieveSerializer
 
+        elif self.action in ("update", "partial_update"):
+            return serializers.PostUpdateSerializer
+
         return serializers.PostSerializer
 
 
