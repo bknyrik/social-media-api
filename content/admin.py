@@ -36,6 +36,7 @@ class PostAdmin(admin.ModelAdmin):
 @admin.register(models.Comment)
 class CommentAdmin(admin.ModelAdmin):
     list_display = ("profile", "content", "post")
+    search_fields = ("post__title",)
 
 
 @admin.register(models.Like)
