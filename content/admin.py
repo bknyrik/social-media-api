@@ -3,11 +3,6 @@ from django.contrib import admin
 from content import models
 
 
-class ProfileInline(admin.TabularInline):
-    model = models.Profile
-    extra = 1
-
-
 class CommentInline(admin.TabularInline):
     model = models.Comment
     extra = 1
