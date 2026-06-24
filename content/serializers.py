@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from user import models
+from content import models
 
 
 class CurrentUserProfileDefault(serializers.CurrentUserDefault):
