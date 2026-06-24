@@ -3,8 +3,11 @@ from rest_framework import (
     generics,
     viewsets,
     mixins,
-    permissions as drf_permissions
+    permissions as drf_permissions,
+    status
 )
+from rest_framework.request import Request
+from rest_framework.response import Response
 
 from user import (
     permissions
@@ -97,6 +100,29 @@ class PostViewSet(viewsets.ModelViewSet):
             return serializers.PostUpdateSerializer
 
         return serializers.PostSerializer
+
+    def create(self, request: Request, *args, **kwargs) -> Response:
+        if request.data["created_at"]:
+            serializer = serializers.PostSerializer(
+                data=request.data,
+                context={"request": request}
+            )
+            serializer.is_valid(raise_exception=True)
+
+            post_data = serializer.data
+            post_data["profile_id"] = request.user.profile.pk
+            create_at = post_data.pop("created_at")
+
+            models.PostCreation.objects.create(
+                create_at=create_at,
+                data=post_data
+            )
+            return Response(
+                data={"accepted": f"Post will be created at {create_at}"},
+                status=status.HTTP_202_ACCEPTED
+            )
+
+        return super().create(request, *args, **kwargs)
 
 
 class LikeViewSet(
