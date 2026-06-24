@@ -1,3 +1,4 @@
+from django.utils.translation import gettext as _
 from rest_framework import serializers
 
 from content import models
@@ -80,6 +81,9 @@ class PostSerializer(serializers.ModelSerializer):
             "hashtags",
             "profile"
         )
+        extra_kwargs = {
+            "created_at": {"label": _("Creation date")}
+        }
 
 
 class PostUpdateSerializer(PostSerializer):
