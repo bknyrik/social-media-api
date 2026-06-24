@@ -29,7 +29,7 @@ class ProfileAdmin(admin.ModelAdmin):
 @admin.register(models.Post)
 class PostAdmin(admin.ModelAdmin):
     list_filter = ("created_at",)
-    inlines = (CommentInline,)
+    inlines = (CommentInline, LikeInline)
     search_fields = ("title",)
 
 
