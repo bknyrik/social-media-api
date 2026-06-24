@@ -1,18 +1,8 @@
 from django.contrib.auth import get_user_model
 from rest_framework import serializers
 
-from user.models import (
-    Profile,
-)
-
 
 User = get_user_model()
-
-
-class CurrentUserProfileDefault(serializers.CurrentUserDefault):
-
-    def __call__(self, serializer_field: serializers.Field) -> Profile:
-        return super().__call__(serializer_field).profile
 
 
 class UserSerializer(serializers.ModelSerializer):
