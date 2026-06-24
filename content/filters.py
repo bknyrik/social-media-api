@@ -15,7 +15,7 @@ class FilterByCurrentUserMixin:
         name: str,
         value: bool
     ) -> QuerySet:
-        if value:
+        if value and hasattr(self.request.user, "profile"):
             queryset = queryset.filter(
                 **{name: self.request.user.profile.id}
             )
