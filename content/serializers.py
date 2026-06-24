@@ -63,3 +63,40 @@ class CommentSerializer(serializers.ModelSerializer):
 class CommentListRetrieveSerializer(CommentSerializer):
     post = serializers.StringRelatedField()
     profile = serializers.StringRelatedField()
+
+
+class PostSerializer(serializers.ModelSerializer):
+    profile = serializers.HiddenField(
+        default=CurrentUserProfileDefault()
+    )
+
+    class Meta:
+        model = models.Post
+        fields = (
+            "id",
+            "title",
+            "content",
+            "created_at",
+            "image",
+            "hashtags",
+            "profile"
+        )
+
+
+class PostListRetrieveSerializer(PostSerializer):
+    hashtags = serializers.StringRelatedField(
+        read_only=True,
+        many=True
+    )
+    likes = serializers.IntegerField(
+        read_only=True,
+        source="likes.count"
+    )
+    comments = serializers.IntegerField(
+        read_only=True,
+        source="comments.count"
+    )
+    profile = serializers.StringRelatedField()
+
+    class Meta(PostSerializer.Meta):
+        fields = PostSerializer.Meta.fields + ("likes", "comments")

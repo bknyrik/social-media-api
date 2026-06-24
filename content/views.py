@@ -87,11 +87,11 @@ class PostViewSet(viewsets.ModelViewSet):
     filterset_class = filters.PostFilterSet
     pagination_class = pagination.PostPaginationSet
 
-    def get_serializer_class(self) -> type[user_serializers.PostSerializer]:
+    def get_serializer_class(self) -> type[serializers.PostSerializer]:
         if self.action in ("list", "retrieve"):
-            return user_serializers.PostListRetrieveSerializer
+            return serializers.PostListRetrieveSerializer
 
-        return user_serializers.PostSerializer
+        return serializers.PostSerializer
 
 
 class LikeViewSet(

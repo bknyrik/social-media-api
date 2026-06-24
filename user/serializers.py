@@ -3,7 +3,6 @@ from rest_framework import serializers
 
 from user.models import (
     Profile,
-    Post,
     Like,
 )
 
@@ -46,43 +45,6 @@ class UserSerializer(serializers.ModelSerializer):
 
         user.save()
         return user
-
-
-class PostSerializer(serializers.ModelSerializer):
-    profile = serializers.HiddenField(
-        default=CurrentUserProfileDefault()
-    )
-
-    class Meta:
-        model = Post
-        fields = (
-            "id",
-            "title",
-            "content",
-            "created_at",
-            "image",
-            "hashtags",
-            "profile"
-        )
-
-
-class PostListRetrieveSerializer(PostSerializer):
-    hashtags = serializers.StringRelatedField(
-        read_only=True,
-        many=True
-    )
-    likes = serializers.IntegerField(
-        read_only=True,
-        source="likes.count"
-    )
-    comments = serializers.IntegerField(
-        read_only=True,
-        source="comments.count"
-    )
-    profile = serializers.StringRelatedField()
-
-    class Meta(PostSerializer.Meta):
-        fields = PostSerializer.Meta.fields + ("likes", "comments")
 
 
 class LikeSerializer(serializers.ModelSerializer):
