@@ -50,7 +50,8 @@ class ProfileFilterSet(FilterByCurrentUserMixin, FilterSet):
     )
     birth_date = filters.DateFilter(
         field_name="birth_date",
-        label="Filter by birth date"
+        label="Filter by birth date",
+        lookup_expr="date"
     )
     followings = filters.BooleanFilter(
         field_name="followers__id",
@@ -85,6 +86,7 @@ class PostFilterSet(FilterByCurrentUserMixin, FilterSet):
     created_at = filters.DateTimeFilter(
         field_name="created_at",
         label="Filter by date of post creation",
+        lookup_expr="date"
     )
     hashtags = filters.ModelMultipleChoiceFilter(
         queryset=models.Hashtag.objects.all(),
