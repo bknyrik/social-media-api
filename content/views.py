@@ -112,16 +112,21 @@ class PostViewSet(viewsets.ModelViewSet):
             )
             serializer.is_valid(raise_exception=True)
 
-            post_data = serializer.data
-            post_data["profile_id"] = request.user.profile.pk
-            create_at = post_data.pop("created_at")
+            post_data = serializer.validated_data
+            post_data["profile_id"] = post_data.pop("profile").pk
+            post_data["hashtags"] = tuple(
+                hashtag.pk for hashtag in post_data["hashtags"]
+            )
+            create_post_at = post_data.pop("created_at")
 
             models.PostDataCreationAt.objects.create(
-                create_at=create_at,
-                data=post_data
+                create_post_at=create_post_at,
+                post_data=post_data
             )
             return Response(
-                data={"accepted": f"Post will be created at {create_at}"},
+                data={
+                    "accepted": f"Post will be created at {create_post_at}"
+                },
                 status=status.HTTP_202_ACCEPTED
             )
 
