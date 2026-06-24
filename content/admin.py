@@ -18,6 +18,7 @@ class ProfileAdmin(admin.ModelAdmin):
         "gender"
     )
     list_filter = ("marital_status", "gender")
+    search_fields = ("username",)
 
 
 @admin.register(models.Post)
