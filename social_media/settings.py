@@ -33,6 +33,14 @@ CELERY_TIMEZONE = "Europe/Kyiv"
 CELERY_TASK_TIME_LIMIT = 30 * 60
 
 
+CELERY_BEAT_SCHEDULE = {
+    "create-post-at-chosen-time": {
+        "task": "content.tasks.create_post_at_chosen_time",
+        "schedule": 60.0
+    }
+}
+
+
 REST_FRAMEWORK = {
     "DEFAULT_AUTHENTICATION_CLASSES": (
         "rest_framework_simplejwt.authentication.JWTAuthentication",
