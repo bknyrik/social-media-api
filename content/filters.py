@@ -7,21 +7,23 @@ from django_filters import filters
 from content import models
 
 
-def _filter_queryset_by_current_user_lookup(
-    filterset: FilterSet,
-    queryset: QuerySet,
-    name: str,
-    value: bool
-) -> QuerySet:
-    if value:
-        queryset = queryset.filter(
-            **{name: filterset.request.user.profile.id}
-        )
+class FilterByCurrentUserMixin:
 
-    return queryset
+    def filter_by_current_user(
+        self,
+        queryset: QuerySet,
+        name: str,
+        value: bool
+    ) -> QuerySet:
+        if value:
+            queryset = queryset.filter(
+                **{name: self.request.user.profile.id}
+            )
+
+        return queryset
 
 
-class ProfileFilterSet(FilterSet):
+class ProfileFilterSet(FilterByCurrentUserMixin, FilterSet):
     class Meta:
         model = models.Profile
         fields = (
@@ -61,10 +63,8 @@ class ProfileFilterSet(FilterSet):
         method="filter_by_current_user"
     )
 
-    filter_by_current_user = _filter_queryset_by_current_user_lookup
 
-
-class PostFilterSet(FilterSet):
+class PostFilterSet(FilterByCurrentUserMixin, FilterSet):
 
     class Meta:
         model = models.Post
@@ -106,5 +106,3 @@ class PostFilterSet(FilterSet):
         label="Filter by current user that has liked",
         method="filter_by_current_user",
     )
-
-    filter_by_current_user = _filter_queryset_by_current_user_lookup
