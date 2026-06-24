@@ -8,11 +8,12 @@ from rest_framework import (
 
 from user import (
     models,
-    serializers,
+    serializers as user_serializers,
     pagination,
     filters,
     permissions
 )
+from content import serializers
 
 
 class HashtagViewSet(viewsets.ModelViewSet):
@@ -26,11 +27,11 @@ class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = models.Profile.objects.all()
     permission_classes = (permissions.UserHasProfile,)
 
-    def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
+    def get_serializer_class(self) -> type[user_serializers.ProfileSerializer]:
         if self.request.method == "GET":
-            return serializers.ProfileListRetrieveSerializer
+            return user_serializers.ProfileListRetrieveSerializer
 
-        return serializers.ProfileSerializer
+        return user_serializers.ProfileSerializer
 
     def get_object(self) -> models.Profile:
         return self.request.user.profile
@@ -50,11 +51,11 @@ class ProfileViewSet(
     pagination_class = pagination.ProfilePaginationSet
     permission_classes = (permissions.UserDoesntHaveProfileOrReadOnly,)
 
-    def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
+    def get_serializer_class(self) -> type[user_serializers.ProfileSerializer]:
         if self.action in ("list", "retrieve"):
-            return serializers.ProfileListRetrieveSerializer
+            return user_serializers.ProfileListRetrieveSerializer
 
-        return serializers.ProfileSerializer
+        return user_serializers.ProfileSerializer
 
 
 class CommentViewSet(viewsets.ModelViewSet):
@@ -70,11 +71,11 @@ class CommentViewSet(viewsets.ModelViewSet):
 
         return queryset
 
-    def get_serializer_class(self) -> type[serializers.CommentSerializer]:
+    def get_serializer_class(self) -> type[user_serializers.CommentSerializer]:
         if self.action in ("list", "retrieve"):
-            return serializers.CommentListRetrieveSerializer
+            return user_serializers.CommentListRetrieveSerializer
 
-        return serializers.CommentSerializer
+        return user_serializers.CommentSerializer
 
 
 class PostViewSet(viewsets.ModelViewSet):
@@ -86,11 +87,11 @@ class PostViewSet(viewsets.ModelViewSet):
     filterset_class = filters.PostFilterSet
     pagination_class = pagination.PostPaginationSet
 
-    def get_serializer_class(self) -> type[serializers.PostSerializer]:
+    def get_serializer_class(self) -> type[user_serializers.PostSerializer]:
         if self.action in ("list", "retrieve"):
-            return serializers.PostListRetrieveSerializer
+            return user_serializers.PostListRetrieveSerializer
 
-        return serializers.PostSerializer
+        return user_serializers.PostSerializer
 
 
 class LikeViewSet(
@@ -106,8 +107,8 @@ class LikeViewSet(
     def get_queryset(self) -> QuerySet[models.Like]:
         return self.queryset.filter(profile_id=self.request.user.profile.id)
 
-    def get_serializer_class(self) -> type[serializers.LikeSerializer]:
+    def get_serializer_class(self) -> type[user_serializers.LikeSerializer]:
         if self.action == "list":
-            return serializers.LikeListSerializer
+            return user_serializers.LikeListSerializer
 
-        return serializers.LikeSerializer
+        return user_serializers.LikeSerializer

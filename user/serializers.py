@@ -5,7 +5,6 @@ from user.models import (
     Profile,
     Post,
     Like,
-    Hashtag,
     Comment
 )
 
@@ -17,12 +16,6 @@ class CurrentUserProfileDefault(serializers.CurrentUserDefault):
 
     def __call__(self, serializer_field: serializers.Field) -> Profile:
         return super().__call__(serializer_field).profile
-
-
-class HashtagSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = Hashtag
-        fields = ("id", "name")
 
 
 class UserSerializer(serializers.ModelSerializer):
