@@ -145,7 +145,7 @@ class Post(models.Model):
 
 class PostDataCreationAt(models.Model):
     create_at = models.DateTimeField()
-    data = models.JSONField()
+    post_data = models.JSONField()
 
 
 class Comment(models.Model):
