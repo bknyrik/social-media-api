@@ -1,3 +1,4 @@
+from django.db.models import QuerySet
 from rest_framework import (
     generics,
     viewsets,
@@ -40,3 +41,59 @@ class ProfileViewSet(
             return serializers.ProfileListRetrieveSerializer
 
         return serializers.ProfileSerializer
+
+
+class CommentViewSet(viewsets.ModelViewSet):
+    queryset = models.Comment.objects.select_related("post")
+    filterset_fields = ("post",)
+    pagination_class = pagination.CommentPaginationSet
+
+    def get_queryset(self) -> QuerySet[models.Comment]:
+        queryset = self.queryset
+
+        if self.action == "list":
+            queryset = queryset.select_related("profile")
+
+        return queryset
+
+    def get_serializer_class(self) -> type[serializers.CommentSerializer]:
+        if self.action in ("list", "retrieve"):
+            return serializers.CommentListRetrieveSerializer
+
+        return serializers.CommentSerializer
+
+
+class PostViewSet(viewsets.ModelViewSet):
+    queryset = models.Post.objects.prefetch_related(
+        "hashtags",
+        "likes",
+        "comments"
+    )
+    filterset_class = filters.PostFilterSet
+    pagination_class = pagination.PostPaginationSet
+
+    def get_serializer_class(self) -> type[serializers.PostSerializer]:
+        if self.action in ("list", "retrieve"):
+            return serializers.PostListRetrieveSerializer
+
+        return serializers.PostSerializer
+
+
+class LikeViewSet(
+    mixins.ListModelMixin,
+    mixins.CreateModelMixin,
+    mixins.DestroyModelMixin,
+    viewsets.GenericViewSet
+):
+    queryset = models.Like.objects.select_related("post")
+    pagination_class = pagination.LikePaginationSet
+    permission_classes = (drf_permissions.IsAuthenticated,)
+
+    def get_queryset(self) -> QuerySet[models.Like]:
+        return self.queryset.filter(profile_id=self.request.user.profile.id)
+
+    def get_serializer_class(self) -> type[serializers.LikeSerializer]:
+        if self.action == "list":
+            return serializers.LikeListSerializer
+
+        return serializers.LikeSerializer
