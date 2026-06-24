@@ -25,6 +25,7 @@ class ProfileAdmin(admin.ModelAdmin):
 class PostAdmin(admin.ModelAdmin):
     list_filter = ("created_at",)
     inlines = (CommentInline,)
+    search_fields = ("title",)
 
 
 @admin.register(models.Comment)
