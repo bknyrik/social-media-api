@@ -143,7 +143,7 @@ class Post(models.Model):
         return f"{self.title} ({self.profile})"
 
 
-class PostCreation(models.Model):
+class PostDataCreationAt(models.Model):
     create_at = models.DateTimeField()
     data = models.JSONField()
 

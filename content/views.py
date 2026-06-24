@@ -1,3 +1,6 @@
+import json
+import base64
+
 from django.db.models import QuerySet
 from rest_framework import (
     generics,
@@ -113,7 +116,7 @@ class PostViewSet(viewsets.ModelViewSet):
             post_data["profile_id"] = request.user.profile.pk
             create_at = post_data.pop("created_at")
 
-            models.PostCreation.objects.create(
+            models.PostDataCreationAt.objects.create(
                 create_at=create_at,
                 data=post_data
             )
