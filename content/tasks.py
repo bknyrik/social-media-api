@@ -15,5 +15,9 @@ def create_post_at_chosen_time() -> None:
         create_at = post_creation_obj.create_at.strftime(DATETIME_FORMAT)
 
         if now == create_at:
-            Post.objects.create(**post_creation_obj.data)
+            data = post_creation_obj.data
+            hashtags = data.pop("hashtags", ())
+            post = Post.objects.create(**data)
+
+            post.hashtags.set(hashtags)
             post_creation_obj.delete()
