@@ -8,6 +8,11 @@ class CommentInline(admin.TabularInline):
     extra = 1
 
 
+class LikeInline(admin.TabularInline):
+    model = models.Like
+    extra = 1
+
+
 @admin.register(models.Profile)
 class ProfileAdmin(admin.ModelAdmin):
     list_display = (
