@@ -1,3 +1,31 @@
 from django.contrib import admin
 
-# Register your models here.
+from content import models
+
+
+class ProfileInline(admin.TabularInline):
+    model = models.Profile
+    extra = 1
+
+
+class CommentInline(admin.TabularInline):
+    model = models.Comment
+    extra = 1
+
+
+@admin.register(models.Profile)
+class ProfileAdmin(admin.ModelAdmin):
+    list_display = (
+        "username",
+        "birth_date",
+        "bio",
+        "marital_status",
+        "gender"
+    )
+    list_filter = ("marital_status", "gender")
+
+
+@admin.register(models.Post)
+class PostAdmin(admin.ModelAdmin):
+    list_filter = ("created_at",)
+    inlines = (CommentInline,)
