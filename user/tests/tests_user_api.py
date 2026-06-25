@@ -81,3 +81,11 @@ class AuthenticatedUserApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data)
+
+    def test_user_manage_update_has_bad_request(self) -> None:
+        data = {
+            "email": "updateduser@social.media",
+            "password": ""
+        }
+        response = self.client.put(USER_MANAGE_URL, data=data)
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
