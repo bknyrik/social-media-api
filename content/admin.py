@@ -31,7 +31,7 @@ class PostAdmin(admin.ModelAdmin):
     list_filter = ("created_at",)
     inlines = (CommentInline, LikeInline)
     search_fields = ("title",)
-
+    exclude = ("created_at",)
 
 @admin.register(models.Comment)
 class CommentAdmin(admin.ModelAdmin):
