@@ -119,7 +119,7 @@ class PostViewSet(viewsets.ModelViewSet):
             )
             create_post_at = post_data.pop("created_at")
 
-            models.PostDataCreationAt.objects.create(
+            models.PostJSON.objects.create(
                 create_post_at=create_post_at,
                 post_data=post_data
             )
