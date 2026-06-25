@@ -100,3 +100,10 @@ class AuthenticatedUserApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertTrue(self.user.check_password(data["password"]))
+
+    def test_user_manage_partial_update_has_bad_request(self) -> None:
+        data = {
+            "email": "not an email"
+        }
+        response = self.client.patch(USER_MANAGE_URL, data=data)
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
