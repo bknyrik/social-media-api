@@ -73,3 +73,7 @@ class User(AbstractUser):
 
     USERNAME_FIELD = "email"
     REQUIRED_FIELDS = ()
+
+    @property
+    def has_profile(self) -> bool:
+        return hasattr(self, "profile")
