@@ -61,3 +61,10 @@ class AuthenticatedUserApiTests(APITestCase):
     def test_user_register_is_forbidden(self) -> None:
         response = self.client.post(USER_REGISTER_URL)
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+
+    def test_user_manage_retrieve_is_ok(self) -> None:
+        response = self.client.get(USER_MANAGE_URL)
+        serializer = UserSerializer(self.user)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(serializer.data, response.data)
