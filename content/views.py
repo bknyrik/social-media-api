@@ -3,7 +3,6 @@ from rest_framework import (
     generics,
     viewsets,
     mixins,
-    permissions as drf_permissions,
     status
 )
 from rest_framework.request import Request
@@ -11,6 +10,7 @@ from rest_framework.response import Response
 
 from content import models, serializers, pagination, filters
 from user.permissions import (
+    IsAdminOrReadOnly,
     HasProfile,
     DoesntHaveProfileOrReadOnly,
     HasProfileToPerformActionsOrReadOnly
@@ -21,7 +21,7 @@ class HashtagViewSet(viewsets.ModelViewSet):
     queryset = models.Hashtag.objects.all()
     serializer_class = serializers.HashtagSerializer
     pagination_class = pagination.HashtagPaginationSet
-    permission_classes = (drf_permissions.IsAdminUser,)
+    permission_classes = (IsAdminOrReadOnly,)
 
 
 class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
