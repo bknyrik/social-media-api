@@ -13,7 +13,7 @@ from content import models, serializers, pagination, filters
 from user.permissions import (
     HasProfile,
     DoesntHaveProfileOrReadOnly,
-    OwnToProfileOrReadOnly
+    HasProfileToPerformActionsOrReadOnly
 )
 
 
@@ -63,7 +63,7 @@ class CommentViewSet(viewsets.ModelViewSet):
     queryset = models.Comment.objects.select_related("post")
     filterset_fields = ("post",)
     pagination_class = pagination.CommentPaginationSet
-    permission_classes = (OwnToProfileOrReadOnly,)
+    permission_classes = (HasProfileToPerformActionsOrReadOnly,)
 
     def get_queryset(self) -> QuerySet[models.Comment]:
         queryset = self.queryset
@@ -88,7 +88,7 @@ class PostViewSet(viewsets.ModelViewSet):
     )
     filterset_class = filters.PostFilterSet
     pagination_class = pagination.PostPaginationSet
-    permission_classes = (OwnToProfileOrReadOnly,)
+    permission_classes = (HasProfileToPerformActionsOrReadOnly,)
 
     def get_serializer_class(self) -> type[serializers.PostSerializer]:
         if self.action in ("list", "retrieve"):

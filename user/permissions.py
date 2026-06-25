@@ -57,7 +57,7 @@ class HasProfileToCreateOrReadOnly(BasePermission):
         )
 
 
-class OwnToProfileOrReadOnly(BasePermission):
+class HasProfileToPerformActionsOrReadOnly(BasePermission):
 
     def has_object_permission(
         self,
