@@ -10,6 +10,7 @@ User = get_user_model()
 
 
 USER_REGISTER_URL = reverse("user:user-register")
+USER_MANAGE_URL = reverse("user:user-manage")
 
 
 class UnauthenticatedUserApiTests(APITestCase):
@@ -34,3 +35,7 @@ class UnauthenticatedUserApiTests(APITestCase):
         }
         response = self.client.post(USER_REGISTER_URL, data=data)
         self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
+    def test_user_manage_retrieve_authentication_required(self) -> None:
+        response = self.client.get(USER_MANAGE_URL)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
