@@ -26,3 +26,11 @@ class UnauthenticatedUserApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(serializer.data, response.data)
         self.assertTrue(user.check_password(data["password"]))
+
+    def test_user_register_has_bad_request(self) -> None:
+        data = {
+            "email": "not an email",
+            "password": "  "
+        }
+        response = self.client.post(USER_REGISTER_URL, data=data)
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
