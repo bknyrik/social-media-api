@@ -1,6 +1,10 @@
+from django.contrib.auth import get_user_model
 from django.shortcuts import reverse
 from rest_framework.test import APITestCase
 from rest_framework import status
+
+
+User = get_user_model()
 
 
 HASHTAG_LIST_URL = reverse("content:hashtag-list")
@@ -39,3 +43,13 @@ class UnauthenticatedHashtagApiTests(APITestCase):
         url = get_hashtag_detail_url(pk=999)
         response = self.client.delete(url)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+
+class AuthenticatedHashtagApiTests(APITestCase):
+
+    def setUp(self) -> None:
+        self.user = User.objects.create_user(
+            email="user@social.media",
+            password="userpass12345"
+        )
+        self.client.force_authenticate(user=self.user)
