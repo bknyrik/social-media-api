@@ -57,3 +57,7 @@ class AuthenticatedUserApiTests(APITestCase):
             password="userpass12345"
         )
         self.client.force_login(user=self.user)
+
+    def test_user_register_is_forbidden(self) -> None:
+        response = self.client.post(USER_REGISTER_URL)
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
