@@ -6,6 +6,10 @@ from rest_framework import status
 HASHTAG_LIST_URL = reverse("content:hashtag-list")
 
 
+def get_hashtag_detail_url(pk: int) -> str:
+    return reverse("content:hashtag-detail", kwargs={"pk": pk})
+
+
 class UnauthenticatedHashtagApiTests(APITestCase):
 
     def test_hashtag_list_authentication_required(self) -> None:
@@ -14,4 +18,9 @@ class UnauthenticatedHashtagApiTests(APITestCase):
 
     def test_hashtag_create_authentication_required(self) -> None:
         response = self.client.post(HASHTAG_LIST_URL)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_hashtag_retrieve_authentication_required(self) -> None:
+        url = get_hashtag_detail_url(pk=999)
+        response = self.client.get(url)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
