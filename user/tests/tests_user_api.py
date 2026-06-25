@@ -47,3 +47,13 @@ class UnauthenticatedUserApiTests(APITestCase):
     def test_user_manage_partial_update_authentication_required(self) -> None:
         response = self.client.patch(USER_MANAGE_URL)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+
+class AuthenticatedUserApiTests(APITestCase):
+
+    def setUp(self) -> None:
+        self.user = User.objects.create_user(
+            email="user@social.media",
+            password="userpass12345"
+        )
+        self.client.force_login(user=self.user)
