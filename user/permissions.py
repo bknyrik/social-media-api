@@ -34,15 +34,12 @@ class DoesntHaveProfileOrReadOnly(BasePermission):
         return bool(
             (
                 request.user.is_authenticated
-                and not hasattr(request.user, "profile")
+                and not request.user.has_profile
             )
             or
             (
                 request.method in SAFE_METHODS
-                and (
-                    hasattr(request.user, "profile")
-                    or request.user.is_anonymous
-                )
+                and (request.user.has_profile or request.user.is_anonymous)
             )
         )
 
