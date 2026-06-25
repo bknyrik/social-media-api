@@ -9,10 +9,12 @@ from rest_framework import (
 from rest_framework.request import Request
 from rest_framework.response import Response
 
-from user import (
-    permissions
-)
 from content import models, serializers, pagination, filters
+from user.permissions import (
+    HasProfile,
+    DoesntHaveProfileOrReadOnly,
+    OwnToProfileOrReadOnly
+)
 
 
 class HashtagViewSet(viewsets.ModelViewSet):
@@ -24,7 +26,7 @@ class HashtagViewSet(viewsets.ModelViewSet):
 
 class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = models.Profile.objects.all()
-    permission_classes = (permissions.HasProfile,)
+    permission_classes = (HasProfile,)
 
     def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
         if self.request.method == "GET":
@@ -48,7 +50,7 @@ class ProfileViewSet(
     )
     filterset_class = filters.ProfileFilterSet
     pagination_class = pagination.ProfilePaginationSet
-    permission_classes = (permissions.DoesntHaveProfileOrReadOnly,)
+    permission_classes = (DoesntHaveProfileOrReadOnly,)
 
     def get_serializer_class(self) -> type[serializers.ProfileSerializer]:
         if self.action in ("list", "retrieve"):
@@ -61,9 +63,7 @@ class CommentViewSet(viewsets.ModelViewSet):
     queryset = models.Comment.objects.select_related("post")
     filterset_fields = ("post",)
     pagination_class = pagination.CommentPaginationSet
-    permission_classes = (
-        permissions.OwnToProfileOrReadOnly,
-    )
+    permission_classes = (OwnToProfileOrReadOnly,)
 
     def get_queryset(self) -> QuerySet[models.Comment]:
         queryset = self.queryset
@@ -88,9 +88,7 @@ class PostViewSet(viewsets.ModelViewSet):
     )
     filterset_class = filters.PostFilterSet
     pagination_class = pagination.PostPaginationSet
-    permission_classes = (
-        permissions.OwnToProfileOrReadOnly,
-    )
+    permission_classes = (OwnToProfileOrReadOnly,)
 
     def get_serializer_class(self) -> type[serializers.PostSerializer]:
         if self.action in ("list", "retrieve"):
@@ -138,7 +136,7 @@ class LikeViewSet(
 ):
     queryset = models.Like.objects.select_related("post")
     pagination_class = pagination.LikePaginationSet
-    permission_classes = (permissions.HasProfile,)
+    permission_classes = (HasProfile,)
 
     def get_queryset(self) -> QuerySet[models.Like]:
         return self.queryset.filter(profile_id=self.request.user.profile.id)
