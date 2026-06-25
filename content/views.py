@@ -65,7 +65,7 @@ class CommentViewSet(viewsets.ModelViewSet):
     filterset_fields = ("post",)
     pagination_class = pagination.CommentPaginationSet
     permission_classes = (
-        permissions.OwnToProfileOrHasProfileToCreateOrReadOnly,
+        permissions.OwnToProfileOrReadOnly,
     )
 
     def get_queryset(self) -> QuerySet[models.Comment]:
@@ -92,7 +92,7 @@ class PostViewSet(viewsets.ModelViewSet):
     filterset_class = filters.PostFilterSet
     pagination_class = pagination.PostPaginationSet
     permission_classes = (
-        permissions.OwnToProfileOrHasProfileToCreateOrReadOnly,
+        permissions.OwnToProfileOrReadOnly,
     )
 
     def get_serializer_class(self) -> type[serializers.PostSerializer]:
