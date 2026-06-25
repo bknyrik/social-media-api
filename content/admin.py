@@ -46,3 +46,4 @@ class LikeAdmin(admin.ModelAdmin):
 
 
 admin.site.register(models.Hashtag)
+admin.site.register(models.PostJSON)
