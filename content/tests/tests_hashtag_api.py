@@ -11,3 +11,7 @@ class UnauthenticatedHashtagApiTests(APITestCase):
     def test_hashtag_list_authentication_required(self) -> None:
         response = self.client.get(HASHTAG_LIST_URL)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_hashtag_create_authentication_required(self) -> None:
+        response = self.client.post(HASHTAG_LIST_URL)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
