@@ -59,6 +59,15 @@ class HasProfileToCreateOrReadOnly(BasePermission):
 
 class HasProfileToPerformActionsOrReadOnly(BasePermission):
 
+    def has_permission(self, request: Request, view: "APIView") -> bool:
+        return bool(
+            (
+                request.user.is_authenticated
+                and request.user.has_profile
+            )
+            or request.method in SAFE_METHODS
+        )
+
     def has_object_permission(
         self,
         request: Request,
