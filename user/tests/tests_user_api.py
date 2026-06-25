@@ -39,3 +39,7 @@ class UnauthenticatedUserApiTests(APITestCase):
     def test_user_manage_retrieve_authentication_required(self) -> None:
         response = self.client.get(USER_MANAGE_URL)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+
+    def test_user_manage_update_authentication_required(self) -> None:
+        response = self.client.put(USER_MANAGE_URL)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
