@@ -132,6 +132,9 @@ class PostDataCreationAt(models.Model):
     create_post_at = models.DateTimeField()
     post_data = models.JSONField()
 
+    class Meta:
+        db_table = f"content_post_data_creation_at"
+
 
 class Comment(models.Model):
     content = models.TextField()
