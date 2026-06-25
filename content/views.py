@@ -1,6 +1,3 @@
-import json
-import base64
-
 from django.db.models import QuerySet
 from rest_framework import (
     generics,
