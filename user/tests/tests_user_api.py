@@ -56,7 +56,7 @@ class AuthenticatedUserApiTests(APITestCase):
             email="user@social.media",
             password="userpass12345"
         )
-        self.client.force_login(user=self.user)
+        self.client.force_authenticate(user=self.user)
 
     def test_user_register_is_forbidden(self) -> None:
         response = self.client.post(USER_REGISTER_URL)
