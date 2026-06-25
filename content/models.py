@@ -135,6 +135,9 @@ class PostJSON(models.Model):
     class Meta:
         db_table = f"content_post_json"
 
+    def __str__(self) -> str:
+        return f"{self.create_post_at} {self.post_data}"
+
 
 class Comment(models.Model):
     content = models.TextField()
