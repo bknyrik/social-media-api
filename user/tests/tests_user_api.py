@@ -68,3 +68,16 @@ class AuthenticatedUserApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data)
+
+    def test_user_manage_update_is_ok(self) -> None:
+        data = {
+            "email": "user@socialmedia.com",
+            "password": "password12345"
+        }
+        response = self.client.put(USER_MANAGE_URL, data=data)
+        serializer = UserSerializer(self.user)
+
+        self.user.refresh_from_db()
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(serializer.data, response.data)
