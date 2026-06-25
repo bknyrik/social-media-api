@@ -1,3 +1,28 @@
-from django.test import TestCase
+from django.shortcuts import reverse
+from django.contrib.auth import get_user_model
+from rest_framework.test import APITestCase
+from rest_framework import status
 
-# Create your tests here.
+from user.serializers import UserSerializer
+
+
+User = get_user_model()
+
+
+USER_REGISTER_URL = reverse("user:user-register")
+
+
+class UnauthenticatedUserApiTests(APITestCase):
+
+    def test_user_register_is_created(self) -> None:
+        data = {
+            "email": "user@social.media",
+            "password": "userpass12345"
+        }
+        response = self.client.post(USER_REGISTER_URL, data=data)
+        user = User.objects.get(email=data["email"])
+        serializer = UserSerializer(user)
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(serializer.data, response.data)
+        self.assertTrue(user.check_password(data["password"]))
