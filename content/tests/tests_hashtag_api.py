@@ -1,6 +1,5 @@
 from django.contrib.auth import get_user_model
 from django.shortcuts import reverse
-from rest_framework.test import APITestCase
 from rest_framework import status
 
 from content.tests.base import BaseAPITestCase
@@ -76,7 +75,7 @@ class UnauthenticatedHashtagApiTests(BaseAPITestCase):
         )
 
 
-class AuthenticatedHashtagApiTests(APITestCase):
+class AuthenticatedHashtagApiTests(BaseAPITestCase):
 
     def setUp(self) -> None:
         self.user = User.objects.create_user(
@@ -88,16 +87,12 @@ class AuthenticatedHashtagApiTests(APITestCase):
     def test_hashtag_method_is_forbidden(self) -> None:
         HASHTAG_DETAIL_URL = get_hashtag_detail_url(pk=1)
         methods_urls = (
-            (self.client.post, HASHTAG_LIST_URL),
-            (self.client.put, HASHTAG_DETAIL_URL),
-            (self.client.patch, HASHTAG_DETAIL_URL),
-            (self.client.delete, HASHTAG_DETAIL_URL),
+            ("post", HASHTAG_LIST_URL),
+            ("put", HASHTAG_DETAIL_URL),
+            ("patch", HASHTAG_DETAIL_URL),
+            ("delete", HASHTAG_DETAIL_URL),
         )
-
-        for method, url in methods_urls:
-            with self.subTest(method.__name__):
-                response = method(url)
-                self.assertEqual(
-                    response.status_code,
-                    status.HTTP_403_FORBIDDEN
-                )
+        self.assertStatusOfMethods(
+            methods_urls=methods_urls,
+            expected_status=status.HTTP_403_FORBIDDEN
+        )
