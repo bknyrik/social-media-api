@@ -5,7 +5,7 @@ class BaseAPITestCase(APITestCase):
 
     def assertStatusOfMethods(
         self,
-        methods_urls: tuple[tuple[str, str]],
+        methods_urls: tuple[tuple[str, str], ...],
         expected_status: int
     ) -> None:
         for method_name, url in methods_urls:
