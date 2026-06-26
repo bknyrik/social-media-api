@@ -63,6 +63,25 @@ class UnauthenticatedHashtagApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data)
 
+    def test_hashtag_method_authentication_required(self) -> None:
+        HASHTAG_DETAIL_URL = get_hashtag_detail_url(
+            pk=Hashtag.objects.first().pk
+        )
+        methods_urls = (
+            (self.client.post, HASHTAG_LIST_URL,),
+            (self.client.put, HASHTAG_DETAIL_URL),
+            (self.client.patch, HASHTAG_DETAIL_URL),
+            (self.client.delete, HASHTAG_DETAIL_URL),
+        )
+
+        for method, url in methods_urls:
+            with self.subTest(f"{method.__name__}"):
+                response = method(url)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_401_UNAUTHORIZED
+                )
+
     def test_hashtag_update_authentication_required(self) -> None:
         url = get_hashtag_detail_url(pk=999)
         response = self.client.put(url)
