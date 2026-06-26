@@ -28,10 +28,10 @@ class ProfileAdmin(admin.ModelAdmin):
 
 @admin.register(models.Post)
 class PostAdmin(admin.ModelAdmin):
-    list_filter = ("created_at",)
+    list_filter = ("creation_date",)
     inlines = (CommentInline, LikeInline)
     search_fields = ("title",)
-    exclude = ("created_at",)
+    exclude = ("creation_date",)
 
 @admin.register(models.Comment)
 class CommentAdmin(admin.ModelAdmin):
