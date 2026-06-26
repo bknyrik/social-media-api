@@ -77,13 +77,10 @@ class PostSerializer(serializers.ModelSerializer):
             "id",
             "title",
             "content",
-            "created_at",
+            "creation_date",
             "hashtags",
             "profile"
         )
-        extra_kwargs = {
-            "created_at": {"label": _("Creation date")}
-        }
 
 
 class PostUpdateSerializer(PostSerializer):
