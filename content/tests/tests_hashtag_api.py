@@ -32,11 +32,11 @@ class UnauthenticatedHashtagApiTests(BaseAPITestCase):
         hashtag_sample(name="another-hashtag-sample")
 
     def test_hashtag_list(self) -> None:
-        response = self.client.get(HASHTAG_LIST_URL)
-        serializer = HashtagSerializer(Hashtag.objects.all(), many=True)
-
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(serializer.data, response.data["results"])
+        self.assertActionList(
+            url=HASHTAG_LIST_URL,
+            queryset=Hashtag.objects.all(),
+            serializer_class=HashtagSerializer
+        )
 
     def test_hashtag_list_is_paginated(self) -> None:
         response = self.client.get(
