@@ -1,10 +1,22 @@
-from django.db.models import Model
+from django.db.models import Model, QuerySet
 from rest_framework.serializers import ModelSerializer
 from rest_framework import status
 from rest_framework.test import APITestCase
 
 
 class BaseAPITestCase(APITestCase):
+
+    def assertActionList(
+        self,
+        url: str,
+        queryset: QuerySet[Model],
+        serializer_class: type[ModelSerializer]
+    ) -> None:
+        response = self.client.get(url)
+        serializer = serializer_class(queryset, many=True)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(serializer.data, response.data["results"])
 
     def assertActionRetrieve(
         self,
