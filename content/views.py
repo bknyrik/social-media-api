@@ -100,7 +100,7 @@ class PostViewSet(viewsets.ModelViewSet):
         return serializers.PostSerializer
 
     def create(self, request: Request, *args, **kwargs) -> Response:
-        if request.data["created_at"]:
+        if request.data["creation_date"]:
             serializer = serializers.PostSerializer(
                 data=request.data,
                 context={"request": request}
@@ -112,7 +112,7 @@ class PostViewSet(viewsets.ModelViewSet):
             post_data["hashtags"] = tuple(
                 hashtag.pk for hashtag in post_data["hashtags"]
             )
-            create_post_at = post_data.pop("created_at")
+            create_post_at = post_data.pop("creation_date")
 
             models.PostJSON.objects.create(
                 create_post_at=create_post_at,
