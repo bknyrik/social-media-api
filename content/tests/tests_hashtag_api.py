@@ -54,10 +54,14 @@ class UnauthenticatedHashtagApiTests(APITestCase):
         response = self.client.post(HASHTAG_LIST_URL)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
 
-    def test_hashtag_retrieve_authentication_required(self) -> None:
-        url = get_hashtag_detail_url(pk=999)
+    def test_hashtag_retrieve(self) -> None:
+        hashtag = Hashtag.objects.first()
+        url = get_hashtag_detail_url(pk=hashtag.pk)
         response = self.client.get(url)
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        serializer = HashtagSerializer(hashtag)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(serializer.data, response.data)
 
     def test_hashtag_update_authentication_required(self) -> None:
         url = get_hashtag_detail_url(pk=999)
