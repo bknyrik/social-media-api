@@ -4,6 +4,7 @@ from rest_framework.test import APITestCase
 from rest_framework import status
 
 from content.models import Hashtag
+from content.serializers import HashtagSerializer
 
 
 User = get_user_model()
@@ -30,9 +31,12 @@ class UnauthenticatedHashtagApiTests(APITestCase):
         hashtag_sample()
         hashtag_sample(name="another-hashtag-sample")
 
-    def test_hashtag_list_authentication_required(self) -> None:
+    def test_hashtag_list(self) -> None:
         response = self.client.get(HASHTAG_LIST_URL)
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
+        serializer = HashtagSerializer(Hashtag.objects.all(), many=True)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(serializer.data, response.data["results"])
 
     def test_hashtag_create_authentication_required(self) -> None:
         response = self.client.post(HASHTAG_LIST_URL)
