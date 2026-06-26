@@ -1,7 +1,22 @@
+from django.db.models import Model
+from rest_framework.serializers import ModelSerializer
+from rest_framework import status
 from rest_framework.test import APITestCase
 
 
 class BaseAPITestCase(APITestCase):
+
+    def assertActionRetrieve(
+        self,
+        url: str,
+        object_: Model,
+        serializer_class: type[ModelSerializer]
+    ) -> None:
+        response = self.client.get(url)
+        serializer = serializer_class(object_)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(serializer.data, response.data)
 
     def assertStatusOfMethods(
         self,
