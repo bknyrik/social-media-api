@@ -87,3 +87,20 @@ class AuthenticatedHashtagApiTests(APITestCase):
             password="userpass12345"
         )
         self.client.force_authenticate(user=self.user)
+
+    def test_hashtag_method_is_forbidden(self) -> None:
+        HASHTAG_DETAIL_URL = get_hashtag_detail_url(pk=1)
+        methods_urls = (
+            (self.client.post, HASHTAG_LIST_URL),
+            (self.client.put, HASHTAG_DETAIL_URL),
+            (self.client.patch, HASHTAG_DETAIL_URL),
+            (self.client.delete, HASHTAG_DETAIL_URL),
+        )
+
+        for method, url in methods_urls:
+            with self.subTest(method.__name__):
+                response = method(url)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_403_FORBIDDEN
+                )
