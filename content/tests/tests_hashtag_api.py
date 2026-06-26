@@ -3,6 +3,8 @@ from django.shortcuts import reverse
 from rest_framework.test import APITestCase
 from rest_framework import status
 
+from content.models import Hashtag
+
 
 User = get_user_model()
 
@@ -12,6 +14,14 @@ HASHTAG_LIST_URL = reverse("content:hashtag-list")
 
 def get_hashtag_detail_url(pk: int) -> str:
     return reverse("content:hashtag-detail", kwargs={"pk": pk})
+
+
+def hashtag_sample(**kwargs) -> Hashtag:
+    defaults = {
+        "name": "hashtag-sample",
+    }
+    defaults.update(kwargs)
+    return Hashtag.objects.create(**defaults)
 
 
 class UnauthenticatedHashtagApiTests(APITestCase):
