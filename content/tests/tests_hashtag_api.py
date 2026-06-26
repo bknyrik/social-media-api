@@ -52,12 +52,11 @@ class UnauthenticatedHashtagApiTests(BaseAPITestCase):
 
     def test_hashtag_retrieve(self) -> None:
         hashtag = Hashtag.objects.first()
-        url = get_hashtag_detail_url(pk=hashtag.pk)
-        response = self.client.get(url)
-        serializer = HashtagSerializer(hashtag)
-
-        self.assertEqual(response.status_code, status.HTTP_200_OK)
-        self.assertEqual(serializer.data, response.data)
+        self.assertActionRetrieve(
+            url=get_hashtag_detail_url(pk=hashtag.pk),
+            object_=hashtag,
+            serializer_class=HashtagSerializer
+        )
 
     def test_hashtag_method_authentication_required(self) -> None:
         HASHTAG_DETAIL_URL = get_hashtag_detail_url(
