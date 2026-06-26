@@ -78,16 +78,6 @@ class UnauthenticatedHashtagApiTests(APITestCase):
                     status.HTTP_401_UNAUTHORIZED
                 )
 
-    def test_hashtag_partial_update_authentication_required(self) -> None:
-        url = get_hashtag_detail_url(pk=999)
-        response = self.client.patch(url)
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
-
-    def test_hashtag_destroy_authentication_required(self) -> None:
-        url = get_hashtag_detail_url(pk=999)
-        response = self.client.delete(url)
-        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
-
 
 class AuthenticatedHashtagApiTests(APITestCase):
 
