@@ -14,13 +14,21 @@ from django.db.models import constraints
 
 
 def create_custom_image_path(
-    instance: Profile,
+    instance: Profile | Post,
     file_name: str
 ) -> str:
     _, ext = os.path.splitext(file_name)
+
+    if isinstance(instance, Profile):
+        image_name = slugify(instance.username)
+        dir_category = "profiles"
+    else:
+        image_name = slugify(instance.title)
+        dir_category = "posts"
+
     return os.path.join(
-        f"upload/images/",
-        f"{slugify(instance.username)}-{uuid.uuid4()}{ext}"
+        f"upload/images/{dir_category}/",
+        f"{image_name}-{uuid.uuid4()}{ext}"
     )
 
 
