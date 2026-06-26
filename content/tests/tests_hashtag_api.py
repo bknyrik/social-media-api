@@ -26,6 +26,10 @@ def hashtag_sample(**kwargs) -> Hashtag:
 
 class UnauthenticatedHashtagApiTests(APITestCase):
 
+    def setUp(self) -> None:
+        hashtag_sample()
+        hashtag_sample(name="another-hashtag-sample")
+
     def test_hashtag_list_authentication_required(self) -> None:
         response = self.client.get(HASHTAG_LIST_URL)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
