@@ -86,7 +86,7 @@ class PostSerializer(serializers.ModelSerializer):
 class PostUpdateSerializer(PostSerializer):
     class Meta(PostSerializer.Meta):
         extra_kwargs = {
-            "created_at": {"read_only": True}
+            "creation_date": {"read_only": True}
         }
 
 
