@@ -102,7 +102,7 @@ class Hashtag(models.Model):
 class Post(models.Model):
     title = models.CharField(max_length=64)
     content = models.TextField()
-    created_at = models.DateTimeField(
+    creation_date = models.DateTimeField(
         blank=True,
         default=timezone.now
     )
@@ -118,7 +118,7 @@ class Post(models.Model):
     )
 
     class Meta:
-        ordering = ("-created_at",)
+        ordering = ("-creation_date",)
 
     @property
     def hashtags_display(self) -> str:
