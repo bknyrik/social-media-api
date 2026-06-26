@@ -79,6 +79,7 @@ class PostSerializer(serializers.ModelSerializer):
             "content",
             "creation_date",
             "hashtags",
+            "image",
             "profile"
         )
 
