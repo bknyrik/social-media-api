@@ -100,31 +100,6 @@ class PostViewSet(viewsets.ModelViewSet):
         return serializers.PostSerializer
 
     def create(self, request: Request, *args, **kwargs) -> Response:
-        if request.data["creation_date"]:
-            serializer = self.get_serializer(
-                data=request.data,
-                context={"request": request}
-            )
-            serializer.is_valid(raise_exception=True)
-
-            post_data = serializer.validated_data
-            post_data["profile_id"] = post_data.pop("profile").pk
-            post_data["hashtags"] = tuple(
-                map(lambda ht: ht.pk, post_data["hashtags"])
-            )
-            create_post_at = post_data.pop("creation_date")
-
-            models.PostJSON.objects.create(
-                create_post_at=create_post_at,
-                post_data=post_data
-            )
-            return Response(
-                data={
-                    "accepted": f"Post will be created at {create_post_at}"
-                },
-                status=status.HTTP_202_ACCEPTED
-            )
-
         return super().create(request, *args, **kwargs)
 
 
