@@ -3,6 +3,7 @@ from django.shortcuts import reverse
 from rest_framework.test import APITestCase
 from rest_framework import status
 
+from content.tests.base import BaseAPITestCase
 from content.models import Hashtag
 from content.serializers import HashtagSerializer
 
@@ -25,7 +26,7 @@ def hashtag_sample(**kwargs) -> Hashtag:
     return Hashtag.objects.create(**defaults)
 
 
-class UnauthenticatedHashtagApiTests(APITestCase):
+class UnauthenticatedHashtagApiTests(BaseAPITestCase):
 
     def setUp(self) -> None:
         hashtag_sample()
@@ -64,19 +65,15 @@ class UnauthenticatedHashtagApiTests(APITestCase):
             pk=Hashtag.objects.first().pk
         )
         methods_urls = (
-            (self.client.post, HASHTAG_LIST_URL,),
-            (self.client.put, HASHTAG_DETAIL_URL),
-            (self.client.patch, HASHTAG_DETAIL_URL),
-            (self.client.delete, HASHTAG_DETAIL_URL),
+            ("post", HASHTAG_LIST_URL,),
+            ("put", HASHTAG_DETAIL_URL),
+            ("patch", HASHTAG_DETAIL_URL),
+            ("delete", HASHTAG_DETAIL_URL),
         )
-
-        for method, url in methods_urls:
-            with self.subTest(f"{method.__name__}"):
-                response = method(url)
-                self.assertEqual(
-                    response.status_code,
-                    status.HTTP_401_UNAUTHORIZED
-                )
+        self.assertStatusOfMethods(
+            methods_urls=methods_urls,
+            expected_status=status.HTTP_401_UNAUTHORIZED
+        )
 
 
 class AuthenticatedHashtagApiTests(APITestCase):
