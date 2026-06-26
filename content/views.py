@@ -110,7 +110,7 @@ class PostViewSet(viewsets.ModelViewSet):
             post_data = serializer.validated_data
             post_data["profile_id"] = post_data.pop("profile").pk
             post_data["hashtags"] = tuple(
-                hashtag.pk for hashtag in post_data["hashtags"]
+                map(lambda ht: ht.pk, post_data["hashtags"])
             )
             create_post_at = post_data.pop("creation_date")
 
