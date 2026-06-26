@@ -129,14 +129,14 @@ class Post(models.Model):
 
 
 class PostJSON(models.Model):
-    create_post_at = models.DateTimeField()
-    post_data = models.JSONField()
+    create_at = models.DateTimeField()
+    data = models.JSONField()
 
     class Meta:
         db_table = f"content_post_json"
 
     def __str__(self) -> str:
-        return f"{self.create_post_at} {self.post_data}"
+        return f"{self.create_at} {self.data}"
 
 
 class Comment(models.Model):
