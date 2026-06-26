@@ -111,6 +111,11 @@ class Post(models.Model):
         related_name="posts",
         blank=True
     )
+    image = models.ImageField(
+        null=True,
+        blank=True,
+        upload_to=create_custom_image_path
+    )
     profile = models.ForeignKey(
         Profile,
         on_delete=models.CASCADE,
