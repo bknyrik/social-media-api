@@ -38,6 +38,18 @@ class UnauthenticatedHashtagApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data["results"])
 
+    def test_hashtag_list_is_paginated(self) -> None:
+        response = self.client.get(
+            HASHTAG_LIST_URL,
+            query_params={"page_size": 1}
+        )
+        serializer_1 = HashtagSerializer(Hashtag.objects.first())
+        serializer_2 = HashtagSerializer(Hashtag.objects.last())
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn(serializer_1.data, response.data["results"])
+        self.assertNotIn(serializer_2.data, response.data["results"])
+
     def test_hashtag_create_authentication_required(self) -> None:
         response = self.client.post(HASHTAG_LIST_URL)
         self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
