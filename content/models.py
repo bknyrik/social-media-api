@@ -128,17 +128,6 @@ class Post(models.Model):
         return f"{self.title} ({self.profile})"
 
 
-class PostJSON(models.Model):
-    create_at = models.DateTimeField()
-    data = models.JSONField()
-
-    class Meta:
-        db_table = f"content_post_json"
-
-    def __str__(self) -> str:
-        return f"{self.create_at} {self.data}"
-
-
 class Comment(models.Model):
     content = models.TextField()
     post = models.ForeignKey(
