@@ -1,3 +1,6 @@
+import json
+import base64
+
 from django.db.models import QuerySet
 from rest_framework import (
     generics,
@@ -7,6 +10,7 @@ from rest_framework import (
 )
 from rest_framework.request import Request
 from rest_framework.response import Response
+from django_celery_beat.models import PeriodicTask, ClockedSchedule
 
 from content import models, serializers, pagination, filters
 from user.permissions import (
@@ -100,6 +104,51 @@ class PostViewSet(viewsets.ModelViewSet):
         return serializers.PostSerializer
 
     def create(self, request: Request, *args, **kwargs) -> Response:
+        if request.data["creation_date"]:
+            serializer = self.get_serializer(
+                data=request.data,
+                context={"request": request}
+            )
+            serializer.is_valid(raise_exception=True)
+
+            post_data = serializer.validated_data
+
+            title = post_data["title"]
+            creation_date = post_data.pop("creation_date")
+            post_data["profile_id"] = post_data.pop("profile").pk
+            post_data["hashtags"] = tuple(
+                map(lambda ht: ht.pk, post_data["hashtags"])
+            )
+            image_file = post_data.pop("image")
+
+            post_data["image_data"] = {
+                "name": image_file.name,
+                "data": base64.b64encode(image_file.read()).decode()
+            }
+
+            schedule = ClockedSchedule.objects.create(
+                clocked_time=creation_date,
+            )
+
+            post_data["schedule_id"] = schedule.pk
+
+            PeriodicTask.objects.create(
+                name=f"Create post {title} at {creation_date}",
+                task="content.tasks.create_post",
+                clocked=schedule,
+                args=json.dumps([post_data]),
+                one_off=True,
+            )
+
+            response_data = {
+                "accepted": f"Post {title} will be created at {creation_date}"
+            }
+
+            return Response(
+                data=response_data,
+                status=status.HTTP_202_ACCEPTED
+            )
+
         return super().create(request, *args, **kwargs)
 
 
