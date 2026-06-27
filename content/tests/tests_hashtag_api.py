@@ -95,3 +95,14 @@ class AuthenticatedHashtagApiTests(BaseAPITestCase):
             methods_urls=methods_urls,
             expected_status=status.HTTP_403_FORBIDDEN
         )
+
+
+class AdminHashtagApiTests(BaseAPITestCase):
+
+    def setUp(self) -> None:
+        self.admin_user = User.objects.create_user(
+            email="admin@social.media",
+            password="userpass12345",
+            is_staff=True
+        )
+        self.client.force_login(user=self.admin_user)
