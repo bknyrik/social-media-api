@@ -105,4 +105,4 @@ class AdminHashtagApiTests(BaseAPITestCase):
             password="userpass12345",
             is_staff=True
         )
-        self.client.force_login(user=self.admin_user)
+        self.client.force_authenticate(user=self.admin_user)
