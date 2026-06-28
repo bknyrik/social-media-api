@@ -106,3 +106,15 @@ class AdminHashtagApiTests(BaseAPITestCase):
             is_staff=True
         )
         self.client.force_authenticate(user=self.admin_user)
+
+    def test_hashtag_create_is_created(self) -> None:
+        data = {"name": "test-hashtag"}
+
+        self.assertStatusAndResponseResult(
+            methods=("post", ),
+            urls=(HASHTAG_LIST_URL, ),
+            data=(data,),
+            expected_statuses=(status.HTTP_201_CREATED,),
+            model_type=Hashtag,
+            serializer_class=HashtagSerializer
+        )
