@@ -39,3 +39,25 @@ class BaseAPITestCase(APITestCase):
             with self.subTest(method_name):
                 response = getattr(self.client, method_name)(url)
                 self.assertEqual(response.status_code, expected_status)
+
+    def assertStatusAndResponseResult(
+        self,
+        methods: tuple[str, ...],
+        urls: tuple[str, ...],
+        data: tuple[dict, ...],
+        expected_statuses: tuple[int, ...],
+        model_type: type[Model],
+        serializer_class: type[ModelSerializer]
+    ) -> None:
+        for index in range(len(methods)):
+            response = getattr(
+                self.client, methods[index]
+            )(urls[index], data=data[index])
+
+            object_ = model_type.objects.get(pk=response.data["id"])
+            serializer = serializer_class(object_)
+
+            object_.refresh_from_db()
+
+            self.assertEqual(response.status_code, expected_statuses[index])
+            self.assertEqual(serializer.data, response.data)
