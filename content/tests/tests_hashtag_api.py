@@ -106,6 +106,7 @@ class AdminHashtagApiTests(BaseAPITestCase):
             is_staff=True
         )
         self.client.force_authenticate(user=self.admin_user)
+        self.hashtag = hashtag_sample()
 
     def test_hashtag_create_is_created(self) -> None:
         data = {"name": "test-hashtag"}
@@ -117,4 +118,17 @@ class AdminHashtagApiTests(BaseAPITestCase):
             expected_statuses=(status.HTTP_201_CREATED,),
             model_type=Hashtag,
             serializer_class=HashtagSerializer
+        )
+
+    def test_hashtag_update_and_partial_update_is_ok(self) -> None:
+        data = {"name": "updated-hashtag"}
+        HASHTAG_DETAIL_URL = get_hashtag_detail_url(pk=self.hashtag.pk)
+
+        self.assertStatusAndResponseResult(
+            methods=("put", "patch"),
+            urls=(HASHTAG_DETAIL_URL, ) * 2,
+            data=(data, ) * 2,
+            model_type=Hashtag,
+            serializer_class=HashtagSerializer,
+            expected_statuses=(status.HTTP_200_OK, status.HTTP_200_OK)
         )
