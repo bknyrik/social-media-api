@@ -132,3 +132,12 @@ class AdminHashtagApiTests(BaseAPITestCase):
             serializer_class=HashtagSerializer,
             expected_statuses=(status.HTTP_200_OK, status.HTTP_200_OK)
         )
+
+    def test_hashtag_destroy_has_no_content(self) -> None:
+        HASHTAG_DETAIL_URL = get_hashtag_detail_url(pk=self.hashtag.pk)
+
+        self.assertActionDestroy(
+            url=HASHTAG_DETAIL_URL,
+            object_=self.hashtag,
+            model_type=Hashtag
+        )

@@ -30,6 +30,17 @@ class BaseAPITestCase(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data)
 
+    def assertActionDestroy(
+        self,
+        url: str,
+        object_: Model,
+        model_type: type[Model]
+    ) -> None:
+        response = self.client.delete(url)
+
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertNotIn(object_, model_type.objects.all())
+
     def assertStatusOfMethods(
         self,
         methods_urls: tuple[tuple[str, str], ...],
