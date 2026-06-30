@@ -141,3 +141,35 @@ class AdminHashtagApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertNotIn(self.hashtag, Hashtag.objects.all())
+
+    def test_hashtag_actions_has_bad_request(self) -> None:
+        HASHTAG_DETAIL_URL = get_hashtag_detail_url(pk=self.hashtag.pk)
+
+        actions_methods_urls_data = (
+            (
+                "create",
+                self.client.post,
+                HASHTAG_LIST_URL,
+                {"name": self.hashtag.name}
+            ),
+            (
+                "update",
+                self.client.put,
+                HASHTAG_DETAIL_URL,
+                {"name": ""}
+            ),
+            (
+                "partial_update",
+                self.client.patch,
+                HASHTAG_DETAIL_URL,
+                {"name": "test-hashtag-"}
+            )
+        )
+
+        for action, method, url, data in actions_methods_urls_data:
+            with self.subTest(action):
+                response = method(url, data=data)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_400_BAD_REQUEST
+                )
