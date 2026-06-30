@@ -159,3 +159,19 @@ class AuthenticatedWithoutProfileApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(serializer.data, response.data)
+
+    def test_profile_actions_method_not_allowed(self) -> None:
+        PROFILE_DETAIL_URL = get_profile_detail_url(pk=1)
+        actions_methods = (
+            ("update", self.client.put),
+            ("partial_update", self.client.patch),
+            ("destroy", self.client.delete)
+        )
+
+        for action, method in actions_methods:
+            with self.subTest(action):
+                response = method(PROFILE_DETAIL_URL)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_405_METHOD_NOT_ALLOWED
+                )
