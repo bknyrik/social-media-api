@@ -44,11 +44,7 @@ class DoesntHaveProfileOrReadOnly(BasePermission):
                 request.user.is_authenticated
                 and not request.user.has_profile
             )
-            or
-            (
-                request.method in SAFE_METHODS
-                and (request.user.has_profile or request.user.is_anonymous)
-            )
+            or request.method in SAFE_METHODS
         )
 
 
