@@ -1,0 +1,58 @@
+import datetime
+
+from django.shortcuts import reverse
+from django.contrib.auth import get_user_model
+from rest_framework.test import APITestCase
+from rest_framework import status
+
+from content.models import Profile
+from content.serializers import ProfileListRetrieveSerializer
+
+
+User = get_user_model()
+
+
+PROFILE_LIST_URL = reverse("content:profile-list")
+
+
+def profile_sample(**kwargs) -> Profile:
+    defaults = {
+        "username": "userprofile",
+        "first_name": "User",
+        "last_name": "Profile",
+        "birth_date": datetime.datetime.today()
+    }
+    defaults.update(kwargs)
+    return Profile.objects.create(**defaults)
+
+
+class UnauthenticatedProfileApiTests(APITestCase):
+
+    def setUp(self) -> None:
+        password = "userpass12345"
+        user_1 = User.objects.create_user(
+            email="user@social.media",
+            password=password
+        )
+        user_2 = User.objects.create_user(
+            email="user2@social.media",
+            password=password
+        )
+
+        self.profile_1 = profile_sample(
+            user_id=user_1.id
+        )
+        self.profile_2 = profile_sample(
+            username="anotheruserprofile",
+            user_id=user_2.id
+        )
+
+    def test_profile_list(self) -> None:
+        response = self.client.get(PROFILE_LIST_URL)
+        serializer = ProfileListRetrieveSerializer(
+            Profile.objects.all(),
+            many=True
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(serializer.data, response.data["results"])
