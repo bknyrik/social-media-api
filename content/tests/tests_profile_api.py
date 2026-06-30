@@ -42,6 +42,7 @@ class UnauthenticatedProfileApiTests(APITestCase):
         self.profile_1 = profile_sample(
             user_id=user_1.id,
             marital_status="MARRIED",
+            gender="MALE",
         )
         self.profile_2 = profile_sample(
             username="anotheruserprofile",
@@ -63,6 +64,23 @@ class UnauthenticatedProfileApiTests(APITestCase):
         response = self.client.get(
             PROFILE_LIST_URL,
             query_params={"marital_status": MARITAL_STATUS}
+        )
+        serializer_1 = ProfileListRetrieveSerializer(
+            self.profile_1
+        )
+        serializer_2 = ProfileListRetrieveSerializer(
+            self.profile_2
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn(serializer_1.data, response.data["results"])
+        self.assertNotIn(serializer_2.data, response.data["results"])
+
+    def test_profile_list_filter_by_gender(self) -> None:
+        GENDER = "MALE"
+        response = self.client.get(
+            PROFILE_LIST_URL,
+            query_params={"gender": GENDER}
         )
         serializer_1 = ProfileListRetrieveSerializer(
             self.profile_1
