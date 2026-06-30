@@ -127,3 +127,13 @@ class UnauthenticatedProfileApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertIn(serializer_1.data, response.data["results"])
         self.assertNotIn(serializer_2.data, response.data["results"])
+
+
+class AuthenticatedWithoutProfileApiTests(APITestCase):
+
+    def setUp(self) -> None:
+        self.user = User.objects.create_user(
+            email="user@social.media",
+            password="userpass12345"
+        )
+        self.client.force_authenticate(user=self.user)
