@@ -51,7 +51,6 @@ class ProfileFilterSet(FilterByCurrentUserMixin, FilterSet):
     birth_date = filters.DateFilter(
         field_name="birth_date",
         label="Filter by birth date",
-        lookup_expr="date"
     )
     followings = filters.BooleanFilter(
         field_name="followers__id",
