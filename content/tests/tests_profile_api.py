@@ -46,7 +46,8 @@ class UnauthenticatedProfileApiTests(APITestCase):
         )
         self.profile_2 = profile_sample(
             username="anotheruserprofile",
-            user_id=user_2.id
+            user_id=user_2.id,
+            birth_date=datetime.date(2026, 6, 29)
         )
 
     def test_profile_list(self) -> None:
@@ -109,3 +110,20 @@ class UnauthenticatedProfileApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertNotIn(serializer_1.data, response.data["results"])
         self.assertIn(serializer_2.data, response.data["results"])
+
+    def test_profile_list_filter_by_birth_date(self) -> None:
+        BIRTH_DATE = datetime.date.today()
+        response = self.client.get(
+            PROFILE_LIST_URL,
+            query_params={"birth_date": BIRTH_DATE}
+        )
+        serializer_1 = ProfileListRetrieveSerializer(
+            self.profile_1,
+        )
+        serializer_2 = ProfileListRetrieveSerializer(
+            self.profile_2
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn(serializer_1.data, response.data["results"])
+        self.assertNotIn(serializer_2.data, response.data["results"])
