@@ -20,7 +20,7 @@ def profile_sample(**kwargs) -> Profile:
         "username": "userprofile",
         "first_name": "User",
         "last_name": "Profile",
-        "birth_date": datetime.datetime.today()
+        "birth_date": datetime.date.today()
     }
     defaults.update(kwargs)
     return Profile.objects.create(**defaults)
@@ -40,7 +40,8 @@ class UnauthenticatedProfileApiTests(APITestCase):
         )
 
         self.profile_1 = profile_sample(
-            user_id=user_1.id
+            user_id=user_1.id,
+            marital_status="MARRIED",
         )
         self.profile_2 = profile_sample(
             username="anotheruserprofile",
@@ -56,3 +57,20 @@ class UnauthenticatedProfileApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data["results"])
+
+    def test_profile_list_filter_by_marital_status(self) -> None:
+        MARITAL_STATUS = "MARRIED"
+        response = self.client.get(
+            PROFILE_LIST_URL,
+            query_params={"marital_status": MARITAL_STATUS}
+        )
+        serializer_1 = ProfileListRetrieveSerializer(
+            self.profile_1
+        )
+        serializer_2 = ProfileListRetrieveSerializer(
+            self.profile_2
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn(serializer_1.data, response.data["results"])
+        self.assertNotIn(serializer_2.data, response.data["results"])
