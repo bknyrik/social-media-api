@@ -92,3 +92,20 @@ class UnauthenticatedProfileApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertIn(serializer_1.data, response.data["results"])
         self.assertNotIn(serializer_2.data, response.data["results"])
+
+    def test_profile_list_filter_by_username(self) -> None:
+        USERNAME = "another"
+        response = self.client.get(
+            PROFILE_LIST_URL,
+            query_params={"username": USERNAME}
+        )
+        serializer_1 = ProfileListRetrieveSerializer(
+            self.profile_1,
+        )
+        serializer_2 = ProfileListRetrieveSerializer(
+            self.profile_2
+        )
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertNotIn(serializer_1.data, response.data["results"])
+        self.assertIn(serializer_2.data, response.data["results"])
