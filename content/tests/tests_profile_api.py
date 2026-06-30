@@ -135,6 +135,14 @@ class UnauthenticatedProfileApiTests(APITestCase):
         self.assertIn(serializer_1.data, response.data["results"])
         self.assertNotIn(serializer_2.data, response.data["results"])
 
+    def test_profile_retrieve(self) -> None:
+        PROFILE_DETAIL_URL = get_profile_detail_url(pk=self.profile_1.pk)
+        response = self.client.get(PROFILE_DETAIL_URL)
+        serializer = ProfileListRetrieveSerializer(self.profile_1)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(serializer.data, response.data)
+
 
 class AuthenticatedWithoutProfileApiTests(APITestCase):
 
