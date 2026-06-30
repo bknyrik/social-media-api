@@ -58,7 +58,7 @@ class UnauthenticatedHashtagApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data)
 
-    def test_hashtag_method_authentication_required(self) -> None:
+    def test_hashtag_actions_authentication_required(self) -> None:
         HASHTAG_DETAIL_URL = get_hashtag_detail_url(pk=self.hashtag.pk)
         actions_methods_urls = (
             ("create", self.client.post, HASHTAG_LIST_URL,),
@@ -85,7 +85,7 @@ class AuthenticatedHashtagApiTests(APITestCase):
         )
         self.client.force_authenticate(user=self.user)
 
-    def test_hashtag_method_is_forbidden(self) -> None:
+    def test_hashtag_actions_is_forbidden(self) -> None:
         HASHTAG_DETAIL_URL = get_hashtag_detail_url(pk=1)
         actions_methods_urls = (
             ("create", self.client.post, HASHTAG_LIST_URL),
