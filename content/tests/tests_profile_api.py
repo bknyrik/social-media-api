@@ -6,13 +6,20 @@ from rest_framework.test import APITestCase
 from rest_framework import status
 
 from content.models import Profile
-from content.serializers import ProfileListRetrieveSerializer
+from content.serializers import (
+    ProfileSerializer,
+    ProfileListRetrieveSerializer
+)
 
 
 User = get_user_model()
 
 
 PROFILE_LIST_URL = reverse("content:profile-list")
+
+
+def get_profile_detail_url(pk: int) -> str:
+    return reverse("content:profile-detail", kwargs={"pk": pk})
 
 
 def profile_sample(**kwargs) -> Profile:
@@ -137,3 +144,18 @@ class AuthenticatedWithoutProfileApiTests(APITestCase):
             password="userpass12345"
         )
         self.client.force_authenticate(user=self.user)
+
+    def test_profile_create_is_created(self) -> None:
+        data = {
+            "username": "userprofile",
+            "first_name": "User",
+            "last_name": "Profile",
+            "gender": Profile.GenderChoices.MALE,
+            "birth_date": datetime.date.today(),
+        }
+        response = self.client.post(PROFILE_LIST_URL, data=data)
+        profile = Profile.objects.get(user__id=self.user.pk)
+        serializer = ProfileSerializer(profile)
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(serializer.data, response.data)
