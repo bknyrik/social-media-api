@@ -108,3 +108,13 @@ class UnauthenticatedCommentApiTests(APITestCase):
                     response.status_code,
                     status.HTTP_401_UNAUTHORIZED
                 )
+
+
+class AuthenticatedWithoutProfileCommentApiTests(APITestCase):
+
+    def setUp(self) -> None:
+        self.user = User.objects.create(
+            email="user@social.media",
+            password="userpass12345"
+        )
+        self.client.force_authenticate(user=self.user)
