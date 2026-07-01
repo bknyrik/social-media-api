@@ -138,3 +138,19 @@ class AuthenticatedWithoutProfileCommentApiTests(APITestCase):
                     response.status_code,
                     status.HTTP_403_FORBIDDEN
                 )
+
+
+class AuthenticatedWithProfileCommentApiTests(APITestCase):
+
+    def setUp(self) -> None:
+        self.user = User.objects.create(
+            email="user@social.media",
+            password="userpass12345"
+        )
+        self.client.force_authenticate(user=self.user)
+        self.profile = profile_sample(user_id=self.user.pk)
+        self.post = Post.objects.create(
+            title="Title sample",
+            content="Content sample",
+            profile_id=self.profile.pk
+        )
