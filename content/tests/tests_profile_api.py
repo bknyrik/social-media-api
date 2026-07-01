@@ -278,3 +278,8 @@ class AuthenticatedWithProfileApiTests(APITestCase):
 
                 self.assertEqual(response.status_code, status.HTTP_200_OK)
                 self.assertEqual(serializer.data, response.data)
+
+    def test_profile_manage_destroy_has_no_content(self) -> None:
+        response = self.client.delete(MANAGE_USER_PROFILE_URL)
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertNotIn(self.profile, Profile.objects.all())
