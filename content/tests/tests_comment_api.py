@@ -86,3 +86,25 @@ class UnauthenticatedCommentApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data)
+
+    def test_comment_actions_authentication_required(self) -> None:
+        actions_methods = (
+            ("update", self.client.put),
+            ("partial_update", self.client.patch),
+            ("destroy", self.client.delete),
+        )
+
+        with self.subTest("create"):
+            response = self.client.post(COMMENT_LIST_URL)
+            self.assertEqual(
+                response.status_code,
+                status.HTTP_401_UNAUTHORIZED
+            )
+
+        for action, method in actions_methods:
+            with self.subTest(action):
+                response = method(self.COMMENT_DETAIL_URL)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_401_UNAUTHORIZED
+                )
