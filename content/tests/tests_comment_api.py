@@ -14,6 +14,10 @@ User = get_user_model()
 COMMENT_LIST_URL = reverse("content:comment-list")
 
 
+def get_comment_detail_url(pk: int) -> str:
+    return reverse("content:comment-detail", kwargs={"pk": pk})
+
+
 def comment_sample(**kwargs) -> Comment:
     defaults = {
         "content": "Sample content",
@@ -43,6 +47,7 @@ class UnauthenticatedCommentApiTests(APITestCase):
             post_id=self.post.pk,
             profile_id=self.profile.pk
         )
+        self.COMMENT_DETAIL_URL = get_comment_detail_url(pk=self.comment_1.pk)
 
     def test_comment_list(self) -> None:
         response = self.client.get(COMMENT_LIST_URL)
@@ -74,3 +79,10 @@ class UnauthenticatedCommentApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertIn(serializer_1.data, response.data["results"])
         self.assertNotIn(serializer_2.data, response.data["results"])
+
+    def test_comment_retrieve(self) -> None:
+        response = self.client.get(self.COMMENT_DETAIL_URL)
+        serializer = CommentListRetrieveSerializer(self.comment_1)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(serializer.data, response.data)
