@@ -4,7 +4,8 @@ from rest_framework.test import APITestCase
 from rest_framework import status
 
 from content.tests.tests_profile_api import profile_sample
-from content.models import Post
+from content.models import Post, Like
+from content.serializers import LikeListSerializer
 
 
 User = get_user_model()
@@ -90,3 +91,14 @@ class AuthenticatedWithProfileLikeApiTests(APITestCase):
             content="Content sample",
             profile_id=self.profile.pk
         )
+
+    def test_like_list(self) -> None:
+        like = Like.objects.create(
+            post_id=self.post.pk,
+            profile_id=self.profile.pk
+        )
+        response = self.client.get(LIKE_LIST_URL)
+        serializer = LikeListSerializer(like)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn(serializer.data, response.data["results"])
