@@ -283,3 +283,7 @@ class AuthenticatedWithProfileApiTests(APITestCase):
         response = self.client.delete(MANAGE_USER_PROFILE_URL)
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertNotIn(self.profile, Profile.objects.all())
+
+    def test_profile_create_is_forbidden(self) -> None:
+        response = self.client.post(PROFILE_LIST_URL)
+        self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
