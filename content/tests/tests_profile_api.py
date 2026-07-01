@@ -287,3 +287,23 @@ class AuthenticatedWithProfileApiTests(APITestCase):
     def test_profile_create_is_forbidden(self) -> None:
         response = self.client.post(PROFILE_LIST_URL)
         self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+
+    def test_profile_list_filter_by_followings(self) -> None:
+        user2 = User.objects.create_user(
+            email="user2@social.media",
+            password="userpass12345"
+        )
+        profile2 = profile_sample(username="userprofile2", user_id=user2.pk)
+
+        self.profile.followings.add(profile2)
+
+        response = self.client.get(
+            PROFILE_LIST_URL,
+            query_params={"followings": True}
+        )
+        serializer_1 = ProfileListRetrieveSerializer(self.profile)
+        serializer_2 = ProfileListRetrieveSerializer(profile2)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertNotIn(serializer_1.data, response.data["results"])
+        self.assertIn(serializer_2.data, response.data["results"])
