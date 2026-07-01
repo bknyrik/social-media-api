@@ -118,3 +118,23 @@ class AuthenticatedWithoutProfileCommentApiTests(APITestCase):
             password="userpass12345"
         )
         self.client.force_authenticate(user=self.user)
+
+    def test_comment_actions_is_forbidden(self) -> None:
+        COMMENT_DETAIL_URL = get_comment_detail_url(pk=1)
+        actions_methods = (
+            ("update", self.client.put),
+            ("partial_update", self.client.patch),
+            ("destroy", self.client.delete),
+        )
+
+        with self.subTest("create"):
+            response = self.client.post(COMMENT_LIST_URL)
+            self.assertEqual(response.status_code, status.HTTP_403_FORBIDDEN)
+
+        for action, method in actions_methods:
+            with self.subTest(action):
+                response = method(COMMENT_DETAIL_URL)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_403_FORBIDDEN
+                )
