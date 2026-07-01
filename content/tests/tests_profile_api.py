@@ -239,3 +239,14 @@ class AuthenticatedWithoutProfileApiTests(APITestCase):
                     response.status_code,
                     status.HTTP_403_FORBIDDEN
                 )
+
+
+class AuthenticatedWithProfileApiTests(APITestCase):
+
+    def setUp(self) -> None:
+        self.user = User.objects.create_user(
+            email="user@social.media",
+            password="userpass12345"
+        )
+        self.client.force_authenticate(user=self.user)
+        self.profile = profile_sample(user_id=self.user.pk)
