@@ -1,6 +1,10 @@
+from django.contrib.auth import get_user_model
 from django.shortcuts import reverse
 from rest_framework.test import APITestCase
 from rest_framework import status
+
+
+User = get_user_model()
 
 
 LIKE_LIST_URL = reverse("content:like-list")
@@ -33,4 +37,37 @@ class UnauthenticatedLikeApiTests(APITestCase):
                 self.assertEqual(
                     response.status_code,
                     status.HTTP_401_UNAUTHORIZED
+                )
+
+
+class AuthenticatedWithoutProfileApiTests(APITestCase):
+
+    def setUp(self) -> None:
+        self.user = User.objects.create_user(
+            email="user@social.media",
+            password="userpass12345"
+        )
+        self.client.force_authenticate(user=self.user)
+
+    def test_like_actions_is_forbidden(self) -> None:
+        LIKE_DETAIL_URL = get_like_detail_url(pk=1)
+        actions_methods = (
+            ("list", self.client.get),
+            ("retrieve", self.client.get),
+            ("create", self.client.post),
+            ("update", self.client.put),
+            ("partial_update", self.client.patch),
+            ("destroy", self.client.delete),
+        )
+
+        for action, method in actions_methods:
+            with self.subTest(action):
+                url = (
+                    LIKE_LIST_URL if action in ("list", "create")
+                    else LIKE_DETAIL_URL
+                )
+                response = method(url)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_403_FORBIDDEN
                 )
