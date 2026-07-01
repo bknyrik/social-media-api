@@ -157,6 +157,11 @@ class AuthenticatedWithProfileCommentApiTests(APITestCase):
             content="Content sample",
             profile_id=self.profile.pk
         )
+        self.comment = comment_sample(
+            profile_id=self.profile.pk,
+            post_id=self.post.pk
+        )
+        self.COMMENT_DETAIL_URL = get_comment_detail_url(pk=self.comment.pk)
 
     def test_comment_create(self) -> None:
         data = {
@@ -170,3 +175,9 @@ class AuthenticatedWithProfileCommentApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(serializer.data, response.data)
+
+    def test_comment_destroy(self) -> None:
+        response = self.client.delete(self.COMMENT_DETAIL_URL)
+
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertNotIn(self.comment, Comment.objects.all())
