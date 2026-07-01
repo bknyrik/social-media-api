@@ -128,3 +128,23 @@ class AuthenticatedWithProfileLikeApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertNotIn(like, Like.objects.all())
+
+    def test_like_actions_method_not_allowed(self) -> None:
+        like = Like.objects.create(
+            post_id=self.post.pk,
+            profile_id=self.profile.pk
+        )
+        LIKE_DETAIL_URL = get_like_detail_url(pk=like.pk)
+        actions_methods = (
+            ("retrieve", self.client.get),
+            ("update", self.client.put),
+            ("partial_update", self.client.patch),
+        )
+
+        for action, method in actions_methods:
+            with self.subTest(action):
+                response = method(LIKE_DETAIL_URL)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_405_METHOD_NOT_ALLOWED
+                )
