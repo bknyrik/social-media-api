@@ -53,3 +53,24 @@ class UnauthenticatedCommentApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data["results"])
+
+    def test_comment_list_filter_by_post(self) -> None:
+        post_2 = Post.objects.create(
+            title="Another title",
+            content="Another content",
+            profile_id=self.profile.pk
+        )
+        comment_2 = comment_sample(
+            post_id=post_2.pk,
+            profile_id=self.profile.pk
+        )
+        response = self.client.get(
+            COMMENT_LIST_URL,
+            query_params={"post": self.post.pk}
+        )
+        serializer_1 = CommentListRetrieveSerializer(self.comment_1)
+        serializer_2 = CommentListRetrieveSerializer(comment_2)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn(serializer_1.data, response.data["results"])
+        self.assertNotIn(serializer_2.data, response.data["results"])
