@@ -204,3 +204,31 @@ class AuthenticatedWithProfileCommentApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertNotIn(self.comment, Comment.objects.all())
+
+    def test_comment_actions_has_bad_request(self) -> None:
+        create_data = {"content": "Test content"}
+        update_data = {
+            "content": "Another content",
+            "post": 999,
+            "profile": self.profile.pk
+        }
+        partial_update_data = {"content": ""}
+
+        actions_methods_data = (
+            ("create", self.client.post, create_data),
+            ("update", self.client.put, update_data),
+            ("partial_update", self.client.patch, partial_update_data),
+        )
+
+        for action, method, data in actions_methods_data:
+            with self.subTest(action):
+                if action == "create":
+                    url = COMMENT_LIST_URL
+                else:
+                    url = self.COMMENT_DETAIL_URL
+
+                response = method(url, data=data)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_400_BAD_REQUEST
+                )
