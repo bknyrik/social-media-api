@@ -117,3 +117,14 @@ class AuthenticatedWithProfileLikeApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(serializer.data, response.data)
+
+    def test_like_destroy(self) -> None:
+        like = Like.objects.create(
+            post_id=self.post.pk,
+            profile_id=self.profile.pk
+        )
+        LIKE_DETAIL_URL = get_like_detail_url(pk=like.pk)
+        response = self.client.delete(LIKE_DETAIL_URL)
+
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertNotIn(like, Like.objects.all())
