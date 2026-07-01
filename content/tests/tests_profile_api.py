@@ -279,6 +279,31 @@ class AuthenticatedWithProfileApiTests(APITestCase):
                 self.assertEqual(response.status_code, status.HTTP_200_OK)
                 self.assertEqual(serializer.data, response.data)
 
+    def test_profile_manage_update_and_partial_update_has_bad_request(self) -> None:
+        update_data = {
+            "username": "",
+            "first_name": "Updated first",
+            "last_name": "Updated last",
+            "gender": Profile.GenderChoices.GENDERLESS,
+            "birth_date": datetime.date.today()
+        }
+        partial_update_data = {
+            "gender": "NOT A GENDER"
+        }
+        actions_methods_data = (
+            ("update", self.client.put, update_data),
+            ("partial_update", self.client.patch, partial_update_data),
+        )
+
+        for action, method, data in actions_methods_data:
+            with self.subTest(action):
+                response = method(MANAGE_USER_PROFILE_URL, data=data)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_400_BAD_REQUEST
+                )
+
+
     def test_profile_manage_destroy_has_no_content(self) -> None:
         response = self.client.delete(MANAGE_USER_PROFILE_URL)
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
