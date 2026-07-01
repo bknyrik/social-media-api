@@ -118,6 +118,15 @@ class AuthenticatedWithProfileLikeApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(serializer.data, response.data)
 
+    def test_like_create_has_bad_request(self) -> None:
+        data = {
+            "post": self.post,
+            "profile": self.profile
+        }
+        Like.objects.create(**data)
+        response = self.client.post(LIKE_LIST_URL, data=data)
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
     def test_like_destroy(self) -> None:
         like = Like.objects.create(
             post_id=self.post.pk,
