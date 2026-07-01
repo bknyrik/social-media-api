@@ -250,3 +250,31 @@ class AuthenticatedWithProfileApiTests(APITestCase):
         )
         self.client.force_authenticate(user=self.user)
         self.profile = profile_sample(user_id=self.user.pk)
+
+    def test_profile_manage_update_and_partial_update_is_ok(self) -> None:
+        update_data = {
+            "username": "updatedprofile",
+            "first_name": "Updated First",
+            "last_name": "Updated Last",
+            "birth_date": datetime.date.today(),
+            "gender": Profile.GenderChoices.MALE,
+        }
+        partial_update_data = {
+            "gender": Profile.GenderChoices.FEMALE,
+            "marital_status": Profile.MaritalStatusChoices.DIVORCED
+        }
+
+        actions_methods_data = (
+            ("update", self.client.put, update_data),
+            ("partial_update", self.client.patch, partial_update_data),
+        )
+
+        for action, method, data in actions_methods_data:
+            with self.subTest(action):
+                response = method(MANAGE_USER_PROFILE_URL, data=data)
+                serializer = ProfileSerializer(self.profile)
+
+                self.profile.refresh_from_db()
+
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+                self.assertEqual(serializer.data, response.data)
