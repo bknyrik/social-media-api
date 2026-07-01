@@ -307,3 +307,31 @@ class AuthenticatedWithProfileApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertNotIn(serializer_1.data, response.data["results"])
         self.assertIn(serializer_2.data, response.data["results"])
+
+    def test_profile_list_filter_by_followers(self) -> None:
+        user2 = User.objects.create_user(
+            email="user2@social.media",
+            password="userpass12345",
+        )
+        user3 = User.objects.create_user(
+            email="user3@social.media",
+            password="userpass12345",
+        )
+        profile2 = profile_sample(username="userprofile2", user_id=user2.pk)
+        profile3 = profile_sample(username="userprofile3", user_id=user3.pk)
+
+        self.profile.followings.add(profile2)
+        self.profile.followers.add(profile3)
+
+        response = self.client.get(
+            PROFILE_LIST_URL,
+            query_params={"followers": True}
+        )
+        serializer_1 = ProfileListRetrieveSerializer(self.profile)
+        serializer_2 = ProfileListRetrieveSerializer(profile2)
+        serializer_3 = ProfileListRetrieveSerializer(profile3)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertNotIn(serializer_1.data, response.data["results"])
+        self.assertNotIn(serializer_2.data, response.data["results"])
+        self.assertIn(serializer_3.data, response.data["results"])
