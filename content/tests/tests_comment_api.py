@@ -5,7 +5,10 @@ from rest_framework import status
 
 from content.tests.tests_profile_api import profile_sample
 from content.models import Comment, Post
-from content.serializers import CommentListRetrieveSerializer
+from content.serializers import (
+    CommentListRetrieveSerializer,
+    CommentSerializer
+)
 
 
 User = get_user_model()
@@ -154,3 +157,16 @@ class AuthenticatedWithProfileCommentApiTests(APITestCase):
             content="Content sample",
             profile_id=self.profile.pk
         )
+
+    def test_comment_create(self) -> None:
+        data = {
+            "content": "Test content",
+            "post": self.post.pk,
+            "profile": self.profile.pk
+        }
+        response = self.client.post(COMMENT_LIST_URL, data=data)
+        comment = Comment.objects.get(**data)
+        serializer = CommentSerializer(comment)
+
+        self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(serializer.data, response.data)
