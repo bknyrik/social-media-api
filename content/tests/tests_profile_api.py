@@ -208,6 +208,16 @@ class AuthenticatedWithoutProfileApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
         self.assertEqual(serializer.data, response.data)
 
+    def test_profile_create_has_bad_request(self) -> None:
+        data = {
+            "username": "userprofile",
+            "first_name": "",
+            "gender": Profile.GenderChoices.FEMALE,
+            "marital_status": "NOT A STATUS"
+        }
+        response = self.client.post(PROFILE_LIST_URL, data=data)
+        self.assertEqual(response.status_code, status.HTTP_400_BAD_REQUEST)
+
     def test_profile_actions_method_not_allowed(self) -> None:
         PROFILE_DETAIL_URL = get_profile_detail_url(pk=1)
         actions_methods = (
