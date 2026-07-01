@@ -223,3 +223,19 @@ class AuthenticatedWithoutProfileApiTests(APITestCase):
                     response.status_code,
                     status.HTTP_405_METHOD_NOT_ALLOWED
                 )
+
+    def test_profile_manage_actions_method_is_forbidden(self) -> None:
+        actions_methods = (
+            ("retrieve", self.client.get),
+            ("update", self.client.put),
+            ("partial_update", self.client.patch),
+            ("destroy", self.client.delete),
+        )
+
+        for action, method in actions_methods:
+            with self.subTest(action):
+                response = method(MANAGE_USER_PROFILE_URL)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_403_FORBIDDEN
+                )
