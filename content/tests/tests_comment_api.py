@@ -189,6 +189,16 @@ class AuthenticatedWithProfileCommentApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data)
 
+    def test_comment_partial_update(self) -> None:
+        data = {"content": "Partially updated content"}
+        response = self.client.patch(self.COMMENT_DETAIL_URL, data=data)
+        serializer = CommentSerializer(self.comment)
+
+        self.comment.refresh_from_db()
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(serializer.data, response.data)
+
     def test_comment_destroy(self) -> None:
         response = self.client.delete(self.COMMENT_DETAIL_URL)
 
