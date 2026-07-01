@@ -16,6 +16,7 @@ User = get_user_model()
 
 
 PROFILE_LIST_URL = reverse("content:profile-list")
+MANAGE_USER_PROFILE_URL = reverse("content:user-manage-profile")
 
 
 def get_profile_detail_url(pk: int) -> str:
@@ -161,6 +162,22 @@ class UnauthenticatedProfileApiTests(APITestCase):
         for action, method in actions_methods:
             with self.subTest(action):
                 response = method(PROFILE_DETAIL_URL)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_401_UNAUTHORIZED
+                )
+
+    def test_profile_manage_actions_authentication_required(self) -> None:
+        actions_methods = (
+            ("retrieve", self.client.get),
+            ("update", self.client.put),
+            ("partial_update", self.client.patch),
+            ("destroy", self.client.delete),
+        )
+
+        for action, method in actions_methods:
+            with self.subTest(action):
+                response = method(MANAGE_USER_PROFILE_URL)
                 self.assertEqual(
                     response.status_code,
                     status.HTTP_401_UNAUTHORIZED
