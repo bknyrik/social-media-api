@@ -44,7 +44,7 @@ class UnauthenticatedLikeApiTests(APITestCase):
                 )
 
 
-class AuthenticatedWithoutProfileApiTests(APITestCase):
+class AuthenticatedWithoutProfileLikeApiTests(APITestCase):
 
     def setUp(self) -> None:
         self.user = User.objects.create_user(
