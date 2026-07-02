@@ -82,7 +82,7 @@ class PostFilterSet(FilterByCurrentUserMixin, FilterSet):
         lookup_expr="icontains",
         label="Filter by characters in title in any case"
     )
-    creation_date = filters.DateTimeFilter(
+    creation_date = filters.DateFilter(
         field_name="creation_date",
         label="Filter by date of post creation",
         lookup_expr="date"
