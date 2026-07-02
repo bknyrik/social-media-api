@@ -52,3 +52,19 @@ class UnauthenticatedPostApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data)
+
+    def test_post_actions_authentication_required(self) -> None:
+        actions_methods_urls = (
+            ("create", self.client.post, POST_LIST_URL),
+            ("update", self.client.patch, self.POST_DETAIL_URL),
+            ("partial_update", self.client.put, self.POST_DETAIL_URL),
+            ("destroy", self.client.delete, self.POST_DETAIL_URL),
+        )
+
+        for action, method, url in actions_methods_urls:
+            with self.subTest(action):
+                response = method(url)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_401_UNAUTHORIZED
+                )
