@@ -1,3 +1,5 @@
+from datetime import datetime
+
 from django.contrib.auth import get_user_model
 from django.shortcuts import reverse
 from rest_framework.test import APITestCase
@@ -38,7 +40,8 @@ class UnauthenticatedPostApiTests(APITestCase):
         self.post_1 = post_sample(profile_id=self.profile.pk)
         self.post_2 = post_sample(
             title="Another title",
-            profile_id=self.profile.pk
+            profile_id=self.profile.pk,
+            creation_date=datetime(2026, 7, 1)
         )
         self.POST_DETAIL_URL = get_post_detail_url(pk=self.post_1.pk)
 
@@ -53,6 +56,18 @@ class UnauthenticatedPostApiTests(APITestCase):
         response = self.client.get(
             POST_LIST_URL,
             query_params={"title": "another"}
+        )
+        serializer_1 = PostListRetrieveSerializer(self.post_1)
+        serializer_2 = PostListRetrieveSerializer(self.post_2)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertNotIn(serializer_1.data, response.data["results"])
+        self.assertIn(serializer_2.data, response.data["results"])
+
+    def test_post_list_filter_by_creation_date(self) -> None:
+        response = self.client.get(
+            POST_LIST_URL,
+            query_params={"creation_date": "2026-7-1"}
         )
         serializer_1 = PostListRetrieveSerializer(self.post_1)
         serializer_2 = PostListRetrieveSerializer(self.post_2)
