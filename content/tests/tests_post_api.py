@@ -14,6 +14,10 @@ User = get_user_model()
 POST_LIST_URL = reverse("content:post-list")
 
 
+def get_post_detail_url(pk: int) -> str:
+    return reverse("content:post-detail", kwargs={"pk": pk})
+
+
 def post_sample(**kwargs) -> Post:
     defaults = {
         "title": "Title sample",
@@ -33,6 +37,7 @@ class UnauthenticatedPostApiTests(APITestCase):
         self.profile = profile_sample(user_id=self.user.pk)
         self.post_1 = post_sample(profile_id=self.profile.pk)
         post_sample(profile_id=self.profile.pk)
+        self.POST_DETAIL_URL = get_post_detail_url(pk=self.post_1.pk)
 
     def test_post_list(self) -> None:
         response = self.client.get(POST_LIST_URL)
@@ -40,3 +45,10 @@ class UnauthenticatedPostApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data["results"])
+
+    def test_post_retrieve(self) -> None:
+        response = self.client.get(self.POST_DETAIL_URL)
+        serializer = PostListRetrieveSerializer(self.post_1)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(serializer.data, response.data)
