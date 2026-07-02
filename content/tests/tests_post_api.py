@@ -36,7 +36,10 @@ class UnauthenticatedPostApiTests(APITestCase):
         )
         self.profile = profile_sample(user_id=self.user.pk)
         self.post_1 = post_sample(profile_id=self.profile.pk)
-        post_sample(profile_id=self.profile.pk)
+        self.post_2 = post_sample(
+            title="Another title",
+            profile_id=self.profile.pk
+        )
         self.POST_DETAIL_URL = get_post_detail_url(pk=self.post_1.pk)
 
     def test_post_list(self) -> None:
@@ -45,6 +48,18 @@ class UnauthenticatedPostApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data["results"])
+
+    def test_post_list_filter_by_title(self) -> None:
+        response = self.client.get(
+            POST_LIST_URL,
+            query_params={"title": "another"}
+        )
+        serializer_1 = PostListRetrieveSerializer(self.post_1)
+        serializer_2 = PostListRetrieveSerializer(self.post_2)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertNotIn(serializer_1.data, response.data["results"])
+        self.assertIn(serializer_2.data, response.data["results"])
 
     def test_post_retrieve(self) -> None:
         response = self.client.get(self.POST_DETAIL_URL)
