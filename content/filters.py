@@ -70,7 +70,7 @@ class PostFilterSet(FilterByCurrentUserMixin, FilterSet):
         model = models.Post
         fields = (
             "title",
-            "created_at",
+            "creation_date",
             "hashtags",
             "followings",
             "by_current_user",
@@ -82,8 +82,8 @@ class PostFilterSet(FilterByCurrentUserMixin, FilterSet):
         lookup_expr="icontains",
         label="Filter by characters in title in any case"
     )
-    created_at = filters.DateTimeFilter(
-        field_name="created_at",
+    creation_date = filters.DateTimeFilter(
+        field_name="creation_date",
         label="Filter by date of post creation",
         lookup_expr="date"
     )
