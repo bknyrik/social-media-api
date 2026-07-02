@@ -6,6 +6,7 @@ from rest_framework.test import APITestCase
 from rest_framework import status
 
 from content.tests.tests_profile_api import profile_sample
+from content.tests.tests_hashtag_api import hashtag_sample
 from content.models import Post
 from content.serializers import PostListRetrieveSerializer
 
@@ -43,6 +44,8 @@ class UnauthenticatedPostApiTests(APITestCase):
             profile_id=self.profile.pk,
             creation_date=datetime(2026, 7, 1)
         )
+        self.hashtag = hashtag_sample()
+        self.post_1.hashtags.add(self.hashtag)
         self.POST_DETAIL_URL = get_post_detail_url(pk=self.post_1.pk)
 
     def test_post_list(self) -> None:
@@ -75,6 +78,18 @@ class UnauthenticatedPostApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertNotIn(serializer_1.data, response.data["results"])
         self.assertIn(serializer_2.data, response.data["results"])
+
+    def test_post_list_filter_by_hashtags(self) -> None:
+        response = self.client.get(
+            POST_LIST_URL,
+            query_params={"hashtags": (self.hashtag.pk,)}
+        )
+        serializer_1 = PostListRetrieveSerializer(self.post_1)
+        serializer_2 = PostListRetrieveSerializer(self.post_2)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn(serializer_1.data, response.data["results"])
+        self.assertNotIn(serializer_2.data, response.data["results"])
 
     def test_post_retrieve(self) -> None:
         response = self.client.get(self.POST_DETAIL_URL)
