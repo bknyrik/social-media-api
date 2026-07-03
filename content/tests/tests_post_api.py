@@ -237,6 +237,16 @@ class AuthenticatedWithProfilePostApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data)
 
+    def test_post_partial_update(self) -> None:
+        data = {"content": "Partially updated content."}
+        response = self.client.patch(self.POST_DETAIL_URL, data=data)
+        serializer = PostUpdateSerializer(self.post)
+
+        self.post.refresh_from_db()
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertEqual(serializer.data, response.data)
+
     def test_post_destroy(self) -> None:
         response = self.client.delete(self.POST_DETAIL_URL)
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
