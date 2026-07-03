@@ -41,5 +41,12 @@ class ManageUserAPIView(generics.RetrieveUpdateAPIView):
     def get(self, request: Request, *args, **kwargs) -> Response:
         return super().get(request, *args, **kwargs)
 
+    @extend_schema(
+        summary="Completely update current user",
+        responses=responses.USER_UPDATE_RESPONSES
+    )
+    def put(self, request: Request, *args, **kwargs) -> Response:
+        return super().put(request, *args, **kwargs)
+
     def get_object(self) -> User:
         return self.request.user
