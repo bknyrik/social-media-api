@@ -1,3 +1,4 @@
+from rest_framework import status
 from drf_spectacular.openapi import OpenApiResponse, OpenApiTypes
 
 from user.serializers import UserSerializer
@@ -24,3 +25,9 @@ USER_INVALID_DATA = OpenApiResponse(
         examples.PASSWORD_HAS_INVALID_LENGTH,
     ]
 )
+
+USER_REGISTER_RESPONSES = {
+    status.HTTP_201_CREATED: USER_IS_REGISTERED,
+    status.HTTP_400_BAD_REQUEST: USER_INVALID_DATA,
+    status.HTTP_403_FORBIDDEN: USER_IS_NOT_ADMIN_OR_ANONYMOUS
+}
