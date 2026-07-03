@@ -176,3 +176,15 @@ class AuthenticatedWithProfilePostApiTests(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertNotIn(serializer_1.data, response.data["results"])
         self.assertIn(serializer_2.data, response.data["results"])
+
+    def test_post_list_filter_by_current_user(self) -> None:
+        response = self.client.get(
+            POST_LIST_URL,
+            query_params={"by_current_user": True}
+        )
+        serializer_1 = PostListRetrieveSerializer(self.post)
+        serializer_2 = PostListRetrieveSerializer(self.post_2)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn(serializer_1.data, response.data["results"])
+        self.assertNotIn(serializer_2.data, response.data["results"])
