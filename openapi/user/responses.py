@@ -5,9 +5,9 @@ from user.serializers import UserSerializer
 from openapi.user import examples
 
 
-USER_IS_REGISTERED = OpenApiResponse(
+GOT_USER_INFORMATION = OpenApiResponse(
     response=UserSerializer,
-    description="User is registered."
+    description="Got information about user."
 )
 
 USER_IS_NOT_AUTHORIZED = OpenApiResponse(
@@ -34,7 +34,7 @@ USER_INVALID_DATA = OpenApiResponse(
 )
 
 USER_REGISTER_RESPONSES = {
-    status.HTTP_201_CREATED: USER_IS_REGISTERED,
+    status.HTTP_201_CREATED: GOT_USER_INFORMATION,
     status.HTTP_400_BAD_REQUEST: USER_INVALID_DATA,
     status.HTTP_403_FORBIDDEN: USER_IS_NOT_ADMIN_OR_ANONYMOUS
 }
