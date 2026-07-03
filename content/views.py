@@ -104,7 +104,7 @@ class PostViewSet(viewsets.ModelViewSet):
         return serializers.PostSerializer
 
     def create(self, request: Request, *args, **kwargs) -> Response:
-        if request.data["creation_date"]:
+        if request.data.get("creation_date"):
             serializer = self.get_serializer(
                 data=request.data,
                 context={"request": request}
