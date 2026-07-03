@@ -10,11 +10,6 @@ USER_IS_REGISTERED = OpenApiResponse(
     description="User is registered."
 )
 
-USER_IS_UPDATED = OpenApiResponse(
-    response=UserSerializer,
-    description="User is updated."
-)
-
 USER_IS_NOT_AUTHORIZED = OpenApiResponse(
     response={
         "example": {"detail": "Authentication credentials were not provided."}
