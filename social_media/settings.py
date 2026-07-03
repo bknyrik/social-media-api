@@ -81,6 +81,7 @@ INSTALLED_APPS = [
     "django_celery_beat",
     "rest_framework_simplejwt.token_blacklist",
     "rest_framework",
+    "drf_spectacular",
     "debug_toolbar",
     "content",
     "user"
