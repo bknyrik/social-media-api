@@ -251,3 +251,34 @@ class AuthenticatedWithProfilePostApiTests(APITestCase):
         response = self.client.delete(self.POST_DETAIL_URL)
         self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
         self.assertNotIn(self.post, Post.objects.all())
+
+    def test_post_action_has_bad_request(self) -> None:
+        create_data = {
+            "title": "test title",
+            "content": "test content",
+            "hashtags": (999,)
+        }
+        update_data = {
+            "title": "",
+            "content": "test content"
+        }
+        partial_update_data = {
+            "image": "not an image"
+        }
+        actions_methods_data = (
+            ("create", self.client.post, create_data),
+            ("update", self.client.put, update_data),
+            ("partial_update", self.client.patch, partial_update_data),
+        )
+
+        for action, method, data in actions_methods_data:
+            with self.subTest(action):
+                url = (
+                    POST_LIST_URL if action == "create"
+                    else self.POST_DETAIL_URL
+                )
+                response = method(url, data=data)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_400_BAD_REQUEST
+                )
