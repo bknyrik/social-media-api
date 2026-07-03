@@ -153,3 +153,26 @@ class AuthenticatedWithProfilePostApiTests(APITestCase):
         self.client.force_authenticate(user=self.user)
         self.profile = profile_sample(user_id=self.user.pk)
         self.post = post_sample(profile_id=self.profile.pk)
+
+        user2 = User.objects.create_user(
+            email="user2@social.media",
+            password="userpass12345"
+        )
+        profile_2 = profile_sample(
+            username="userprofile2",
+            user_id=user2.pk
+        )
+        self.profile.followings.add(profile_2)
+        self.post_2 = post_sample(profile_id=profile_2.pk)
+
+    def test_post_list_filter_by_followings(self) -> None:
+        response = self.client.get(
+            POST_LIST_URL,
+            query_params={"followings": True}
+        )
+        serializer_1 = PostListRetrieveSerializer(self.post)
+        serializer_2 = PostListRetrieveSerializer(self.post_2)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertNotIn(serializer_1.data, response.data["results"])
+        self.assertIn(serializer_2.data, response.data["results"])
