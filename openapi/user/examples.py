@@ -1,3 +1,4 @@
+from drf_spectacular.openapi import OpenApiExample
 
 
 HTTP_403_FORBIDDEN_EXAMPLE = {
@@ -5,3 +6,8 @@ HTTP_403_FORBIDDEN_EXAMPLE = {
         "detail": "You do not have permission to perform this action."
     }
 }
+
+EMAIL_IS_BLANK = OpenApiExample(
+    name="Email is blank",
+    value={"email": ["This field may not be blank."]}
+)
