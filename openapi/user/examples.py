@@ -11,3 +11,8 @@ EMAIL_IS_BLANK = OpenApiExample(
     name="Email is blank",
     value={"email": ["This field may not be blank."]}
 )
+
+PASSWORD_IS_BLANK = OpenApiExample(
+    name="Password is blank",
+    value={"password": ["This field may not be blank."]}
+)
