@@ -15,6 +15,13 @@ USER_IS_UPDATED = OpenApiResponse(
     description="User is updated."
 )
 
+USER_IS_NOT_AUTHORIZED = OpenApiResponse(
+    response={
+        "example": {"detail": "Authentication credentials were not provided."}
+    },
+    description="User is not authorized."
+)
+
 USER_IS_NOT_ADMIN_OR_ANONYMOUS = OpenApiResponse(
     response=examples.HTTP_403_FORBIDDEN_EXAMPLE,
     description="User is not an admin/anonymous to perform this action."
