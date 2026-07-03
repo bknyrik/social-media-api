@@ -7,7 +7,7 @@ from rest_framework import status
 
 from content.tests.tests_profile_api import profile_sample
 from content.tests.tests_hashtag_api import hashtag_sample
-from content.models import Post
+from content.models import Post, Like
 from content.serializers import PostListRetrieveSerializer
 
 
@@ -181,6 +181,22 @@ class AuthenticatedWithProfilePostApiTests(APITestCase):
         response = self.client.get(
             POST_LIST_URL,
             query_params={"by_current_user": True}
+        )
+        serializer_1 = PostListRetrieveSerializer(self.post)
+        serializer_2 = PostListRetrieveSerializer(self.post_2)
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
+        self.assertIn(serializer_1.data, response.data["results"])
+        self.assertNotIn(serializer_2.data, response.data["results"])
+
+    def test_post_list_filter_by_liked_by_current_user(self) -> None:
+        Like.objects.create(
+            post_id=self.post.pk,
+            profile_id=self.profile.pk
+        )
+        response = self.client.get(
+            POST_LIST_URL,
+            query_params={"liked_by_current_user": True}
         )
         serializer_1 = PostListRetrieveSerializer(self.post)
         serializer_2 = PostListRetrieveSerializer(self.post_2)
