@@ -236,3 +236,8 @@ class AuthenticatedWithProfilePostApiTests(APITestCase):
 
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data)
+
+    def test_post_destroy(self) -> None:
+        response = self.client.delete(self.POST_DETAIL_URL)
+        self.assertEqual(response.status_code, status.HTTP_204_NO_CONTENT)
+        self.assertNotIn(self.post, Post.objects.all())
