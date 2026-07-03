@@ -55,6 +55,14 @@ SIMPLE_JWT = {
 }
 
 
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Social Media API",
+    "DESCRIPTION": "Create profile, follow to other users and more.",
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False
+}
+
+
 # SECURITY WARNING: keep the secret key used in production secret!
 SECRET_KEY = "django-insecure-#kx097rapf1^0c+vagfegc6dd3t)amhe8*^m6v%h*%oe!w!09l"
 
