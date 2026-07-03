@@ -10,6 +10,11 @@ USER_IS_REGISTERED = OpenApiResponse(
     description="User is registered."
 )
 
+USER_IS_UPDATED = OpenApiResponse(
+    response=UserSerializer,
+    description="User is updated."
+)
+
 USER_IS_NOT_ADMIN_OR_ANONYMOUS = OpenApiResponse(
     response=examples.HTTP_403_FORBIDDEN_EXAMPLE,
     description="User is not an admin/anonymous to perform this action."
@@ -31,3 +36,4 @@ USER_REGISTER_RESPONSES = {
     status.HTTP_400_BAD_REQUEST: USER_INVALID_DATA,
     status.HTTP_403_FORBIDDEN: USER_IS_NOT_ADMIN_OR_ANONYMOUS
 }
+
