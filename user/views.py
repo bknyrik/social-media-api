@@ -33,5 +33,13 @@ class ManageUserAPIView(generics.RetrieveUpdateAPIView):
     serializer_class = serializers.UserSerializer
     permission_classes = (IsAuthenticated,)
 
+    @extend_schema(
+        summary="Get current user",
+        description="Returns information about current user.",
+        responses=responses.USER_RETRIEVE_RESPONSES
+    )
+    def get(self, request: Request, *args, **kwargs) -> Response:
+        return super().get(request, *args, **kwargs)
+
     def get_object(self) -> User:
         return self.request.user
