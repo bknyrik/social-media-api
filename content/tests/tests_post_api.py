@@ -123,3 +123,21 @@ class AuthenticatedWithoutProfilePostApiTests(APITestCase):
             password="userpass12345"
         )
         self.client.force_authenticate(user=self.user)
+
+    def test_post_actions_is_forbidden(self) -> None:
+        POST_DETAIL_URL = get_post_detail_url(pk=1)
+        actions_methods = (
+            ("create", self.client.post),
+            ("update", self.client.put),
+            ("partial_update", self.client.patch),
+            ("create", self.client.delete),
+        )
+
+        for action, method in actions_methods:
+            with self.subTest(action):
+                url = POST_LIST_URL if action == "create" else POST_DETAIL_URL
+                response = method(url)
+                self.assertEqual(
+                    response.status_code,
+                    status.HTTP_403_FORBIDDEN
+                )
