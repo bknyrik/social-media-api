@@ -8,7 +8,11 @@ from rest_framework import status
 from content.tests.tests_profile_api import profile_sample
 from content.tests.tests_hashtag_api import hashtag_sample
 from content.models import Post, Like
-from content.serializers import PostListRetrieveSerializer, PostSerializer
+from content.serializers import (
+    PostListRetrieveSerializer,
+    PostSerializer,
+    PostUpdateSerializer
+)
 
 
 User = get_user_model()
@@ -153,6 +157,7 @@ class AuthenticatedWithProfilePostApiTests(APITestCase):
         self.client.force_authenticate(user=self.user)
         self.profile = profile_sample(user_id=self.user.pk)
         self.post = post_sample(profile_id=self.profile.pk)
+        self.POST_DETAIL_URL = get_post_detail_url(pk=self.post.pk)
 
         user2 = User.objects.create_user(
             email="user2@social.media",
@@ -215,4 +220,19 @@ class AuthenticatedWithProfilePostApiTests(APITestCase):
         serializer = PostSerializer(post)
 
         self.assertEqual(response.status_code, status.HTTP_201_CREATED)
+        self.assertEqual(serializer.data, response.data)
+
+    def test_post_update(self) -> None:
+        hashtag = hashtag_sample()
+        data = {
+            "title": "Another title",
+            "content": "Another content",
+            "hashtags": (hashtag.pk,)
+        }
+        response = self.client.put(self.POST_DETAIL_URL, data=data)
+        serializer = PostUpdateSerializer(self.post)
+
+        self.post.refresh_from_db()
+
+        self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertEqual(serializer.data, response.data)
