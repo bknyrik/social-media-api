@@ -21,3 +21,8 @@ EMAIL_IS_INVALID = OpenApiExample(
     name="Email is invalid",
     value={"email": ["Enter a valid email address."]}
 )
+
+PASSWORD_HAS_INVALID_LENGTH = OpenApiExample(
+    name="Password has invalid length",
+    value={"password": ["Ensure this field has at least 8 characters."]}
+)
