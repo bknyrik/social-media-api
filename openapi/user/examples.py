@@ -37,6 +37,11 @@ TOKEN_IS_INVALID = OpenApiExample(
     value={"detail": "Token is invalid", "code": "token_not_valid"}
 )
 
+TOKEN_IS_EXPIRED_EXAMPLE = OpenApiExample(
+    name="Token is expired",
+    value={"detail": "Token is expired", "code": "token_not_valid"}
+)
+
 TOKEN_HAS_WRONG_TYPE_EXAMPLE = OpenApiExample(
     name="Token has wrong type.",
     value={"detail": "Token has wrong type", "code": "token_not_valid"}
