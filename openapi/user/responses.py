@@ -73,6 +73,15 @@ TOKEN_IS_EXPIRED = OpenApiResponse(
     }
 )
 
+TOKEN_IS_INVALID = OpenApiResponse(
+    response=OpenApiTypes.OBJECT,
+    description="Token is invalid",
+    examples=[
+        examples.TOKEN_IS_EXPIRED_EXAMPLE,
+        examples.TOKEN_HAS_WRONG_TYPE_EXAMPLE
+    ]
+)
+
 ADD_TOKEN_TO_BLACKLIST_RESPONSES = {
     status.HTTP_200_OK: REFRESH_TOKEN_IS_ADDED_TO_BLACKLIST,
     status.HTTP_400_BAD_REQUEST: REFRESH_TOKEN_INVALID_DATA,
