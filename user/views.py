@@ -48,5 +48,16 @@ class ManageUserAPIView(generics.RetrieveUpdateAPIView):
     def put(self, request: Request, *args, **kwargs) -> Response:
         return super().put(request, *args, **kwargs)
 
+    @extend_schema(
+        summary="Partially update current user",
+        description=(
+            "Takes user credentials and returns partial updated "
+            "information about current user."
+        ),
+        responses=responses.USER_PARTIAL_UPDATE_RESPONSES
+    )
+    def patch(self, request: Request, *args, **kwargs) -> Response:
+        return super().patch(request, *args, **kwargs)
+
     def get_object(self) -> User:
         return self.request.user
