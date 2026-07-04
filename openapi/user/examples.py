@@ -26,3 +26,8 @@ PASSWORD_HAS_INVALID_LENGTH = OpenApiExample(
     name="Password has invalid length",
     value={"password": ["Ensure this field has at least 8 characters."]}
 )
+
+REFRESH_TOKEN_IS_BLANK = OpenApiExample(
+    name="Refresh token is blank",
+    value={"refresh": ["This field may not be blank."]}
+)
