@@ -57,3 +57,10 @@ REFRESH_TOKEN_IS_ADDED_TO_BLACKLIST = OpenApiResponse(
     description="Token is added to blacklist."
 )
 
+REFRESH_TOKEN_INVALID_DATA = OpenApiResponse(
+    description="Got invalid input data.",
+    examples=[
+        examples.REFRESH_TOKEN_IS_BLANK,
+        examples.TOKEN_IS_INVALID
+    ]
+)
