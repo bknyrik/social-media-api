@@ -31,3 +31,8 @@ REFRESH_TOKEN_IS_BLANK = OpenApiExample(
     name="Refresh token is blank",
     value={"refresh": ["This field may not be blank."]}
 )
+
+TOKEN_IS_INVALID = OpenApiExample(
+    name="Token is invalid",
+    value={"detail": "Token is invalid", "code": "token_not_valid"}
+)
