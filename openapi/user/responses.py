@@ -58,6 +58,7 @@ REFRESH_TOKEN_IS_ADDED_TO_BLACKLIST = OpenApiResponse(
 )
 
 REFRESH_TOKEN_INVALID_DATA = OpenApiResponse(
+    response=OpenApiTypes.OBJECT,
     description="Got invalid input data.",
     examples=[
         examples.REFRESH_TOKEN_IS_BLANK,
