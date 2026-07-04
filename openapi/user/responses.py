@@ -51,3 +51,9 @@ USER_UPDATE_RESPONSES = {
 }
 
 USER_PARTIAL_UPDATE_RESPONSES = USER_UPDATE_RESPONSES
+
+REFRESH_TOKEN_IS_ADDED_TO_BLACKLIST = OpenApiResponse(
+    response={"example": {}},
+    description="Token is added to blacklist."
+)
+
