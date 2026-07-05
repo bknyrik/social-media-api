@@ -4,6 +4,9 @@ from rest_framework.request import Request
 from rest_framework.response import Response
 from rest_framework.permissions import IsAuthenticated
 from drf_spectacular.utils import extend_schema
+from rest_framework_simplejwt.views import (
+    TokenBlacklistView as JWTTokenBlacklistView
+)
 
 from user import serializers
 from user.permissions import IsAdminOrAnonymous
@@ -65,3 +68,13 @@ class ManageUserAPIView(generics.RetrieveUpdateAPIView):
 
     def get_object(self) -> User:
         return self.request.user
+
+
+class TokenBlacklistView(JWTTokenBlacklistView):
+
+    @extend_schema(
+        summary="Add refresh token to blacklist",
+        responses=responses.TOKEN_BLACKLIST_RESPONSES
+    )
+    def post(self, request: Request, *args, **kwargs) -> Response:
+        return super().post(request, *args, **kwargs)
