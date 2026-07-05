@@ -1,7 +1,6 @@
 from django.urls import path
 from rest_framework_simplejwt.views import (
     TokenObtainPairView,
-    TokenRefreshView,
 )
 
 from user.views import (
@@ -9,6 +8,7 @@ from user.views import (
     ManageUserAPIView,
     TokenBlacklistView,
     TokenVerifyView,
+    TokenRefreshView,
 )
 
 
