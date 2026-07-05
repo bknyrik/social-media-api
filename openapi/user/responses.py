@@ -1,4 +1,5 @@
 from rest_framework import status
+from rest_framework_simplejwt.serializers import TokenRefreshSerializer
 from drf_spectacular.openapi import OpenApiResponse, OpenApiTypes
 
 from user.serializers import UserSerializer
@@ -103,3 +104,8 @@ TOKEN_VERIFY_RESPONSES = {
     status.HTTP_400_BAD_REQUEST: TOKEN_IS_BLANK,
     status.HTTP_401_UNAUTHORIZED: TOKEN_IS_INVALID
 }
+
+GOT_ACCESS_TOKEN = OpenApiResponse(
+    description="Got a new access token",
+    response=TokenRefreshSerializer
+)
