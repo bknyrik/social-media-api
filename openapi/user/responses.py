@@ -87,3 +87,8 @@ TOKEN_BLACKLIST_RESPONSES = {
     status.HTTP_400_BAD_REQUEST: REFRESH_TOKEN_INVALID_DATA,
     status.HTTP_401_UNAUTHORIZED: TOKEN_IS_INVALID
 }
+
+TOKEN_IS_VALID = OpenApiResponse(
+    description="Token is valid",
+    response={"example": {}},
+)
