@@ -92,3 +92,8 @@ TOKEN_IS_VALID = OpenApiResponse(
     description="Token is valid",
     response={"example": {}},
 )
+
+TOKEN_IS_BLANK = OpenApiResponse(
+    description="Token is blank",
+    response={"example": {"token": ["This field may not be blank."]}}
+)
