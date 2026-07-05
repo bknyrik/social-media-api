@@ -17,8 +17,8 @@ urlpatterns = [
     path("me/", ManageUserAPIView.as_view(), name="user-manage"),
     path("auth/token/obtain/", TokenObtainPairView.as_view(), name="token-obtain"),
     path("auth/token/refresh/", TokenRefreshView.as_view(), name="token-refresh"),
-    path("auth/token/verify/", TokenVerifyView.as_view(), name="token-verify"),
-    path("auth/token/blacklist/", TokenBlacklistView.as_view(), name="token-blacklist"),
+    path("token/verify/", TokenVerifyView.as_view(), name="token-verify"),
+    path("token/blacklist/", TokenBlacklistView.as_view(), name="token-blacklist"),
 ]
 
 app_name = "user"
