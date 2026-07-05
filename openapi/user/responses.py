@@ -1,5 +1,5 @@
 from rest_framework import status
-from rest_framework_simplejwt.serializers import TokenRefreshSerializer
+from rest_framework_simplejwt.serializers import TokenRefreshSerializer, TokenObtainPairSerializer
 from drf_spectacular.openapi import OpenApiResponse, OpenApiTypes
 
 from user.serializers import UserSerializer
@@ -120,3 +120,8 @@ REFRESH_TOKEN_RESPONSES = {
     status.HTTP_400_BAD_REQUEST: REFRESH_TOKEN_IS_BLANK,
     status.HTTP_401_UNAUTHORIZED: TOKEN_IS_INVALID,
 }
+
+GOT_ACCESS_AND_REFRESH_TOKENS = OpenApiResponse(
+    response=TokenObtainPairSerializer,
+    description="Got access and refresh tokens"
+)
