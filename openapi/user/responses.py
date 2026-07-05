@@ -127,6 +127,7 @@ GOT_ACCESS_AND_REFRESH_TOKENS = OpenApiResponse(
 )
 
 TOKEN_OBTAIN_INVALID_INPUT_DATA = OpenApiResponse(
+    description="Got invalid input data.",
     response=OpenApiTypes.OBJECT,
     examples=[
         examples.EMAIL_IS_BLANK,
