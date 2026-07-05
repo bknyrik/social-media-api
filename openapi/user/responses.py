@@ -109,3 +109,8 @@ GOT_ACCESS_TOKEN = OpenApiResponse(
     description="Got a new access token",
     response=TokenRefreshSerializer
 )
+
+REFRESH_TOKEN_IS_BLANK = OpenApiResponse(
+    description="Refresh token is blank",
+    response={"example": {"refresh": ["This field may not be blank."]}}
+)
