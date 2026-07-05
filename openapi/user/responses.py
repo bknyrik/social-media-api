@@ -97,3 +97,9 @@ TOKEN_IS_BLANK = OpenApiResponse(
     description="Token is blank",
     response={"example": {"token": ["This field may not be blank."]}}
 )
+
+TOKEN_VERIFY_RESPONSES = {
+    status.HTTP_200_OK: TOKEN_IS_VALID,
+    status.HTTP_400_BAD_REQUEST: TOKEN_IS_BLANK,
+    status.HTTP_401_UNAUTHORIZED: TOKEN_IS_INVALID
+}
