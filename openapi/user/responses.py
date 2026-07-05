@@ -133,3 +133,12 @@ TOKEN_OBTAIN_INVALID_INPUT_DATA = OpenApiResponse(
         examples.PASSWORD_IS_BLANK
     ]
 )
+
+ACCOUNT_NOT_FOUND = OpenApiResponse(
+    description="Account not found.",
+    response={
+        "example": {
+            "detail": "No active account found with the given credentials"
+        }
+    }
+)
