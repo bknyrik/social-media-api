@@ -3,12 +3,12 @@ from rest_framework_simplejwt.views import (
     TokenObtainPairView,
     TokenRefreshView,
     TokenVerifyView,
-    TokenBlacklistView
 )
 
 from user.views import (
     RegisterUserAPIView,
     ManageUserAPIView,
+    TokenBlacklistView,
 )
 
 
