@@ -7,7 +7,8 @@ from drf_spectacular.utils import extend_schema
 from rest_framework_simplejwt.views import (
     TokenBlacklistView as JWTTokenBlacklistView,
     TokenVerifyView as JWTTokenVerifyView,
-    TokenRefreshView as JWTTokenRefreshView
+    TokenRefreshView as JWTTokenRefreshView,
+    TokenObtainPairView as JWTTokenObtainPairView
 )
 
 from user import serializers
@@ -97,6 +98,16 @@ class TokenRefreshView(JWTTokenRefreshView):
     @extend_schema(
         summary="Refresh access token",
         responses=responses.REFRESH_TOKEN_RESPONSES
+    )
+    def post(self, request: Request, *args, **kwargs) -> Response:
+        return super().post(request, *args, **kwargs)
+
+
+class TokenObtainPairView(JWTTokenObtainPairView):
+
+    @extend_schema(
+        summary="Get access and refresh tokens",
+        responses=responses.TOKEN_OBTAIN_RESPONSES,
     )
     def post(self, request: Request, *args, **kwargs) -> Response:
         return super().post(request, *args, **kwargs)
