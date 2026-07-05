@@ -114,3 +114,9 @@ REFRESH_TOKEN_IS_BLANK = OpenApiResponse(
     description="Refresh token is blank",
     response={"example": {"refresh": ["This field may not be blank."]}}
 )
+
+REFRESH_TOKEN_RESPONSES = {
+    status.HTTP_200_OK: GOT_ACCESS_TOKEN,
+    status.HTTP_400_BAD_REQUEST: REFRESH_TOKEN_IS_BLANK,
+    status.HTTP_401_UNAUTHORIZED: TOKEN_IS_INVALID,
+}
