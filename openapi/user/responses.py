@@ -125,3 +125,11 @@ GOT_ACCESS_AND_REFRESH_TOKENS = OpenApiResponse(
     response=TokenObtainPairSerializer,
     description="Got access and refresh tokens"
 )
+
+TOKEN_OBTAIN_INVALID_INPUT_DATA = OpenApiResponse(
+    response=OpenApiTypes.OBJECT,
+    examples=[
+        examples.EMAIL_IS_BLANK,
+        examples.PASSWORD_IS_BLANK
+    ]
+)
