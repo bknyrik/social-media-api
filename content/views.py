@@ -278,6 +278,15 @@ class PostViewSet(viewsets.ModelViewSet):
     def list(self, request: Request, *args, **kwargs) -> Response:
         return super().list(request, *args, **kwargs)
 
+    @extend_schema(
+        description=(
+            "Takes data and returns information about created post. "
+            "If creation_date was specified, the post will be created "
+            "at chosen date and time."
+        ),
+        summary="Create post",
+        responses=responses.POST_CREATE_RESPONSES
+    )
     def create(self, request: Request, *args, **kwargs) -> Response:
         if request.data.get("creation_date"):
             serializer = self.get_serializer(
