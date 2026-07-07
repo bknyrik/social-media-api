@@ -84,3 +84,8 @@ PROFILE_EXISTS_EXAMPLE = OpenApiExample(
     name="Profile exists with this username",
     value={"username": ["profile with this username already exists."]}
 )
+
+CREATION_DATE_IS_INVALID = OpenApiExample(
+    name="Creation date is invalid",
+    value={"creation_date": ["Enter a valid date."]}
+)
