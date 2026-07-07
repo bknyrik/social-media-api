@@ -73,3 +73,8 @@ COMMENT_NOT_FOUND = OpenApiResponse(
     description="Comment not found.",
     response={"example": {"detail": "No Comment matches the given query."}}
 )
+
+COMMENT_RETRIEVE_RESPONSES = {
+    status.HTTP_200_OK: GOT_COMMENT_INFO,
+    status.HTTP_404_NOT_FOUND: COMMENT_NOT_FOUND
+}
