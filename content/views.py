@@ -159,6 +159,18 @@ class ProfileViewSet(
 
         return serializers.ProfileSerializer
 
+    @extend_schema(
+        description=(
+            "Returns list with information about profiles. "
+            "This list can be filtered by gender, marital status, "
+            "username, birth date, followings and paginated."
+        ),
+        summary="Get all profiles",
+        responses=responses.PROFILE_LIST_RESPONSES
+    )
+    def list(self, request: Request, *args, **kwargs) -> Response:
+        return super().list(request, *args, **kwargs)
+
 
 class CommentViewSet(viewsets.ModelViewSet):
     queryset = models.Comment.objects.select_related("post")
