@@ -223,3 +223,9 @@ GOT_PROFILE_INFO = OpenApiResponse(
     description="Got information about profile",
     response=serializers.ProfileListRetrieveSerializer
 )
+
+PROFILE_MANAGE_RETRIEVE_RESPONSES = {
+    status.HTTP_200_OK: GOT_PROFILE_INFO,
+    status.HTTP_401_UNAUTHORIZED: user_responses.USER_IS_NOT_AUTHORIZED,
+    status.HTTP_403_FORBIDDEN: USER_DOESNT_HAVE_PROFILE,
+}
