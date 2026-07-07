@@ -59,3 +59,13 @@ GENDER_INVALID_CHOICE_EXAMPLE = OpenApiExample(
     name="Gender invalid choice",
     value={"gender": ["\"EXAMPLE\" is not a valid choice."]}
 )
+
+BIRTH_DATE_WRONG_FORMAT_EXAMPLE = OpenApiExample(
+    name="Birth date has wrong format",
+    value={
+        "birth_date": [
+            "Date has wrong format. "
+            "Use one of these formats instead: YYYY-MM-DD."
+        ]
+    }
+)
