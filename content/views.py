@@ -11,6 +11,7 @@ from rest_framework import (
 from rest_framework.request import Request
 from rest_framework.response import Response
 from django_celery_beat.models import PeriodicTask, ClockedSchedule
+from drf_spectacular.utils import extend_schema
 
 from content import models, serializers, pagination, filters
 from user.permissions import (
@@ -19,6 +20,7 @@ from user.permissions import (
     DoesntHaveProfileOrReadOnly,
     HasProfileToPerformActionsOrReadOnly
 )
+from openapi.content import responses, parameters
 
 
 class HashtagViewSet(viewsets.ModelViewSet):
@@ -82,6 +84,18 @@ class CommentViewSet(viewsets.ModelViewSet):
             return serializers.CommentListRetrieveSerializer
 
         return serializers.CommentSerializer
+
+    @extend_schema(
+        summary="Get all comments",
+        description=(
+            "Returns list with all comments. "
+            "This list can be filtered by post and paginated."
+        ),
+        responses=responses.COMMENT_LIST_RESPONSES,
+        parameters=[parameters.POST_PARAMETER]
+    )
+    def list(self, request: Request, *args, **kwargs) -> Response:
+        return super().list(request, *args, **kwargs)
 
 
 class PostViewSet(viewsets.ModelViewSet):
