@@ -211,3 +211,10 @@ LIKE_NOT_FOUND = OpenApiResponse(
     description="Like not found",
     response={"example": {"detail": "No Like matches the given query."}}
 )
+
+LIKE_DESTROY_RESPONSES = {
+    status.HTTP_204_NO_CONTENT: None,
+    status.HTTP_401_UNAUTHORIZED: user_responses.USER_IS_NOT_AUTHORIZED,
+    status.HTTP_403_FORBIDDEN: USER_DOESNT_HAVE_PROFILE,
+    status.HTTP_404_NOT_FOUND: LIKE_NOT_FOUND
+}
