@@ -291,3 +291,8 @@ GOT_DETAILED_POST_INFO = OpenApiResponse(
     description="Got information about post",
     response=serializers.PostSerializer
 )
+
+POST_CREATE_INVALID_DATA = OpenApiResponse(
+    description="Invalid post input data",
+    response=serializers.PostSerializer,
+)
