@@ -97,6 +97,17 @@ class CommentViewSet(viewsets.ModelViewSet):
     def list(self, request: Request, *args, **kwargs) -> Response:
         return super().list(request, *args, **kwargs)
 
+    @extend_schema(
+        summary="Create comment",
+        description=(
+            "Takes user credentials about post id and content"
+            " and returns information about created comment"
+        ),
+        responses=responses.COMMENT_CREATE_RESPONSES
+    )
+    def create(self, request: Request, *args, **kwargs) -> Response:
+        return super().create(request, *args, **kwargs)
+
 
 class PostViewSet(viewsets.ModelViewSet):
     queryset = models.Post.objects.prefetch_related(
