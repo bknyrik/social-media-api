@@ -355,6 +355,18 @@ class PostViewSet(viewsets.ModelViewSet):
     def update(self, request: Request, *args, **kwargs) -> Response:
         return super().update(request, *args, **kwargs)
 
+    @extend_schema(
+        description=(
+            "Takes data and returns information about "
+            "partially updated post by its identifier."
+            "Post can be updated if it belongs to current user profile."
+        ),
+        summary="Partially update the post by id",
+        responses=responses.POST_PARTIAL_UPDATE_RESPONSES
+    )
+    def partial_update(self, request: Request, *args, **kwargs) -> Response:
+        return super().partial_update(request, *args, **kwargs)
+
 
 class LikeViewSet(
     mixins.ListModelMixin,
