@@ -229,3 +229,20 @@ PROFILE_MANAGE_RETRIEVE_RESPONSES = {
     status.HTTP_401_UNAUTHORIZED: user_responses.USER_IS_NOT_AUTHORIZED,
     status.HTTP_403_FORBIDDEN: USER_DOESNT_HAVE_PROFILE,
 }
+
+PROFILE_INVALID_DATA = OpenApiResponse(
+    description="Invalid profile input data",
+    response=OpenApiTypes.OBJECT,
+    examples=[
+        examples.USERNAME_IS_BLANK_EXAMPLE,
+        examples.FIRST_NAME_IS_BLANK,
+        examples.LAST_NAME_IS_BLANK,
+        examples.PROFILE_EXISTS_EXAMPLE,
+        examples.BIRTH_DATE_WRONG_FORMAT_EXAMPLE,
+        examples.MARITAL_STATUS_INVALID_CHOICE_EXAMPLE,
+        examples.GENDER_INVALID_CHOICE_EXAMPLE,
+        examples.BIRTH_DATE_WRONG_FORMAT_EXAMPLE,
+        examples.IMAGE_IS_NOT_FILE,
+        examples.FOLLOWINGS_HAVE_INVALID_PK_EXAMPLE,
+    ]
+)
