@@ -29,6 +29,17 @@ class HashtagViewSet(viewsets.ModelViewSet):
     pagination_class = pagination.HashtagPaginationSet
     permission_classes = (IsAdminOrReadOnly,)
 
+    @extend_schema(
+        description=(
+            "Returns list with information about hashtags. "
+            "This list can be paginated."
+        ),
+        summary="Get all hashtags",
+        responses=responses.HASHTAG_LIST_RESPONSES
+    )
+    def list(self, request: Request, *args, **kwargs) -> Response:
+        return super().list(request, *args, **kwargs)
+
 
 class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = models.Profile.objects.all()
