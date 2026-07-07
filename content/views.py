@@ -343,6 +343,18 @@ class PostViewSet(viewsets.ModelViewSet):
     def retrieve(self, request: Request, *args, **kwargs) -> Response:
         return super().retrieve(request, *args, **kwargs)
 
+    @extend_schema(
+        description=(
+            "Takes data and returns information about "
+            "updated post by its identifier."
+            "Post can be updated if it belongs to current user profile."
+        ),
+        summary="Completely update the post by id",
+        responses=responses.POST_UPDATE_RESPONSES
+    )
+    def update(self, request: Request, *args, **kwargs) -> Response:
+        return super().update(request, *args, **kwargs)
+
 
 class LikeViewSet(
     mixins.ListModelMixin,
