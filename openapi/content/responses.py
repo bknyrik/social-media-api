@@ -294,7 +294,14 @@ GOT_DETAILED_POST_INFO = OpenApiResponse(
 
 POST_CREATE_INVALID_DATA = OpenApiResponse(
     description="Invalid post input data",
-    response=serializers.PostSerializer,
+    response=OpenApiTypes.OBJECT,
+    examples=[
+        examples.CREATION_DATE_HAS_WRONG_FORMAT_EXAMPLE,
+        examples.CONTENT_IS_BLANK,
+        examples.TITLE_IS_BLANK,
+        examples.HASHTAGS_INVALID_PK,
+        examples.IMAGE_IS_NOT_FILE
+    ]
 )
 
 POST_CREATE_ACCEPTED = OpenApiResponse(
@@ -328,3 +335,5 @@ POST_RETRIEVE_RESPONSES = {
     status.HTTP_200_OK: GOT_POST_INFO,
     status.HTTP_404_NOT_FOUND: POST_NOT_FOUND
 }
+
+
