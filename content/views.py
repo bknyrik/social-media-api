@@ -317,3 +317,11 @@ class LikeViewSet(
     )
     def create(self, request: Request, *args, **kwargs) -> Response:
         return super().create(request, *args, **kwargs)
+
+    @extend_schema(
+        description="Deletes like by its identifier and returns nothing",
+        summary="Delete like by id",
+        responses=responses.LIKE_DESTROY_RESPONSES
+    )
+    def destroy(self, request: Request, *args, **kwargs) -> Response:
+        return super().destroy(request, *args, **kwargs)
