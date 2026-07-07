@@ -89,3 +89,12 @@ CREATION_DATE_IS_INVALID = OpenApiExample(
     name="Creation date is invalid",
     value={"creation_date": ["Enter a valid date."]}
 )
+
+HASHTAGS_INVALID_CHOICE_EXAMPLE = OpenApiExample(
+    name="Hashtags invalid choice",
+    value={
+        "hashtags": [
+            "Select a valid choice. 1111 is not one of the available choices."
+        ]
+    }
+)
