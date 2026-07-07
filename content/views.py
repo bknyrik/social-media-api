@@ -266,6 +266,18 @@ class PostViewSet(viewsets.ModelViewSet):
 
         return serializers.PostSerializer
 
+    @extend_schema(
+        description=(
+            "Returns list with information about posts. "
+            "This list can be filtered by current user, creation date,"
+            "followings, hashtags, liked by current user, title and paginated."
+        ),
+        summary="Get all posts",
+        responses=responses.POST_LIST_RESPONSES
+    )
+    def list(self, request: Request, *args, **kwargs) -> Response:
+        return super().list(request, *args, **kwargs)
+
     def create(self, request: Request, *args, **kwargs) -> Response:
         if request.data.get("creation_date"):
             serializer = self.get_serializer(
