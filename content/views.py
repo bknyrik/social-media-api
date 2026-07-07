@@ -129,6 +129,19 @@ class CommentViewSet(viewsets.ModelViewSet):
     def update(self, request: Request, *args, **kwargs) -> Response:
         return super().update(request, *args, **kwargs)
 
+    @extend_schema(
+        summary="Completely update comment by id",
+        description=(
+            "Takes user credentials about post and content and returns"
+            " information about partially updated comment by its identifier "
+            "Comment can be updated if it belongs"
+            " to the current user profile."
+        ),
+        responses=responses.COMMENT_UPDATE_RESPONSES
+    )
+    def partial_update(self, request: Request, *args, **kwargs) -> Response:
+        return super().partial_update(request, *args, **kwargs)
+
 
 class PostViewSet(viewsets.ModelViewSet):
     queryset = models.Post.objects.prefetch_related(
