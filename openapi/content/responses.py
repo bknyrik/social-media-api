@@ -323,3 +323,8 @@ POST_NOT_FOUND = OpenApiResponse(
     description="Post not found",
     response={"example": {"detail": "No Like matches the given query."}}
 )
+
+POST_RETRIEVE_RESPONSES = {
+    status.HTTP_200_OK: GOT_POST_INFO,
+    status.HTTP_404_NOT_FOUND: POST_NOT_FOUND
+}
