@@ -20,3 +20,13 @@ HASHTAG_EXISTS_EXAMPLE = OpenApiExample(
     name="Hashtag exists",
     value={"name": ["hashtag with this name already exists."]}
 )
+
+NAME_DOESNT_MATCH_THE_PATTERN = OpenApiExample(
+    name="Name doesnt match the pattern",
+    value={
+        "name": [
+            "The name must start and end of lowercase letters and/or digits"
+            " (minimum 2), separated by single dashes."
+        ]
+    }
+)
