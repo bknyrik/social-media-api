@@ -63,3 +63,8 @@ COMMENT_CREATE_RESPONSES = {
     status.HTTP_401_UNAUTHORIZED: user_responses.USER_IS_NOT_AUTHORIZED,
     status.HTTP_403_FORBIDDEN: USER_DOESNT_HAVE_PROFILE
 }
+
+GOT_COMMENT_INFO = OpenApiResponse(
+    description="Got information about comment",
+    response=serializers.CommentListRetrieveSerializer
+)
