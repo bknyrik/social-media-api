@@ -35,3 +35,8 @@ USERNAME_IS_BLANK_EXAMPLE = OpenApiExample(
     name="Username is blank",
     value={"username": ["This field may not be blank."]}
 )
+
+FOLLOWINGS_HAVE_INVALID_PK_EXAMPLE = OpenApiExample(
+    name="Followings have invalid pk",
+    value={"followings": ["Invalid pk \"0\" - object does not exist."]}
+)
