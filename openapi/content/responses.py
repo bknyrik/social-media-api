@@ -384,3 +384,10 @@ PROFILE_LIST_RESPONSES = {
     status.HTTP_400_BAD_REQUEST: PROFILE_LIST_INVALID_PARAMETERS,
     status.HTTP_404_NOT_FOUND: PAGE_NOT_FOUND
 }
+
+USER_ALREADY_HAS_PROFILE = OpenApiResponse(
+    description=(
+        "User already has profile, so he/she can't perform this action"
+    ),
+    response=serializers.ProfileSerializer
+)
