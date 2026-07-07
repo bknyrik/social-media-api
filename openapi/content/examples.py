@@ -69,3 +69,8 @@ BIRTH_DATE_WRONG_FORMAT_EXAMPLE = OpenApiExample(
         ]
     }
 )
+
+FIRST_NAME_IS_BLANK = OpenApiExample(
+    name="First name is blank",
+    value={"first_name": ["This field may not be blank."]}
+)
