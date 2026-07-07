@@ -79,3 +79,8 @@ LAST_NAME_IS_BLANK = OpenApiExample(
     name="Last name is blank",
     value={"last_name": ["This field may not be blank."]}
 )
+
+PROFILE_EXISTS_EXAMPLE = OpenApiExample(
+    name="Profile exists with this username",
+    value={"username": ["profile with this username already exists."]}
+)
