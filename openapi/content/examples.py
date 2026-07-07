@@ -49,3 +49,8 @@ IMAGE_IS_NOT_FILE = OpenApiExample(
         ]
     }
 )
+
+MARITAL_STATUS_INVALID_CHOICE_EXAMPLE = OpenApiExample(
+    name="Marital status invalid choice",
+    value={"marital_status": ["\"EXAMPLE\" is not a valid choice."]}
+)
