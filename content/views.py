@@ -119,6 +119,16 @@ class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     def put(self, request: Request, *args, **kwargs) -> Response:
         return super().put(request, *args, **kwargs)
 
+    @extend_schema(
+        description=(
+            "Takes data and returns information "
+            "about partially updated current user profile."
+        ),
+        summary="Partially update current user profile",
+        responses=responses.PROFILE_PARTIAL_UPDATE_RESPONSES
+    )
+    def patch(self, request: Request, *args, **kwargs) -> Response:
+        return super().patch(request, *args, **kwargs)
 
 
 class ProfileViewSet(
