@@ -206,3 +206,8 @@ LIKE_CREATE_RESPONSES = {
     status.HTTP_401_UNAUTHORIZED: user_responses.USER_IS_NOT_AUTHORIZED,
     status.HTTP_403_FORBIDDEN: USER_DOESNT_HAVE_PROFILE
 }
+
+LIKE_NOT_FOUND = OpenApiResponse(
+    description="Like not found",
+    response={"example": {"detail": "No Like matches the given query."}}
+)
