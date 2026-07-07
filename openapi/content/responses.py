@@ -32,3 +32,8 @@ COMMENT_LIST_RESPONSES = {
     status.HTTP_400_BAD_REQUEST: POST_INVALID_CHOICE,
     status.HTTP_404_NOT_FOUND: PAGE_NOT_FOUND
 }
+
+COMMENT_IS_CREATED = OpenApiResponse(
+    description="Got information about created comment.",
+    response=serializers.CommentSerializer
+)
