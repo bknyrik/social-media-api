@@ -30,3 +30,8 @@ NAME_DOESNT_MATCH_THE_PATTERN = OpenApiExample(
         ]
     }
 )
+
+USERNAME_IS_BLANK_EXAMPLE = OpenApiExample(
+    name="Username is blank",
+    value={"username": ["This field may not be blank."]}
+)
