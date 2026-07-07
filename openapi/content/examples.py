@@ -119,3 +119,8 @@ CREATION_DATE_HAS_WRONG_FORMAT_EXAMPLE = OpenApiExample(
         )
     }
 )
+
+HASHTAGS_INVALID_PK = OpenApiExample(
+    name="Hashtags invalid pk",
+    value={"hashtags": ["Invalid pk \"0\" - object does not exist."],}
+)
