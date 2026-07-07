@@ -116,3 +116,13 @@ HASHTAG_LIST_RESPONSES = {
     status.HTTP_200_OK: GOT_HASHTAGS_INFO,
     status.HTTP_404_NOT_FOUND: PAGE_NOT_FOUND,
 }
+
+HASHTAG_INVALID_DATA = OpenApiResponse(
+    description="Invalid hashtag input data",
+    response=OpenApiTypes.OBJECT,
+    examples=[
+        examples.NAME_IS_BLANK_EXAMPLE,
+        examples.HASHTAG_EXISTS_EXAMPLE,
+        examples.NAME_DOESNT_MATCH_THE_PATTERN
+    ]
+)
