@@ -401,7 +401,7 @@ PROFILE_CREATE_RESPONSES = {
 
 PROFILE_NOT_FOUND = OpenApiResponse(
     description="Profile not found",
-    response={"example": {"detail": "No Like matches the given query."}}
+    response={"example": {"detail": "No Profile matches the given query."}}
 )
 
 PROFILE_RETRIEVE_RESPONSES = {
