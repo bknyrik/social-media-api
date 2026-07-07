@@ -137,3 +137,10 @@ GOT_HASHTAG_INFO = OpenApiResponse(
     description="Got information about hashtag",
     response=serializers.HashtagSerializer
 )
+
+HASHTAG_CREATE_RESPONSES = {
+    status.HTTP_200_OK: GOT_HASHTAG_INFO,
+    status.HTTP_400_BAD_REQUEST: HASHTAG_INVALID_DATA,
+    status.HTTP_401_UNAUTHORIZED: user_responses.USER_IS_NOT_AUTHORIZED,
+    status.HTTP_403_FORBIDDEN: USER_IS_NOT_ADMIN
+}
