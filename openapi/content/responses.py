@@ -246,3 +246,8 @@ PROFILE_INVALID_DATA = OpenApiResponse(
         examples.FOLLOWINGS_HAVE_INVALID_PK_EXAMPLE,
     ]
 )
+
+GOT_DETAILED_PROFILE_INFO = OpenApiResponse(
+    description="Got detailed information about profile",
+    response=serializers.ProfileSerializer
+)
