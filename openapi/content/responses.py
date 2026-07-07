@@ -112,4 +112,7 @@ GOT_HASHTAGS_INFO = OpenApiResponse(
     response=serializers.HashtagSerializer
 )
 
-
+HASHTAG_LIST_RESPONSES = {
+    status.HTTP_200_OK: GOT_HASHTAGS_INFO,
+    status.HTTP_404_NOT_FOUND: PAGE_NOT_FOUND,
+}
