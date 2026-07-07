@@ -130,7 +130,7 @@ class CommentViewSet(viewsets.ModelViewSet):
         return super().update(request, *args, **kwargs)
 
     @extend_schema(
-        summary="Completely update comment by id",
+        summary="Partially update comment by id",
         description=(
             "Takes user credentials about post and content and returns"
             " information about partially updated comment by its identifier "
