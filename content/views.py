@@ -67,6 +67,17 @@ class HashtagViewSet(viewsets.ModelViewSet):
     def update(self, request: Request, *args, **kwargs) -> Response:
         return super().update(request, *args, **kwargs)
 
+    @extend_schema(
+        summary="Partially update hashtag by id",
+        description=(
+            "Takes name and returns information about "
+            "partially updated hashtag by its identifier"
+        ),
+        responses=responses.HASHTAG_PARTIAL_UPDATE_RESPONSES
+    )
+    def partial_update(self, request: Request, *args, **kwargs) -> Response:
+        return super().partial_update(request, *args, **kwargs)
+
 
 class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = models.Profile.objects.all()
