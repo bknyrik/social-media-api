@@ -363,3 +363,8 @@ POST_DESTROY_RESPONSES = {
     status.HTTP_403_FORBIDDEN: DOESNT_HAVE_PROFILE_OR_BELONG_TO_PROFILE,
     status.HTTP_404_NOT_FOUND: POST_NOT_FOUND,
 }
+
+GOT_PROFILES_INFO = OpenApiResponse(
+    description="Got information about posts",
+    response=serializers.PostListRetrieveSerializer
+)
