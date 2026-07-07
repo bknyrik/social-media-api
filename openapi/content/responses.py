@@ -336,4 +336,13 @@ POST_RETRIEVE_RESPONSES = {
     status.HTTP_404_NOT_FOUND: POST_NOT_FOUND
 }
 
-
+POST_UPDATE_INVALID_DATA = OpenApiResponse(
+    description="Invalid post input data",
+    response=OpenApiTypes.OBJECT,
+    examples=[
+        examples.CONTENT_IS_BLANK,
+        examples.TITLE_IS_BLANK,
+        examples.HASHTAGS_INVALID_PK,
+        examples.IMAGE_IS_NOT_FILE
+    ]
+)
