@@ -101,7 +101,8 @@ class CommentViewSet(viewsets.ModelViewSet):
         summary="Create comment",
         description=(
             "Takes user credentials about post id and content"
-            " and returns information about created comment"
+            " and returns information about created comment. "
+            "Comment can be updated if current user has profile."
         ),
         responses=responses.COMMENT_CREATE_RESPONSES
     )
