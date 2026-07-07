@@ -100,6 +100,14 @@ class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     def get_object(self) -> models.Profile:
         return self.request.user.profile
 
+    @extend_schema(
+        description="Returns information about profile of current user.",
+        summary="Get profile by current user",
+        responses=responses.PROFILE_MANAGE_RETRIEVE_RESPONSES
+    )
+    def get(self, request: Request, *args, **kwargs) -> Response:
+        return super().get(request, *args, **kwargs)
+
 
 class ProfileViewSet(
     mixins.CreateModelMixin,
