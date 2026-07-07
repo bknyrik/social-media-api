@@ -335,6 +335,14 @@ class PostViewSet(viewsets.ModelViewSet):
 
         return super().create(request, *args, **kwargs)
 
+    @extend_schema(
+        description="Returns information about post by its identifier.",
+        summary="Get post by id",
+        responses=responses.POST_RETRIEVE_RESPONSES
+    )
+    def retrieve(self, request: Request, *args, **kwargs) -> Response:
+        return super().retrieve(request, *args, **kwargs)
+
 
 class LikeViewSet(
     mixins.ListModelMixin,
