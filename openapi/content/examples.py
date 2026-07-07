@@ -5,3 +5,8 @@ CONTENT_IS_BLANK_EXAMPLE = OpenApiExample(
     name="Content is blank",
     value={"content": ["This field may not be blank."]}
 )
+
+POST_INVALID_PK_EXAMPLE = OpenApiExample(
+    name="Post invalid pk",
+    value={"post": ["Invalid pk \"0\" - object does not exist."]}
+)
