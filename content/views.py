@@ -295,3 +295,14 @@ class LikeViewSet(
             return serializers.LikeListSerializer
 
         return serializers.LikeSerializer
+
+    @extend_schema(
+        description=(
+            "Returns list with information about likes "
+            "by current user profile. This list can be paginated."
+        ),
+        summary="Get all likes",
+        responses=responses.LIKE_LIST_RESPONSES
+    )
+    def list(self, request: Request, *args, **kwargs) -> Response:
+        return super().list(request, *args, **kwargs)
