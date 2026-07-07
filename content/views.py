@@ -48,6 +48,14 @@ class HashtagViewSet(viewsets.ModelViewSet):
     def create(self, request: Request, *args, **kwargs) -> Response:
         return super().create(request, *args, **kwargs)
 
+    @extend_schema(
+        summary="Get hashtag by id",
+        description="Returns information about hashtag by its identifier",
+        responses=responses.HASHTAG_RETRIEVE_RESPONSES
+    )
+    def retrieve(self, request: Request, *args, **kwargs) -> Response:
+        return super().retrieve(request, *args, **kwargs)
+
 
 class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = models.Profile.objects.all()
