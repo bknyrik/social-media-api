@@ -368,3 +368,13 @@ GOT_PROFILES_INFO = OpenApiResponse(
     description="Got information about posts",
     response=serializers.PostListRetrieveSerializer
 )
+
+PROFILE_LIST_INVALID_PARAMETERS = OpenApiResponse(
+    description="Invalid parameters",
+    response=OpenApiTypes.OBJECT,
+    examples=[
+        examples.MARITAL_STATUS_INVALID_CHOICE_EXAMPLE,
+        examples.GENDER_INVALID_CHOICE_EXAMPLE,
+        examples.BIRTH_DATE_IS_INVALID_EXAMPLE
+    ]
+)
