@@ -188,3 +188,9 @@ LIKE_LIST_RESPONSES = {
     status.HTTP_403_FORBIDDEN: USER_DOESNT_HAVE_PROFILE,
     status.HTTP_404_NOT_FOUND: PAGE_NOT_FOUND
 }
+
+LIKE_INVALID_DATA = OpenApiResponse(
+    description="Invalid like input data",
+    response=OpenApiTypes.OBJECT,
+    examples=[examples.POST_INVALID_PK_EXAMPLE]
+)
