@@ -142,6 +142,14 @@ class CommentViewSet(viewsets.ModelViewSet):
     def partial_update(self, request: Request, *args, **kwargs) -> Response:
         return super().partial_update(request, *args, **kwargs)
 
+    @extend_schema(
+        summary="Delete comment by id",
+        description="Deletes comment by its identifier and returns nothing.",
+        responses=responses.COMMENT_DESTROY_RESPONSES
+    )
+    def destroy(self, request: Request, *args, **kwargs) -> Response:
+        return super().destroy(request, *args, **kwargs)
+
 
 class PostViewSet(viewsets.ModelViewSet):
     queryset = models.Post.objects.prefetch_related(
