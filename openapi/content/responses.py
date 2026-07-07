@@ -24,6 +24,11 @@ DOESNT_HAVE_PROFILE_OR_BELONG_TO_PROFILE = OpenApiResponse(
     response=user_examples.HTTP_403_FORBIDDEN_EXAMPLE
 )
 
+USER_DOESNT_HAVE_PROFILE = OpenApiResponse(
+    description="User doesn't have profile to perform this action.",
+    response=user_examples.HTTP_403_FORBIDDEN_EXAMPLE
+)
+
 GOT_COMMENTS_INFO = OpenApiResponse(
     description="Got information about comments",
     response=serializers.CommentListRetrieveSerializer
