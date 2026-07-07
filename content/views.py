@@ -116,6 +116,19 @@ class CommentViewSet(viewsets.ModelViewSet):
     def retrieve(self, request: Request, *args, **kwargs) -> Response:
         return super().retrieve(request, *args, **kwargs)
 
+    @extend_schema(
+        summary="Completely update comment by id",
+        description=(
+            "Takes user credentials about post and content and returns"
+            " information about updated comment by its identifier "
+            "Comment can be updated if it belongs"
+            " to the current user profile."
+        ),
+        responses=responses.COMMENT_UPDATE_RESPONSES
+    )
+    def update(self, request: Request, *args, **kwargs) -> Response:
+        return super().update(request, *args, **kwargs)
+
 
 class PostViewSet(viewsets.ModelViewSet):
     queryset = models.Post.objects.prefetch_related(
