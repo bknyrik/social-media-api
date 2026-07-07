@@ -126,3 +126,8 @@ HASHTAG_INVALID_DATA = OpenApiResponse(
         examples.NAME_DOESNT_MATCH_THE_PATTERN
     ]
 )
+
+GOT_HASHTAG_INFO = OpenApiResponse(
+    description="Got information about hashtag",
+    response=serializers.HashtagSerializer
+)
