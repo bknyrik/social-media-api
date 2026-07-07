@@ -8,3 +8,14 @@ GOT_COMMENTS_INFO = OpenApiResponse(
     response=serializers.CommentListRetrieveSerializer
 )
 
+POST_INVALID_CHOICE = OpenApiResponse(
+    description="Invalid post choice.",
+    response={
+        "example": {
+            "post": [
+                "Select a valid choice. "
+                "That choice is not one of the available choices."
+            ]
+        }
+    }
+)
