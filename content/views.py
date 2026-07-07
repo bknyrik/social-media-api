@@ -182,6 +182,13 @@ class ProfileViewSet(
     def create(self, request: Request, *args, **kwargs) -> Response:
         return super().create(request, *args, **kwargs)
 
+    @extend_schema(
+        description="Returns information about profile by its identifier.",
+        summary="Get profile by id",
+        responses=responses.PROFILE_RETRIEVE_RESPONSES
+    )
+    def retrieve(self, request: Request, *args, **kwargs) -> Response:
+        return super().retrieve(request, *args, **kwargs)
 
 
 class CommentViewSet(viewsets.ModelViewSet):
