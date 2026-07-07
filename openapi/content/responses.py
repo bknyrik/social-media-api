@@ -318,3 +318,8 @@ GOT_POST_INFO = OpenApiResponse(
     description="Got information about post",
     response=serializers.PostListRetrieveSerializer
 )
+
+POST_NOT_FOUND = OpenApiResponse(
+    description="Post not found",
+    response={"example": {"detail": "No Like matches the given query."}}
+)
