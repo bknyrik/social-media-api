@@ -9,6 +9,12 @@ from openapi.user import (
 from content import serializers
 
 
+USER_IS_NOT_ADMIN = OpenApiResponse(
+    description="User is not admin to perform this action.",
+    response=user_examples.HTTP_403_FORBIDDEN_EXAMPLE
+)
+
+
 DOESNT_HAVE_PROFILE_OR_BELONG_TO_PROFILE = OpenApiResponse(
     description=(
         "User doesn't have profile "
