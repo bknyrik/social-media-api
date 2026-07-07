@@ -56,6 +56,17 @@ class HashtagViewSet(viewsets.ModelViewSet):
     def retrieve(self, request: Request, *args, **kwargs) -> Response:
         return super().retrieve(request, *args, **kwargs)
 
+    @extend_schema(
+        summary="Completely update hashtag by id",
+        description=(
+            "Takes name and returns information about "
+            "updated hashtag by its identifier"
+        ),
+        responses=responses.HASHTAG_UPDATE_RESPONSES
+    )
+    def update(self, request: Request, *args, **kwargs) -> Response:
+        return super().update(request, *args, **kwargs)
+
 
 class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     queryset = models.Profile.objects.all()
