@@ -171,3 +171,8 @@ HASHTAG_DESTROY_RESPONSES = {
     status.HTTP_403_FORBIDDEN: USER_IS_NOT_ADMIN,
     status.HTTP_404_NOT_FOUND: HASHTAG_NOT_FOUND,
 }
+
+GOT_LIKES_INFO = OpenApiResponse(
+    description="Got information about likes of current user profile.",
+    response=serializers.LikeListSerializer
+)
