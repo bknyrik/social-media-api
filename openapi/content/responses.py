@@ -1,6 +1,7 @@
 from rest_framework import status
-from drf_spectacular.openapi import OpenApiResponse
+from drf_spectacular.openapi import OpenApiResponse, OpenApiTypes
 
+from openapi.content import examples
 from content import serializers
 
 
@@ -36,4 +37,13 @@ COMMENT_LIST_RESPONSES = {
 COMMENT_IS_CREATED = OpenApiResponse(
     description="Got information about created comment.",
     response=serializers.CommentSerializer
+)
+
+COMMENT_INVALID_DATA = OpenApiResponse(
+    description="Got invalid comment input data.",
+    response=OpenApiTypes.OBJECT,
+    examples=[
+        examples.CONTENT_IS_BLANK_EXAMPLE,
+        examples.POST_INVALID_PK_EXAMPLE
+    ]
 )
