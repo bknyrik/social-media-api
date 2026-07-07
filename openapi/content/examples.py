@@ -40,3 +40,12 @@ FOLLOWINGS_HAVE_INVALID_PK_EXAMPLE = OpenApiExample(
     name="Followings have invalid pk",
     value={"followings": ["Invalid pk \"0\" - object does not exist."]}
 )
+
+IMAGE_IS_NOT_FILE = OpenApiExample(
+    name="Image is not a file",
+    value={
+        "image": [
+            "The submitted data was not a file. Check the encoding type on the form."
+        ]
+    }
+)
