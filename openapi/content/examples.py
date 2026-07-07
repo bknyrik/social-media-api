@@ -108,3 +108,14 @@ CONTENT_IS_BLANK = OpenApiExample(
     name="Content is blank",
     value={"content": ["This field may not be blank."]}
 )
+
+CREATION_DATE_HAS_WRONG_FORMAT_EXAMPLE = OpenApiExample(
+    name="Creation date has wrong format",
+    value={
+        "creation_date": (
+            "Datetime has wrong format. "
+            "Use one of these formats instead: "
+            "YYYY-MM-DDThh:mm[:ss[.uuuuuu]][+HH:MM|-HH:MM|Z]."
+        )
+    }
+)
