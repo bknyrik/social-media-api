@@ -286,3 +286,8 @@ POST_LIST_RESPONSES = {
     status.HTTP_400_BAD_REQUEST: POST_LIST_INVALID_PARAMETERS,
     status.HTTP_404_NOT_FOUND: PAGE_NOT_FOUND
 }
+
+GOT_DETAILED_POST_INFO = OpenApiResponse(
+    description="Got information about post",
+    response=serializers.PostSerializer
+)
