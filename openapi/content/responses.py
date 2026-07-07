@@ -68,3 +68,8 @@ GOT_COMMENT_INFO = OpenApiResponse(
     description="Got information about comment",
     response=serializers.CommentListRetrieveSerializer
 )
+
+COMMENT_NOT_FOUND = OpenApiResponse(
+    description="Comment not found.",
+    response={"example": {"detail": "No Comment matches the given query."}}
+)
