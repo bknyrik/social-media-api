@@ -306,3 +306,14 @@ class LikeViewSet(
     )
     def list(self, request: Request, *args, **kwargs) -> Response:
         return super().list(request, *args, **kwargs)
+
+    @extend_schema(
+        description=(
+            "Takes post id and returns information about created like "
+            "by current user profile. Like can be created if user has profile."
+        ),
+        summary="Create like",
+        responses=responses.LIKE_LIST_RESPONSES
+    )
+    def create(self, request: Request, *args, **kwargs) -> Response:
+        return super().create(request, *args, **kwargs)
