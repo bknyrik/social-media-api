@@ -266,3 +266,8 @@ PROFILE_DESTROY_RESPONSES = {
     status.HTTP_401_UNAUTHORIZED: user_responses.USER_IS_NOT_AUTHORIZED,
     status.HTTP_403_FORBIDDEN: USER_DOESNT_HAVE_PROFILE,
 }
+
+GOT_POSTS_INFO = OpenApiResponse(
+    description="Got information about posts",
+    response=serializers.PostListRetrieveSerializer,
+)
