@@ -74,3 +74,8 @@ FIRST_NAME_IS_BLANK = OpenApiExample(
     name="First name is blank",
     value={"first_name": ["This field may not be blank."]}
 )
+
+LAST_NAME_IS_BLANK = OpenApiExample(
+    name="Last name is blank",
+    value={"last_name": ["This field may not be blank."]}
+)
