@@ -19,3 +19,8 @@ POST_INVALID_CHOICE = OpenApiResponse(
         }
     }
 )
+
+PAGE_NOT_FOUND = OpenApiResponse(
+    description="Page not found.",
+    response={"example": {"detail": "Invalid page."}}
+)
