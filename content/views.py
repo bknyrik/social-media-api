@@ -171,6 +171,18 @@ class ProfileViewSet(
     def list(self, request: Request, *args, **kwargs) -> Response:
         return super().list(request, *args, **kwargs)
 
+    @extend_schema(
+        description=(
+            "Takes data and returns information about created profile. "
+            "Profile can be created only if current user doesn't have it own."
+        ),
+        summary="Create profile",
+        responses=responses.PROFILE_CREATE_RESPONSES
+    )
+    def create(self, request: Request, *args, **kwargs) -> Response:
+        return super().create(request, *args, **kwargs)
+
+
 
 class CommentViewSet(viewsets.ModelViewSet):
     queryset = models.Comment.objects.select_related("post")
