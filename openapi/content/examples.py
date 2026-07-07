@@ -103,3 +103,8 @@ TITLE_IS_BLANK = OpenApiExample(
     name="Title is blank",
     value={"title": ["This field may not be blank."]}
 )
+
+CONTENT_IS_BLANK = OpenApiExample(
+    name="Content is blank",
+    value={"content": ["This field may not be blank."]}
+)
