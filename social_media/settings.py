@@ -64,7 +64,7 @@ SPECTACULAR_SETTINGS = {
 
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = "django-insecure-#kx097rapf1^0c+vagfegc6dd3t)amhe8*^m6v%h*%oe!w!09l"
+SECRET_KEY = os.getenv("SECRET_KEY")
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
