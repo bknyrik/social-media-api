@@ -271,3 +271,12 @@ GOT_POSTS_INFO = OpenApiResponse(
     description="Got information about posts",
     response=serializers.PostListRetrieveSerializer,
 )
+
+POST_LIST_INVALID_PARAMETERS = OpenApiResponse(
+    description="Invalid parameters",
+    response=OpenApiTypes.OBJECT,
+    examples=[
+        examples.CREATION_DATE_IS_INVALID,
+        examples.HASHTAGS_INVALID_CHOICE_EXAMPLE,
+    ]
+)
