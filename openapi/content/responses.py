@@ -1,3 +1,4 @@
+from rest_framework import status
 from drf_spectacular.openapi import OpenApiResponse
 
 from content import serializers
@@ -24,3 +25,10 @@ PAGE_NOT_FOUND = OpenApiResponse(
     description="Page not found.",
     response={"example": {"detail": "Invalid page."}}
 )
+
+
+COMMENT_LIST_RESPONSES = {
+    status.HTTP_200_OK: GOT_COMMENTS_INFO,
+    status.HTTP_400_BAD_REQUEST: POST_INVALID_CHOICE,
+    status.HTTP_404_NOT_FOUND: PAGE_NOT_FOUND
+}
