@@ -189,6 +189,11 @@ LIKE_LIST_RESPONSES = {
     status.HTTP_404_NOT_FOUND: PAGE_NOT_FOUND
 }
 
+GOT_LIKE_INFO = OpenApiResponse(
+    description="Got information about like",
+    response=serializers.LikeSerializer
+)
+
 LIKE_INVALID_DATA = OpenApiResponse(
     description="Invalid like input data",
     response=OpenApiTypes.OBJECT,
