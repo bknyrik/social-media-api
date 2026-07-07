@@ -287,7 +287,7 @@ POST_LIST_RESPONSES = {
     status.HTTP_404_NOT_FOUND: PAGE_NOT_FOUND
 }
 
-GOT_DETAILED_POST_INFO = OpenApiResponse(
+POST_IS_CREATED = OpenApiResponse(
     description="Got information about post",
     response=serializers.PostSerializer
 )
@@ -307,7 +307,7 @@ POST_CREATE_ACCEPTED = OpenApiResponse(
 )
 
 POST_CREATE_RESPONSES = {
-    status.HTTP_201_CREATED: GOT_DETAILED_POST_INFO,
+    status.HTTP_201_CREATED: POST_IS_CREATED,
     status.HTTP_202_ACCEPTED: POST_CREATE_ACCEPTED,
     status.HTTP_400_BAD_REQUEST: POST_CREATE_INVALID_DATA,
     status.HTTP_401_UNAUTHORIZED: user_responses.USER_IS_NOT_AUTHORIZED,
