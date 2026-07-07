@@ -2,6 +2,7 @@ from rest_framework import status
 from drf_spectacular.openapi import OpenApiResponse, OpenApiTypes
 
 from openapi.content import examples
+from openapi.user import examples as user_examples
 from content import serializers
 
 
@@ -46,4 +47,9 @@ COMMENT_INVALID_DATA = OpenApiResponse(
         examples.CONTENT_IS_BLANK_EXAMPLE,
         examples.POST_INVALID_PK_EXAMPLE
     ]
+)
+
+USER_DOESNT_HAVE_PROFILE = OpenApiResponse(
+    description="User doesn't have a profile to perform this action.",
+    response=user_examples.HTTP_403_FORBIDDEN_EXAMPLE,
 )
