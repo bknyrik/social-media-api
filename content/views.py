@@ -130,6 +130,14 @@ class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     def patch(self, request: Request, *args, **kwargs) -> Response:
         return super().patch(request, *args, **kwargs)
 
+    @extend_schema(
+        description="Deletes current user profile and returns nothing.",
+        summary="Delete current user profile",
+        responses=responses.PROFILE_DESTROY_RESPONSES
+    )
+    def delete(self, request: Request, *args, **kwargs) -> Response:
+        return super().delete(request, *args, **kwargs)
+
 
 class ProfileViewSet(
     mixins.CreateModelMixin,
