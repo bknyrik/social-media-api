@@ -149,3 +149,8 @@ HASHTAG_NOT_FOUND = OpenApiResponse(
     description="Hashtag not found",
     response={"example": {"detail": "No Hashtag matches the given query."}}
 )
+
+HASHTAG_RETRIEVE_RESPONSES = {
+    status.HTTP_200_OK: GOT_HASHTAG_INFO,
+    status.HTTP_404_NOT_FOUND: HASHTAG_NOT_FOUND
+}
