@@ -296,3 +296,12 @@ POST_CREATE_INVALID_DATA = OpenApiResponse(
     description="Invalid post input data",
     response=serializers.PostSerializer,
 )
+
+POST_CREATE_ACCEPTED = OpenApiResponse(
+    description="Post will be created at chosen time.",
+    response={
+        "example": {
+            "accepted": "Post 'title' will be created at 'creation_date'"
+        }
+    }
+)
