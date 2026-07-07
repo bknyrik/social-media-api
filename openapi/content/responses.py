@@ -403,3 +403,8 @@ PROFILE_NOT_FOUND = OpenApiResponse(
     description="Profile not found",
     response={"example": {"detail": "No Like matches the given query."}}
 )
+
+PROFILE_RETRIEVE_RESPONSES = {
+    status.HTTP_200_OK: GOT_PROFILE_INFO,
+    status.HTTP_404_NOT_FOUND: PROFILE_NOT_FOUND
+}
