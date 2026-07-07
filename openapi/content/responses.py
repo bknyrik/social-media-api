@@ -218,3 +218,8 @@ LIKE_DESTROY_RESPONSES = {
     status.HTTP_403_FORBIDDEN: USER_DOESNT_HAVE_PROFILE,
     status.HTTP_404_NOT_FOUND: LIKE_NOT_FOUND
 }
+
+GOT_PROFILE_INFO = OpenApiResponse(
+    description="Got information about profile",
+    response=serializers.ProfileListRetrieveSerializer
+)
