@@ -9,6 +9,15 @@ from openapi.user import (
 from content import serializers
 
 
+DOESNT_HAVE_PROFILE_OR_BELONG_TO_PROFILE = OpenApiResponse(
+    description=(
+        "User doesn't have profile "
+        "or this record doesn't belong to current profile"
+        " to perform this action."
+    ),
+    response=user_examples.HTTP_403_FORBIDDEN_EXAMPLE
+)
+
 GOT_COMMENTS_INFO = OpenApiResponse(
     description="Got information about comments",
     response=serializers.CommentListRetrieveSerializer
@@ -85,6 +94,6 @@ COMMENT_UPDATE_RESPONSES = {
     status.HTTP_200_OK: COMMENT_IS_UPDATED,
     status.HTTP_400_BAD_REQUEST: COMMENT_INVALID_DATA,
     status.HTTP_401_UNAUTHORIZED: user_responses.USER_IS_NOT_AUTHORIZED,
-    status.HTTP_403_FORBIDDEN: USER_DOESNT_HAVE_PROFILE,
+    status.HTTP_403_FORBIDDEN: DOESNT_HAVE_PROFILE_OR_BELONG_TO_PROFILE,
     status.HTTP_404_NOT_FOUND: COMMENT_NOT_FOUND
 }
