@@ -108,6 +108,18 @@ class ManageUserProfileAPIView(generics.RetrieveUpdateDestroyAPIView):
     def get(self, request: Request, *args, **kwargs) -> Response:
         return super().get(request, *args, **kwargs)
 
+    @extend_schema(
+        description=(
+            "Takes data and returns information "
+            "about updated current user profile."
+        ),
+        summary="Completely update current user profile",
+        responses=responses.PROFILE_UPDATE_RESPONSES
+    )
+    def put(self, request: Request, *args, **kwargs) -> Response:
+        return super().put(request, *args, **kwargs)
+
+
 
 class ProfileViewSet(
     mixins.CreateModelMixin,
