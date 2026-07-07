@@ -176,3 +176,8 @@ GOT_LIKES_INFO = OpenApiResponse(
     description="Got information about likes of current user profile.",
     response=serializers.LikeListSerializer
 )
+
+LIKE_LIST_RESPONSES = {
+    status.HTTP_200_OK: GOT_LIKES_INFO,
+    status.HTTP_404_NOT_FOUND: PAGE_NOT_FOUND
+}
