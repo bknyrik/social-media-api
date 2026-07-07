@@ -251,3 +251,10 @@ GOT_DETAILED_PROFILE_INFO = OpenApiResponse(
     description="Got detailed information about profile",
     response=serializers.ProfileSerializer
 )
+
+PROFILE_UPDATE_RESPONSES = {
+    status.HTTP_200_OK: GOT_DETAILED_PROFILE_INFO,
+    status.HTTP_400_BAD_REQUEST: PROFILE_INVALID_DATA,
+    status.HTTP_401_UNAUTHORIZED: user_responses.USER_IS_NOT_AUTHORIZED,
+    status.HTTP_403_FORBIDDEN: USER_DOESNT_HAVE_PROFILE,
+}
