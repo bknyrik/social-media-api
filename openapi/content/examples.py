@@ -15,3 +15,8 @@ USER_DOESNT_HAVE_PROFILE = OpenApiExample(
     name="User doesn't have profile",
     value={"detail": "You do not have permission to perform this action."}
 )
+
+DOESNT_BELONG_TO_CURRENT_PROFILE_EXAMPLE = OpenApiExample(
+    name="Doesn't belong to current user profile",
+    value={"detail": "You do not have permission to perform this action."}
+)
