@@ -398,3 +398,8 @@ PROFILE_CREATE_RESPONSES = {
     status.HTTP_401_UNAUTHORIZED: user_responses.USER_IS_NOT_AUTHORIZED,
     status.HTTP_403_FORBIDDEN: USER_ALREADY_HAS_PROFILE,
 }
+
+PROFILE_NOT_FOUND = OpenApiResponse(
+    description="Profile not found",
+    response={"example": {"detail": "No Like matches the given query."}}
+)
