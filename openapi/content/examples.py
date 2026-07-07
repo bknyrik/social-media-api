@@ -124,3 +124,8 @@ HASHTAGS_INVALID_PK = OpenApiExample(
     name="Hashtags invalid pk",
     value={"hashtags": ["Invalid pk \"0\" - object does not exist."],}
 )
+
+BIRTH_DATE_IS_INVALID_EXAMPLE = OpenApiExample(
+    name="Birth date is invalid",
+    value={"birth_date": ["Enter a valid date."]}
+)
