@@ -144,3 +144,8 @@ HASHTAG_CREATE_RESPONSES = {
     status.HTTP_401_UNAUTHORIZED: user_responses.USER_IS_NOT_AUTHORIZED,
     status.HTTP_403_FORBIDDEN: USER_IS_NOT_ADMIN
 }
+
+HASHTAG_NOT_FOUND = OpenApiResponse(
+    description="Hashtag not found",
+    response={"example": {"detail": "No Hashtag matches the given query."}}
+)
