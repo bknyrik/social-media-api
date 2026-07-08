@@ -71,7 +71,7 @@ Token blacklist
     - Windows - `.venv\Scripts\activate`;
     - macOS/Linux - `source .venv/Scripts/activate`.
 4. Install all dependencies - `pip install -r requirements.txt`
-5. Add `.env` file according to the `.env.sample` template. Note: If you are going to launch project in the Docker container,
+5. Add `.env` file according to the `.env-sample` templates.
 
 ## Run with Docker
 Build and up containers - `docker-compose up --build -d`
