@@ -1,1 +1,43 @@
 # Social Media Api
+
+## Description
+This project allows you to create profile, subscribe/unsubscribe other profiles, create posts, like/unlike posts and more.
+
+DB structure:
+![Database structure](documentation/social-media-api.drawio.png)
+
+User register:
+![User register](documentation/user_register.PNG)
+
+User manage
+![User manage](documentation/user_manage.PNG)
+
+Profile manage
+![Profile manage](documentation/profile_manage.PNG)
+
+Profile list
+![Profile list](documentation/profile_list.PNG)
+
+Profile detail
+![Profile detail](documentation/profile_detail.PNG)
+
+Post list
+![Post list](documentation/post_list.PNG)
+
+Post schedule
+![Post schedule](documentation/post_schedule.PNG)
+
+Post detail
+![Post detail](documentation/post_detail.PNG)
+
+Comment list
+![Comment list](documentation/comment_list.PNG)
+
+Comment detail
+![Comment detail](documentation/comment_detail.PNG)
+
+Like list
+![Like list](documentation/like_list.PNG)
+
+Like detail
+![Like detail](documentation/like_detail.PNG)
