@@ -85,8 +85,8 @@ Also don't forget to create superuser in the docker container with app:
 - manage user via `/api/user/me/`
 - obtain access and refresh token via `api/user/token/obtain/`
 - refresh access token via `api/user/token/refresh/`
-- verify token via `api/user/token/verify`
-- add token to blacklist via `api/user/token/blacklist`
+- verify token via `api/user/token/verify/`
+- add token to blacklist via `api/user/token/blacklist/`
 - get list with profiles via `api/content/profiles/`
 - get profile by `pk` via `api/content/profiles/{pk}/`
 - get list with posts via `api/content/posts/`
