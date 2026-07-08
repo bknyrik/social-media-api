@@ -98,3 +98,6 @@ Also don't forget to create superuser in the docker container with app:
 - get list with hashtags via `api/content/hashtags/`
 - get hashtag by `pk` via `api/content/hashtags/{pk}/`
 - manage user profile via `api/content/me-profile/`
+
+## Contact
+Email: knyrikkolesnichenko2004@gmail.com
