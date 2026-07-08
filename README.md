@@ -41,3 +41,15 @@ Like list
 
 Like detail
 ![Like detail](documentation/like_detail.PNG)
+
+Token obtain
+![Token obtain](documentation/token_obtain.PNG)
+
+Token verify
+![Token verify](documentation/token_verify.PNG)
+
+Token refresh
+![Token refresh](documentation/token_refresh.PNG)
+
+Token blacklist
+![Token blacklist](documentation/token_blacklist.PNG)
