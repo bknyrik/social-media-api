@@ -63,3 +63,12 @@ Token blacklist
 - Creating and managing own profile
 - Add likes and comments to posts
 - Follow and unfollow to other profiles
+
+## Installation
+1. Clone the repository - `git clone https://github.com/bknyrik/social-media-api.git`;
+2. Create the virtual environment - `python -m venv .venv`;
+3. Activate the virtual environment:
+    - Windows - `.venv\Scripts\activate`;
+    - macOS/Linux - `source .venv/Scripts/activate`.
+4. Install all dependencies - `pip install -r requirements.txt`
+5. Add `.env` file according to the `.env.sample` template. Note: If you are going to launch project in the Docker container,
