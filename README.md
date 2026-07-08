@@ -78,3 +78,23 @@ Build and up containers - `docker-compose up --build -d`
 
 Also don't forget to create superuser in the docker container with app:
 `python manage.py createsuperuser`.
+
+## Getting access
+
+- register user via `/api/user/register/`
+- manage user via `/api/user/me/`
+- obtain access and refresh token via `api/user/token/obtain/`
+- refresh access token via `api/user/token/refresh/`
+- verify token via `api/user/token/verify`
+- add token to blacklist via `api/user/token/blacklist`
+- get list with profiles via `api/content/profiles/`
+- get profile by `pk` via `api/content/profiles/{pk}/`
+- get list with posts via `api/content/posts/`
+- get post by `pk` via `api/content/posts/{pk}/`
+- get list with comments via `api/content/comments/`
+- get comment by `pk` via `api/content/comments/{pk}/`
+- get list with likes via `api/content/likes/`
+- get like by `pk` via `api/content/likes/{pk}/`
+- get list with hashtags via `api/content/hashtags/`
+- get hashtag by `pk` via `api/content/hashtags/{pk}/`
+- manage user profile via `api/content/me-profile/`
