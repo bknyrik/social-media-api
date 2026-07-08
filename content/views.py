@@ -336,10 +336,11 @@ class PostViewSet(viewsets.ModelViewSet):
             )
             image_file = post_data.pop("image")
 
-            post_data["image_data"] = {
-                "name": image_file.name,
-                "data": base64.b64encode(image_file.read()).decode()
-            }
+            if image_file:
+                post_data["image_data"] = {
+                    "name": image_file.name,
+                    "data": base64.b64encode(image_file.read()).decode()
+                }
 
             schedule = ClockedSchedule.objects.create(
                 clocked_time=creation_date,
