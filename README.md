@@ -53,3 +53,13 @@ Token refresh
 
 Token blacklist
 ![Token blacklist](documentation/token_blacklist.PNG)
+
+## Features
+
+- JWT Authentication
+- Documentation at `/api/schema/swagger-ui/`
+- Managing posts and followings
+- Creating posts at chosen time
+- Creating and managing own profile
+- Add likes and comments to posts
+- Follow and unfollow to other profiles
