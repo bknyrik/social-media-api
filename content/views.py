@@ -332,7 +332,7 @@ class PostViewSet(viewsets.ModelViewSet):
             creation_date = post_data.pop("creation_date")
             post_data["profile_id"] = post_data.pop("profile").pk
             post_data["hashtags"] = tuple(
-                map(lambda ht: ht.pk, post_data["hashtags"])
+                ht.pk for ht in post_data["hashtags"]
             )
             image_file = post_data.pop("image")
 
