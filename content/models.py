@@ -122,7 +122,8 @@ class Post(models.Model):
     image = models.ImageField(
         null=True,
         blank=True,
-        upload_to=create_custom_image_path
+        upload_to=create_custom_image_path,
+        max_length=255
     )
     profile = models.ForeignKey(
         Profile,
