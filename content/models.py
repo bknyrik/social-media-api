@@ -1,0 +1,180 @@
+from __future__ import annotations
+import os
+import uuid
+
+from django.conf import settings
+
+from django.contrib.auth.validators import UnicodeUsernameValidator
+from django.core.validators import RegexValidator
+from django.utils.translation import gettext as _
+from django.utils.text import slugify
+from django.utils import timezone
+from django.db import models
+from django.db.models import constraints
+
+
+def create_custom_image_path(
+    instance: Profile | Post,
+    file_name: str
+) -> str:
+    _, ext = os.path.splitext(file_name)
+
+    if isinstance(instance, Profile):
+        image_name = slugify(instance.username)
+        dir_category = "profiles"
+    else:
+        image_name = slugify(instance.title)
+        dir_category = "posts"
+
+    return os.path.join(
+        f"upload/images/{dir_category}/",
+        f"{image_name}-{uuid.uuid4()}{ext}"
+    )
+
+
+class Profile(models.Model):
+    class MaritalStatusChoices(models.TextChoices):
+        MARRIED = "MARRIED", _("Married")
+        DIVORCED = "DIVORCED", _("Divorced")
+        ACTIVELY_LOOKING = "ACTIVELY_LOOKING", _("Is actively looking")
+        HAS_FRIEND = "HAS_FRIEND", _("Has a friend")
+        NOT_SPECIFIED = "NOT_SPECIFIED", _("Not specified")
+
+    class GenderChoices(models.TextChoices):
+        MALE = "MALE", _("Male")
+        FEMALE = "FEMALE", _("Female")
+        GENDERLESS = "GENDERLESS", _("Genderless")
+
+    username = models.CharField(
+        max_length=150,
+        unique=True,
+        validators=(UnicodeUsernameValidator(),),
+    )
+    first_name = models.CharField(_("first name"), max_length=150)
+    last_name = models.CharField(_("last name"), max_length=150)
+    image = models.ImageField(
+        null=True,
+        blank=True,
+        upload_to=create_custom_image_path
+    )
+    bio = models.TextField(null=True, blank=True)
+    birth_date = models.DateField()
+    marital_status = models.CharField(
+        choices=MaritalStatusChoices,
+        default=MaritalStatusChoices.NOT_SPECIFIED
+    )
+    gender = models.CharField(choices=GenderChoices,)
+    created_at = models.DateField(auto_now_add=True)
+    user = models.OneToOneField(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="profile"
+    )
+    followings = models.ManyToManyField(
+        "Profile",
+        related_name="followers",
+        blank=True,
+    )
+
+    class Meta:
+        ordering = ("username",)
+
+    def __str__(self) -> str:
+        return f"{self.username} {self.first_name} {self.last_name}"
+
+
+class Hashtag(models.Model):
+    NAME_REGEX_PATTERN = r"^[a-z0-9]{2,}(\-?[a-z0-9]+)*$"
+
+    name = models.CharField(
+        max_length=255,
+        unique=True,
+        validators=(
+            RegexValidator(
+                NAME_REGEX_PATTERN,
+                message=(
+                    "The name must start and end of lowercase letters"
+                    " and/or digits (minimum 2), separated by single dashes."
+                )
+            ),
+        )
+    )
+
+    class Meta:
+        ordering = ("name",)
+
+    def __str__(self) -> str:
+        return self.name
+
+
+class Post(models.Model):
+    title = models.CharField(max_length=64)
+    content = models.TextField()
+    creation_date = models.DateTimeField(
+        blank=True,
+        default=timezone.now
+    )
+    hashtags = models.ManyToManyField(
+        Hashtag,
+        related_name="posts",
+        blank=True
+    )
+    image = models.ImageField(
+        null=True,
+        blank=True,
+        upload_to=create_custom_image_path,
+        max_length=255
+    )
+    profile = models.ForeignKey(
+        Profile,
+        on_delete=models.CASCADE,
+        related_name="posts"
+    )
+
+    class Meta:
+        ordering = ("-creation_date",)
+
+    @property
+    def hashtags_display(self) -> str:
+        return ", ".join(str(hashtag) for hashtag in self.hashtags.all())
+
+    def __str__(self) -> str:
+        return f"{self.title} ({self.profile})"
+
+
+class Comment(models.Model):
+    content = models.TextField()
+    post = models.ForeignKey(
+        Post,
+        on_delete=models.CASCADE,
+        related_name="comments"
+    )
+    profile = models.ForeignKey(
+        Profile,
+        on_delete=models.CASCADE,
+        related_name="comments"
+    )
+
+    def __str__(self) -> str:
+        return self.content
+
+
+class Like(models.Model):
+    post = models.ForeignKey(
+        Post,
+        on_delete=models.CASCADE,
+        related_name="likes"
+    )
+    profile = models.ForeignKey(
+        Profile,
+        on_delete=models.CASCADE,
+        related_name="likes"
+    )
+
+    class Meta:
+        constraints = (
+            constraints.UniqueConstraint(
+                fields=("post", "profile"),
+                name="post_profile_unique"
+            ),
+        )

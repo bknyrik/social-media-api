@@ -1,0 +1,65 @@
+services:
+  app:
+    build: .
+    command: >
+      sh -c "python manage.py wait_for_db &&
+             python manage.py migrate &&
+             python manage.py runserver 0.0.0.0:8000"
+    env_file:
+      .env
+    volumes:
+      - ./:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - database
+
+  database:
+    image: postgres:18.3-alpine
+    restart: always
+    env_file:
+      - .env
+    ports:
+      - "$POSTGRES_DB_PORT:5432"
+
+  redis:
+    image: "redis:alpine"
+
+  celery:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: "celery -A social_media worker -l INFO -P solo"
+    depends_on:
+      - app
+      - redis
+      - database
+    restart: on-failure
+    env_file:
+      - .env
+
+  celery-beat:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: >
+      sh -c "python manage.py wait_for_db && celery -A social_media beat -l INFO"
+    depends_on:
+      - app
+      - redis
+      - database
+    restart: on-failure
+    env_file:
+      - .env
+
+  flower:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5555:5555"
+    command: "celery -A social_media flower --address=0.0.0.0"
+    depends_on:
+      - celery
+    env_file:
+      .env
