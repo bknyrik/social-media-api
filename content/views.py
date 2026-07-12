@@ -1,6 +1,9 @@
+import os
+import uuid
 import json
-import base64
 
+from django.conf import settings
+from django.utils.text import slugify
 from django.db.models import QuerySet
 from rest_framework import (
     generics,
@@ -334,13 +337,22 @@ class PostViewSet(viewsets.ModelViewSet):
             post_data["hashtags"] = tuple(
                 ht.pk for ht in post_data["hashtags"]
             )
-            image_file = post_data.pop("image")
+            image_file = post_data.pop("image", None)
 
             if image_file:
-                post_data["image_data"] = {
-                    "name": image_file.name,
-                    "data": base64.b64encode(image_file.read()).decode()
-                }
+                _, ext = os.path.splitext(image_file.name)
+                relative_image_path = os.path.join(
+                    "upload/images/posts/",
+                    f"{slugify(title)}-{uuid.uuid4()}{ext}"
+                )
+                absolute_image_path = os.path.join(
+                    settings.MEDIA_ROOT,
+                    relative_image_path
+                )
+                post_data["image"] = relative_image_path
+
+                with open(absolute_image_path, "wb") as file:
+                    file.write(image_file.read())
 
             schedule = ClockedSchedule.objects.create(
                 clocked_time=creation_date,
